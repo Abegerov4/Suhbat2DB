@@ -377,7 +377,8 @@ async def test_search_by_title_and_messages(
     async def search(q: str) -> list[dict[str, Any]]:
         r = await client.get("/api/sessions/search", params={"q": q}, headers=analyst_headers)
         assert r.status_code == 200
-        return r.json()
+        hits: list[dict[str, Any]] = r.json()
+        return hits
 
     by_title = await search("средний ЧЕК")
     assert [h["session"]["id"] for h in by_title] == [other]
@@ -398,7 +399,7 @@ async def test_search_by_title_and_messages(
     assert r.json() == []  # чужие диалоги не ищутся
 
 
-def test_snippet_cuts_on_word_boundaries():
+def test_snippet_cuts_on_word_boundaries() -> None:
     text = "Средний чек составил 518 тыс. ₸, заказов было 12 743, а доля возвратов 5,01%. " * 3
     cut = snippet(text, "возвратов")
     assert cut.startswith("…") and cut.endswith("…")
