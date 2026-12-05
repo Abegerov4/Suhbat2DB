@@ -169,15 +169,42 @@ def schema_summary(context: AgentContext) -> str:
     return "\n".join(f"- {t.name}: {t.comment or ''}" for t in context.snapshot.tables)
 
 
-NUMBER_RE = re.compile(r"\d[\d\s]{3,}\d")
+NUMBER_RE = re.compile(r"\d[\d \u00a0]{3,}\d")
+
+
+UNGROUNDED_ANSWER = (
+    "Пояснение не показано: в нём оказались числа, которых нет в результате запроса. "
+    "Ответ — в таблице ниже."
+)
 
 
 def ungrounded_numbers(answer: str, result: QueryResult) -> list[str]:
-    """Длинные числа из пояснения, которых нет в результате (контроль галлюцинаций)."""
-    values = {str(v) for row in result.rows for v in row if isinstance(v, int | float)}
-    values |= {str(int(v)) for row in result.rows for v in row if isinstance(v, float)}
-    found = [n.replace(" ", "").replace(" ", "") for n in NUMBER_RE.findall(answer)]
-    return [n for n in found if n not in values]
+    """Длинные числа из пояснения, которых нет в результате (контроль галлюцинаций).
+
+    Числом из результата считаются значения ячеек, суммы по столбцам и число строк;
+    допуск 0,5 % — на округление в тексте («1 489 000» при 1 489 214).
+    """
+    numbers = [
+        float(v)
+        for row in result.rows
+        for v in row
+        if isinstance(v, int | float) and not isinstance(v, bool)
+    ]
+    for i in range(len(result.columns)):
+        column = [
+            row[i]
+            for row in result.rows
+            if i < len(row) and isinstance(row[i], int | float) and not isinstance(row[i], bool)
+        ]
+        if column:
+            numbers.append(float(sum(column)))
+    numbers.append(float(result.row_count))
+
+    def grounded(n: float) -> bool:
+        return any(abs(n - v) <= 0.005 * abs(v) for v in numbers)
+
+    found = [m.replace(" ", "").replace("\u00a0", "") for m in NUMBER_RE.findall(answer)]
+    return [n for n in found if not grounded(float(n))]
 
 
 # --- Узлы --------------------------------------------------------------------------------
@@ -268,25 +295,44 @@ class AgentNodes:
             return {"route": "generate", "_detail": "Уточнение отключено"}
         if state.get("clarification_rounds", 0) >= self.max_clarification_rounds:
             return {"route": "generate", "_detail": "Лимит уточнений исчерпан"}
-        user = "\n\n".join(
-            part
-            for part in (
-                f"<schema>\n{state['linked_schema']}\n</schema>",
-                dialog_context(state),
-                clarifications_text(state.get("clarifications", []), "Прошлые уточнения"),
-                f"Вопрос: {state['resolved_question']}",
+
+        def prompt(schema: str) -> str:
+            return "\n\n".join(
+                part
+                for part in (
+                    f"<schema>\n{schema}\n</schema>",
+                    dialog_context(state),
+                    clarifications_text(state.get("clarifications", []), "Прошлые уточнения"),
+                    f"Вопрос: {state['resolved_question']}",
+                )
+                if part
             )
-            if part
-        )
-        verdict = await self._structured(
-            "ambiguity", "ambiguity", user, AmbiguityVerdict, config,
-            today=runtime.context.today.isoformat(),
-        )  # fmt: skip
+
+        async def judge(schema: str) -> AmbiguityVerdict:
+            return await self._structured(
+                "ambiguity", "ambiguity", prompt(schema), AmbiguityVerdict, config,
+                today=runtime.context.today.isoformat(),
+            )  # fmt: skip
+
+        verdict = await judge(state["linked_schema"])
+        relinked: Update = {}
+        snapshot = runtime.context.snapshot
+        if (
+            verdict.status == "out_of_scope"
+            and self.schema_linking_enabled
+            and len(state.get("linked_tables", [])) < len(snapshot.tables)
+        ):
+            # охрана уже признала вопрос вопросом о данных: «вне базы» здесь чаще значит,
+            # что отбор таблиц промахнулся (например, вопрос на казахском), — смотрим всю схему
+            full = full_schema(snapshot)
+            verdict = await judge(full.render())
+            if verdict.status != "out_of_scope":
+                relinked = {"linked_schema": full.render(), "linked_tables": full.table_names}
         if verdict.status == "out_of_scope":
             return refusal("out_of_scope")
         ambiguities = [a for a in verdict.ambiguities if len(a.options) >= 2][:2]
         if verdict.status == "clear" or not ambiguities:
-            return {"route": "generate", "_detail": verdict.reason}
+            return {**relinked, "route": "generate", "_detail": verdict.reason}
 
         request_items, interpretations, spans = [], {}, {}
         for i, draft in enumerate(ambiguities, 1):
@@ -308,6 +354,7 @@ class AgentNodes:
             question="Уточните, пожалуйста, как понимать вопрос:", ambiguities=request_items
         )
         return {
+            **relinked,
             "route": "clarify",
             "pending_clarification": {
                 "request": request.model_dump(mode="json"),
@@ -502,13 +549,19 @@ class AgentNodes:
             if part
         )
         messages, extra = self._messages("explain", user)
-        chunks = []
-        async for chunk in self.llm.stream_text("explain", messages, self._config(config, extra)):
-            chunks.append(chunk)
-            emit("answer", AnswerEvent(text=chunk))
+        # пояснение показывается целиком после проверки чисел: в данных может быть
+        # внедрённая инструкция (DIP-24), и текст с чужими числами не должен дойти до человека
+        chunks = [
+            chunk
+            async for chunk in self.llm.stream_text(
+                "explain", messages, self._config(config, extra)
+            )
+        ]
         answer = "".join(chunks).strip()
         if suspicious := ungrounded_numbers(answer, result):
             log.warning("answer_numbers_not_in_result", numbers=suspicious)
+            answer = UNGROUNDED_ANSWER
+        emit("answer", AnswerEvent(text=answer))
         return {
             "answer": answer,
             "chart": chart.model_dump(mode="json") if chart else None,

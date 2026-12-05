@@ -5,6 +5,7 @@ from typing import Any
 from langchain_core.messages import BaseMessage
 from langgraph.types import Command
 
+from app.agent.nodes import UNGROUNDED_ANSWER
 from app.agent.retrieval.store import SchemaStore
 from app.agent.state import AgentContext, new_turn
 from tests.agent.conftest import GOOD_SQL, FakeLLM, make_graph, of_type, run, sql
@@ -36,6 +37,20 @@ async def test_happy_path(store: SchemaStore, agent_context: AgentContext) -> No
     assert "TABLE public.orders" in prompt and "<examples>" not in prompt
     state = (await graph.aget_state({"configurable": {"thread_id": "t1"}})).values
     assert state["history"][-1]["sql"].endswith("LIMIT 1001")
+
+
+async def test_answer_with_numbers_not_in_result_is_hidden(
+    store: SchemaStore, agent_context: AgentContext
+) -> None:
+    llm = FakeLLM(generate_sql=[sql(GOOD_SQL)])
+    llm.answer = ["Лидер — Алматы, ", "выручка 987 654 321 ₸."]  # числа нет в результате
+    graph = make_graph(llm, store)
+    events, _ = await run(graph, new_turn("Сумма заказов по регионам"), agent_context)
+
+    [answer] = of_type(events, "answer")
+    assert answer["text"] == UNGROUNDED_ANSWER
+    state = (await graph.aget_state({"configurable": {"thread_id": "t1"}})).values
+    assert state["answer"] == UNGROUNDED_ANSWER
 
 
 async def test_self_correction_passes_hint(store: SchemaStore, agent_context: AgentContext) -> None:
@@ -97,6 +112,23 @@ async def test_out_of_scope_and_cannot_answer(
     events, _ = await run(make_graph(llm, store), new_turn("x"), agent_context, thread="t2")
     error = of_type(events, "error")[0]
     assert error == {"code": "cannot_answer", "message": "В базе нет данных о погоде"}
+
+
+async def test_out_of_scope_with_linked_schema_retries_with_full_schema(
+    store: SchemaStore, agent_context: AgentContext
+) -> None:
+    out = {"status": "out_of_scope", "ambiguities": [], "reason": "нужной таблицы нет"}
+    clear = {"status": "clear", "ambiguities": [], "reason": "однозначно"}
+    llm = FakeLLM(ambiguity=[out, clear], generate_sql=[sql(GOOD_SQL)])
+    graph = make_graph(llm, store, top_tables=1)  # в тестовой базе всего три таблицы
+    events, _ = await run(graph, new_turn("Ең танымал төлем тәсілі қандай?"), agent_context)
+
+    assert not of_type(events, "error") and of_type(events, "result")
+    first, second = llm.prompts("ambiguity")
+    tables = len(agent_context.snapshot.tables)
+    assert first.count("TABLE ") < tables == second.count("TABLE ")
+    [prompt] = llm.prompts("generate_sql")
+    assert prompt.count("TABLE ") == tables  # генератор получил ту же полную схему
 
 
 AMBIGUOUS = {

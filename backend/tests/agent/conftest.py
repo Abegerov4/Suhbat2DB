@@ -112,11 +112,11 @@ def agent_context(target_snapshot: SchemaSnapshot, target_pool: asyncpg.Pool) ->
     return AgentContext(snapshot=target_snapshot, pool=target_pool)
 
 
-def make_graph(llm: FakeLLM, store: SchemaStore, **kwargs: Any) -> Any:
+def make_graph(llm: FakeLLM, store: SchemaStore, top_tables: int = 3, **kwargs: Any) -> Any:
     nodes = AgentNodes(
         llm=llm,
         prompts=PromptRegistry(get_settings()),
-        linker=SchemaLinker(store, top_tables=3, candidates=20),
+        linker=SchemaLinker(store, top_tables=top_tables, candidates=20),
         store=store,
         **kwargs,
     )

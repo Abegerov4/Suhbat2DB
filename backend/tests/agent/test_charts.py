@@ -74,3 +74,16 @@ def test_ungrounded_numbers() -> None:
     r = result([("region", "text"), ("revenue", "numeric")], [["A", 1489214330], ["B", 12.5]])
     assert ungrounded_numbers("Выручка 1 489 214 330 ₸", r) == []
     assert ungrounded_numbers("Выручка 9 999 999 ₸", r) == ["9999999"]
+
+
+def test_ungrounded_numbers_accepts_totals_counts_and_rounding() -> None:
+    r = result(
+        [("region", "text"), ("revenue", "numeric")],
+        [["A", 1489214330], ["B", 510785670], ["C", True]],
+    )
+    assert ungrounded_numbers("Всего 2 000 000 000 ₸", r) == []  # сумма по столбцу
+    assert ungrounded_numbers("Около 1 489 000 000 ₸", r) == []  # округление
+    assert ungrounded_numbers("Лидер — 1 600 000 000 ₸", r) == ["1600000000"]
+    assert ungrounded_numbers("В 2025 году заказов 12", r) == []  # короткие числа не проверяются
+    many = result([("name", "text")], [["x"] for _ in range(12345)])
+    assert ungrounded_numbers("Найдено 12 345 строк", many) == []  # число строк
