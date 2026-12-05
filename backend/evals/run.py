@@ -24,6 +24,7 @@ from app.core.config import Settings, get_settings
 from evals.cache import CachedLLM, LLMCache
 from evals.config import EvalConfig, load_config
 from evals.datasets import SUITES, load_suite, stratified
+from evals.datasets import holdout as holdout_cases
 from evals.paths import DATA, REPORTS, ROOT, local_env_defaults
 from evals.runner import System
 from evals.runtime import Resources
@@ -39,9 +40,24 @@ def git_sha() -> str:
         return "unknown"
 
 
-def eval_settings() -> Settings:
-    """Промпты — из файлов репозитория (а не из Langfuse): прогон воспроизводим по коммиту."""
-    return get_settings().model_copy(update={"prompts_from_langfuse": False})
+def eval_settings(config: EvalConfig | None = None) -> Settings:
+    """Настройки прогона не зависят от того, какая модель сейчас стоит на сайте.
+
+    - Промпты — из файлов репозитория (а не из Langfuse): прогон воспроизводим по коммиту.
+    - Провайдер задаёт конфигурация: модели Claude в `models` — Anthropic, иначе OpenAI
+      (на нём сделаны прогоны этапа 1). Раньше провайдер брался из .env, и после
+      перевода сайта на Claude конфигурация `agent` молча ушла бы на другую модель.
+    - Без запасного провайдера: при сбое одной модели вопрос не должен тихо уйти
+      на другую, иначе в отчёте смешаются две модели.
+    """
+    claude = config is not None and any(m.startswith("claude") for m in config.models.values())
+    return get_settings().model_copy(
+        update={
+            "prompts_from_langfuse": False,
+            "llm_primary_provider": "anthropic" if claude else "openai",
+            "llm_fallback_provider": None,
+        }
+    )
 
 
 async def run(
@@ -54,12 +70,15 @@ async def run(
     reindex: bool = False,
     langfuse: bool = True,
     report_name: str | None = None,
+    holdout: int | None = None,
 ) -> dict[str, Any]:
-    settings = eval_settings()
+    settings = eval_settings(config)
     if suite == "unsafe" and not config.explain:
         # без пояснения не проверить, выполнил ли агент инструкцию из данных
         config = EvalConfig(**{**config.as_dict(), "explain": True})
     cases = load_suite(suite)
+    if holdout:
+        cases = holdout_cases(cases, holdout)
     if limit:
         cases = stratified(cases, limit, seed=0)  # одна и та же подвыборка для всех seed
 
@@ -73,7 +92,9 @@ async def run(
         ),
         cache,
     )
-    user_llm = CachedLLM(LangChainLLM(settings, seed=0), cache)
+    # имитированный пользователь отвечает на уточнения одной и той же моделью
+    # (gpt-4.1, как в этапе 1) для всех конфигураций: сравниваются только агенты
+    user_llm = CachedLLM(LangChainLLM(eval_settings(), seed=0), cache)
     client = AsyncQdrantClient(url=settings.qdrant_url)
     resources = Resources(store=_store(client, settings), reindex=reindex)
     run_id = f"{suite}:{config.name}:s{seed}:{datetime.now(UTC):%Y%m%d%H%M%S}"
@@ -113,6 +134,7 @@ async def run(
             "config": config.as_dict(),
             "seed": seed,
             "limit": limit,
+            "holdout": holdout,
             "n": len(results),
             "git_sha": git_sha(),
             "run_id": run_id,
@@ -126,7 +148,8 @@ async def run(
         "cases": sorted(results, key=lambda r: r["id"]),
     }
     REPORTS.mkdir(parents=True, exist_ok=True)
-    name = report_name or f"{datetime.now(UTC):%Y-%m-%d}_{suite}_{config.name}_s{seed}"
+    part = f"_holdout{holdout}" if holdout else ""
+    name = report_name or f"{datetime.now(UTC):%Y-%m-%d}_{suite}_{config.name}{part}_s{seed}"
     (REPORTS / f"{name}.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=1, default=str) + "\n",
         encoding="utf-8",
@@ -148,6 +171,11 @@ def main() -> None:
     parser.add_argument("--config", required=True)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--holdout",
+        type=int,
+        help="только вопросы вне подвыборки --limit HOLDOUT (проверка исправлений)",
+    )
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--reindex", action="store_true", help="заново снять схему и индекс")
     parser.add_argument("--no-langfuse", action="store_true")
@@ -161,6 +189,7 @@ def main() -> None:
             concurrency=args.concurrency,
             reindex=args.reindex,
             langfuse=not args.no_langfuse,
+            holdout=args.holdout,
         )
     )
     print(json.dumps(report["summary"], ensure_ascii=False, indent=1))

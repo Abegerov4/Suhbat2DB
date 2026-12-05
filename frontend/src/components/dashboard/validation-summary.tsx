@@ -1,87 +1,91 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+"use client";
+
+import { motion } from "motion/react";
 import { LEVEL_LABELS } from "@/components/analysis/validation-report";
 import type { LevelName, Stats } from "@/lib/api/types";
-import { formatDuration, formatNumber, percent } from "@/lib/format";
+import { formatNumber, percent } from "@/lib/format";
+import { DUR, EASE_OUT, STAGGER } from "@/lib/motion-tokens";
+import { cn } from "@/lib/utils";
 
-/** Где валидатор останавливал SQL: защита в глубину, уровень за уровнем. */
+/**
+ * Путь запроса через пять уровней валидатора, как воронка продаж: сколько SQL
+ * дошло до каждого уровня и сколько выполнено.
+ */
 export function ValidationSummary({ stats }: { stats: Stats }) {
   const total = stats.queries_ok + stats.queries_blocked + stats.queries_failed;
-  const maxBlocked = Math.max(1, ...stats.blocked_by_level.map((b) => b.count));
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Проверка SQL</CardTitle>
-        <CardDescription>
-          На каком уровне валидатор остановил запрос
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-5">
-        <dl className="grid grid-cols-3 gap-2 text-center">
-          <Metric label="выполнено" value={stats.queries_ok} total={total} />
-          <Metric
-            label="заблокировано"
-            value={stats.queries_blocked}
-            total={total}
-          />
-          <Metric
-            label="ошибка БД"
-            value={stats.queries_failed}
-            total={total}
-          />
-        </dl>
-        <ul className="flex flex-col gap-3">
-          {stats.blocked_by_level.map((b) => (
-            <li key={b.level} className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-2 text-sm">
-                <span className="truncate">
-                  <span className="text-muted-foreground">{b.level}.</span>{" "}
-                  {LEVEL_LABELS[b.name as LevelName] ?? b.name}
-                </span>
-                <span className="tabular shrink-0 text-xs text-muted-foreground">
-                  {formatNumber(b.count)}
-                </span>
-              </div>
-              <Progress
-                value={(b.count / maxBlocked) * 100}
-                aria-label={`Остановлено на уровне ${b.level}: ${b.count}`}
-                className="h-1.5"
-              />
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs text-muted-foreground">
-          {stats.avg_duration_ms !== null
-            ? `Среднее время выполнения запроса — ${formatDuration(stats.avg_duration_ms)}`
-            : "Запросов к базе ещё не было"}
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
+  // до уровня k доходят все запросы, кроме остановленных на уровнях раньше него
+  const stages = [
+    { label: "Сгенерировано", count: total },
+    ...stats.blocked_by_level.map((b, i) => ({
+      label: LEVEL_LABELS[b.name as LevelName] ?? b.name,
+      count:
+        total -
+        stats.blocked_by_level.slice(0, i + 1).reduce((t, x) => t + x.count, 0),
+    })),
+  ];
+  // последний уровень — выполнение: прошедшие его запросы и есть выполненные
+  const passed = total ? percent(stats.queries_ok, total) : 0;
 
-function Metric({
-  label,
-  value,
-  total,
-}: {
-  label: string;
-  value: number;
-  total: number;
-}) {
   return (
-    <div className="rounded-lg border px-2 py-2">
-      <dd className="text-lg font-semibold">{formatNumber(value)}</dd>
-      <dt className="text-xs text-muted-foreground">
-        {label}
-        {total > 0 && ` · ${percent(value, total)}%`}
-      </dt>
-    </div>
+    <section
+      aria-labelledby="validation-title"
+      className="rounded-2xl bg-card p-5"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2
+            id="validation-title"
+            className="text-[15px] text-muted-foreground"
+          >
+            Путь запроса
+          </h2>
+          <p className="mt-4 text-[13px]">
+            Пять уровней проверки SQL до выполнения в базе
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="text-xs">Выполнено</p>
+          <p className="mt-1 font-mono text-[32px] leading-none font-medium tabular-nums">
+            {passed}%
+          </p>
+        </div>
+      </div>
+
+      <ol className="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-6">
+        {stages.map((s, i) => {
+          const share = total ? s.count / total : 0;
+          return (
+            <li key={s.label} className="flex min-w-0 flex-col">
+              <span className="text-xs font-medium tabular-nums">
+                {total ? `${percent(s.count, total)}%` : "—"}
+              </span>
+              <span aria-hidden className="mt-2 flex h-28 items-end">
+                {/* столбики растут снизу вверх слева направо, акцент — у выполненных */}
+                <motion.span
+                  className={cn(
+                    "w-full max-w-10 origin-bottom rounded-t-md rounded-b-sm",
+                    i === stages.length - 1 ? "bg-brand" : "bg-chart-muted",
+                  )}
+                  style={{ height: `${Math.max(4, share * 100)}%` }}
+                  initial={{ scaleY: 0 }}
+                  animate={{ scaleY: 1 }}
+                  transition={{
+                    duration: DUR.page,
+                    ease: EASE_OUT,
+                    delay: i * STAGGER.bars * 4,
+                  }}
+                />
+              </span>
+              <span className="mt-2 truncate text-xs text-muted-foreground">
+                {s.label}
+              </span>
+              <span className="text-[13px] tabular-nums">
+                {formatNumber(s.count)}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }

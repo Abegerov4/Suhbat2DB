@@ -11,7 +11,6 @@ import Link from "next/link";
 import { toast } from "sonner";
 
 import { ConnectDialog } from "@/components/datasources/connect-dialog";
-import { DatasourceStatusBadge } from "@/components/datasources/status-badge";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -40,6 +39,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Datasource } from "@/lib/api/types";
 import { formatDateTime, plural } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import {
   useDatasources,
   useDeleteDatasource,
@@ -60,7 +60,7 @@ export default function DatasourcesPage() {
       >
         {isAdmin && <ConnectDialog />}
       </SiteHeader>
-      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-6">
+      <div className="flex flex-1 flex-col gap-4">
         {datasources.isError && (
           <Alert variant="destructive">
             <AlertDescription>{datasources.error.message}</AlertDescription>
@@ -98,6 +98,12 @@ export default function DatasourcesPage() {
   );
 }
 
+const STATUS_LABEL: Record<Datasource["status"], string> = {
+  ready: "Готов к вопросам",
+  indexing: "Индексируется",
+  error: "Ошибка индексации",
+};
+
 function DatasourceCard({
   datasource: d,
   isAdmin,
@@ -109,8 +115,8 @@ function DatasourceCard({
   const remove = useDeleteDatasource();
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="gap-4 rounded-2xl py-5 ring-0">
+      <CardHeader className="px-5">
         <CardTitle className="flex items-center gap-2">
           <Database className="size-4 text-muted-foreground" aria-hidden />
           <span className="truncate">{d.name}</span>
@@ -168,23 +174,41 @@ function DatasourceCard({
           </CardAction>
         )}
       </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
-          <DatasourceStatusBadge status={d.status} />
+      <CardContent className="flex flex-col gap-3 px-5">
+        <dl className="flex flex-col text-[13px]">
+          <div className="flex justify-between gap-3 py-1.5">
+            <dt className="text-muted-foreground">Статус</dt>
+            <dd className="flex items-center gap-2">
+              <span
+                aria-hidden
+                className={cn(
+                  "size-1.5 rounded-full",
+                  d.status === "ready"
+                    ? "bg-status-good"
+                    : d.status === "error"
+                      ? "bg-status-critical"
+                      : "bg-muted-foreground",
+                )}
+              />
+              {STATUS_LABEL[d.status]}
+            </dd>
+          </div>
           {d.indexed_at && (
-            <span className="text-xs text-muted-foreground">
-              индекс: {formatDateTime(d.indexed_at)}
-            </span>
+            <div className="flex justify-between gap-3 border-t border-dashed py-1.5">
+              <dt className="text-muted-foreground">Схема прочитана</dt>
+              <dd className="tabular-nums">{formatDateTime(d.indexed_at)}</dd>
+            </div>
           )}
-        </div>
+        </dl>
         {d.status === "error" && d.error && (
           <p className="line-clamp-3 text-xs break-words text-status-critical">
             {d.error}
           </p>
         )}
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
+          className="w-fit rounded-full px-3"
           asChild
           disabled={d.status !== "ready"}
         >

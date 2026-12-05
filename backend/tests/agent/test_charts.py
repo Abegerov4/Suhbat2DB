@@ -26,7 +26,7 @@ def result(columns: list[tuple[str, str]], rows: list[list[Any]]) -> QueryResult
             [["2026-01-01", 1], ["2026-02-01", 2]],
             "line",
         ),
-        ([("region", "text"), ("revenue", "numeric")], [["A", 1], ["B", 2], ["C", 3]], "pie"),
+        ([("region", "text"), ("revenue", "numeric")], [["A", 1], ["B", 2], ["C", 3]], "bar"),
         ([("region", "text"), ("revenue", "numeric")], [[str(i), i] for i in range(1, 10)], "bar"),
         ([("region", "text"), ("delta", "numeric")], [["A", -1], ["B", 2]], "bar"),
         ([("region", "text"), ("revenue", "numeric")], [[str(i), i] for i in range(40)], None),
@@ -40,6 +40,34 @@ def test_choose_chart(
 ) -> None:
     chart = choose_chart(result(columns, rows))
     assert (chart.type if chart else None) == expected
+
+
+THREE = [["A", 1], ["B", 2], ["C", 3]]
+
+
+@pytest.mark.parametrize(
+    ("sql", "expected"),
+    [
+        ("SELECT r.name AS region, sum(o.total) AS revenue FROM o GROUP BY 1", "pie"),
+        ("SELECT channel AS region, count(*) AS revenue FROM o GROUP BY 1", "pie"),
+        # средний чек и доля — не части целого
+        ("SELECT channel AS region, avg(total) AS revenue FROM o GROUP BY 1", "bar"),
+        ("SELECT channel AS region, 100.0 * sum(a) / sum(b) AS revenue FROM o GROUP BY 1", "bar"),
+        # сумма, посчитанная в CTE
+        (
+            "WITH t AS (SELECT c, sum(total) AS s FROM o GROUP BY c) "
+            "SELECT t.c AS region, t.s AS revenue FROM t",
+            "pie",
+        ),
+        ("SELECT a AS region, sum(x) AS revenue FROM o UNION SELECT b, 1 FROM p", "bar"),
+        ("not sql at all (", "bar"),
+        (None, "bar"),
+    ],
+)
+def test_pie_only_for_parts_of_a_whole(sql: str | None, expected: str) -> None:
+    columns = [("region", "text"), ("revenue", "numeric")]
+    chart = choose_chart(result(columns, THREE), sql=sql)
+    assert chart is not None and chart.type == expected
 
 
 def test_ungrounded_numbers() -> None:

@@ -1,27 +1,31 @@
 "use client";
 
 import { Check, CircleX, Copy, Wrench } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { LEVEL_LABELS } from "@/components/analysis/validation-report";
 import type { Attempt } from "@/lib/turn";
-import { highlightSql } from "@/lib/highlight";
+import { formatSql } from "@/lib/format-sql";
+import { HANG_CH, highlightSql } from "@/lib/highlight";
 
 export function SqlCode({ sql }: { sql: string }) {
   const [html, setHtml] = useState<{ sql: string; html: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
+  // показывается отформатированный запрос, копируется исходный
+  const shown = useMemo(() => formatSql(sql), [sql]);
+
   useEffect(() => {
     let alive = true;
-    highlightSql(sql)
+    highlightSql(shown)
       .then((h) => alive && setHtml({ sql, html: h }))
       .catch(() => alive && setHtml(null));
     return () => {
       alive = false;
     };
-  }, [sql]);
+  }, [sql, shown]);
 
   async function copy() {
     await navigator.clipboard.writeText(sql);
@@ -30,7 +34,7 @@ export function SqlCode({ sql }: { sql: string }) {
   }
 
   return (
-    <div className="group relative rounded-lg border bg-muted/40">
+    <div className="group relative min-w-0 rounded-lg border bg-muted/40">
       <Button
         variant="ghost"
         size="icon-sm"
@@ -42,13 +46,24 @@ export function SqlCode({ sql }: { sql: string }) {
       </Button>
       {html?.sql === sql ? (
         <div
-          className="overflow-x-auto p-3 pr-10 font-mono text-xs leading-relaxed [&_pre]:bg-transparent!"
+          className="overflow-x-auto p-3 pr-10 font-mono text-xs leading-relaxed [font-variant-ligatures:none] [&_pre]:bg-transparent! [&_pre]:whitespace-pre-wrap"
           // HTML формирует shiki из текста SQL: все символы экранированы
           dangerouslySetInnerHTML={{ __html: html.html }}
         />
       ) : (
-        <pre className="overflow-x-auto p-3 pr-10 font-mono text-xs leading-relaxed">
-          {sql}
+        <pre className="p-3 pr-10 font-mono text-xs leading-relaxed [font-variant-ligatures:none] whitespace-pre-wrap">
+          {shown.split("\n").map((line, i) => {
+            const hang = line.length - line.trimStart().length + HANG_CH;
+            return (
+              <span
+                key={i}
+                className="block"
+                style={{ paddingLeft: `${hang}ch`, textIndent: `-${hang}ch` }}
+              >
+                {line}
+              </span>
+            );
+          })}
         </pre>
       )}
     </div>

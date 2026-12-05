@@ -1,0 +1,8 @@
+# Сравнение моделей: весь агент на Claude Haiku 5.5 (самая дешёвая модель Anthropic).
+# temperature у новых Claude не задаётся; рассуждения (thinking) — по умолчанию модели.
+description: Агент целиком на claude-haiku-5-5
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: claude-haiku-5-5
+  explain: claude-haiku-5-5

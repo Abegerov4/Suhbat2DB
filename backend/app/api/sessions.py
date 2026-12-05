@@ -1,17 +1,25 @@
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Response, status
+from fastapi import APIRouter, Query, Response, status
 from fastapi.sse import EventSourceResponse
-from sqlalchemy import select
+from sqlalchemy import exists, or_, select, update
 
 from app.agent.runner import RunContext
 from app.api.deps import CurrentUser, DbSession, Runner
 from app.core.errors import AppError, not_found
 from app.models import ChatSession, Datasource, DatasourceStatus, Message, MessageRole, User
 from app.schemas.agent import ChartSpec, ClarificationRequest, ErrorEvent, QueryResult
-from app.schemas.api import ClarifyRequest, MessageCreate, MessageOut, SessionCreate, SessionOut
-from app.services.chat import acquire_session, stop_turn, stream_turn
+from app.schemas.api import (
+    ClarifyRequest,
+    MessageCreate,
+    MessageOut,
+    SessionCreate,
+    SessionOut,
+    SessionSearchHit,
+    SessionUpdate,
+)
+from app.services.chat import acquire_session, is_busy, stop_and_wait, stop_turn, stream_turn
 
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -58,9 +66,80 @@ async def list_sessions(db: DbSession, user: CurrentUser) -> list[SessionOut]:
     rows = await db.scalars(
         select(ChatSession)
         .where(ChatSession.user_id == user.id)
-        .order_by(ChatSession.updated_at.desc())
+        .order_by(ChatSession.pinned.desc(), ChatSession.updated_at.desc())
     )
     return [SessionOut.model_validate(s) for s in rows]
+
+
+SEARCH_LIMIT = 20
+SNIPPET_RADIUS = 60  # символов по обе стороны от совпадения
+
+
+def like_pattern(text: str) -> str:
+    """Подстрока для ILIKE: % и _ из запроса пользователя ищутся буквально."""
+    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def snippet(text: str, query: str) -> str:
+    """Фрагмент сообщения вокруг первого совпадения, в одну строку."""
+    flat = " ".join(text.split())
+    at = flat.lower().find(query.lower())
+    if at < 0:
+        return flat[: SNIPPET_RADIUS * 2]
+    start, end = max(0, at - SNIPPET_RADIUS), at + len(query) + SNIPPET_RADIUS
+    # границы фрагмента — по словам, чтобы он не начинался с «…редний чек»
+    if start:
+        space = flat.find(" ", start, at)
+        start = space + 1 if space >= 0 else start
+    if end < len(flat):
+        space = flat.rfind(" ", at + len(query), end)
+        end = space if space >= 0 else end
+    return ("…" if start else "") + flat[start:end] + ("…" if end < len(flat) else "")
+
+
+@router.get("/search")
+async def search_sessions(
+    db: DbSession,
+    user: CurrentUser,
+    q: str = Query(min_length=2, max_length=200),
+) -> list[SessionSearchHit]:
+    """Поиск по названиям диалогов и тексту переписки (вопросы и ответы агента)."""
+    query = q.strip()
+    pattern = like_pattern(query)
+    in_messages = (
+        select(Message.id)
+        .where(Message.session_id == ChatSession.id, Message.content.ilike(pattern))
+        .correlate(ChatSession)
+    )
+    sessions = (
+        await db.scalars(
+            select(ChatSession)
+            .where(
+                ChatSession.user_id == user.id,
+                or_(ChatSession.title.ilike(pattern), exists(in_messages)),
+            )
+            .order_by(ChatSession.pinned.desc(), ChatSession.updated_at.desc())
+            .limit(SEARCH_LIMIT)
+        )
+    ).all()
+    hits = []
+    for session in sessions:
+        text = None
+        if query.lower() not in session.title.lower():
+            text = await db.scalar(
+                select(Message.content)
+                .where(Message.session_id == session.id, Message.content.ilike(pattern))
+                .order_by(Message.created_at)
+                .limit(1)
+            )
+        hits.append(
+            SessionSearchHit(
+                session=SessionOut.model_validate(session),
+                snippet=snippet(text, query) if text else None,
+            )
+        )
+    return hits
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
@@ -74,6 +153,46 @@ async def create_session(body: SessionCreate, db: DbSession, user: CurrentUser) 
     db.add(session)
     await db.commit()
     return SessionOut.model_validate(session)
+
+
+@router.patch("/{session_id}")
+async def update_session(
+    session_id: uuid.UUID, body: SessionUpdate, db: DbSession, user: CurrentUser
+) -> SessionOut:
+    """Переименовать диалог или закрепить его в избранном."""
+    session = await own_session(db, session_id, user)
+    values: dict[str, Any] = body.model_dump(exclude_unset=True, exclude_none=True)
+    if values:
+        # updated_at не трогается: переименованный диалог остаётся в своей дате списка
+        await db.execute(
+            update(ChatSession)
+            .where(ChatSession.id == session.id)
+            .values(**values, updated_at=ChatSession.updated_at)
+        )
+        await db.commit()
+        await db.refresh(session)
+    return SessionOut.model_validate(session)
+
+
+@router.delete("/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_session(
+    session_id: uuid.UUID, db: DbSession, user: CurrentUser, runner: Runner
+) -> Response:
+    """Удалить диалог: сообщения и оценки удаляются каскадом, журнал SQL остаётся.
+
+    Если агент ещё отвечает, ход сначала останавливается: иначе он сохранил бы
+    ответ в уже удалённый диалог.
+    """
+    session = await own_session(db, session_id, user)
+    await stop_and_wait(session_id)
+    if is_busy(session_id):
+        raise AppError(
+            status.HTTP_409_CONFLICT, "session_busy", "Агент ещё отвечает в этом диалоге"
+        )
+    await runner.forget(session_id)
+    await db.delete(session)
+    await db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/{session_id}/messages")

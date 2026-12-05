@@ -8,7 +8,7 @@ from sqlglot import parse_one
 
 from evals.build_benchmarks import to_postgres
 from evals.config import load_config
-from evals.datasets import load_suite, stratified
+from evals.datasets import holdout, load_suite, stratified
 from evals.hardness import hardness
 
 
@@ -63,6 +63,15 @@ def test_stratified_is_deterministic_and_proportional() -> None:
     assert [c.id for c in a] == [c.id for c in b] and len(a) == 20
     assert Counter(c.difficulty for c in a) == {"easy": 5, "medium": 5, "hard": 5, "extra": 5}
     assert stratified(cases, 1000) == cases
+
+
+def test_holdout_excludes_the_analysed_subset() -> None:
+    cases = load_suite("spider_subset")
+    seen = {c.id for c in stratified(cases, 100, seed=0)}
+    rest = holdout(cases, 100)
+    assert len(rest) == 100 and not seen & {c.id for c in rest}
+    levels = Counter(c.difficulty for c in rest)
+    assert levels == {"easy": 25, "medium": 25, "hard": 25, "extra": 25}
 
 
 def test_to_postgres() -> None:

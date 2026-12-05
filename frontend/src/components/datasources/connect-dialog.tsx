@@ -40,7 +40,7 @@ export function ConnectDialog() {
       }}
     >
       <DialogTrigger asChild>
-        <Button size="sm">
+        <Button className="h-10 rounded-full px-4">
           <Plus aria-hidden />
           Подключить
         </Button>

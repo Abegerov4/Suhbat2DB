@@ -2,9 +2,9 @@
 
 import uuid
 from datetime import date, datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints
 
 from app.models import DatasourceStatus, MessageRole, UserRole
 from app.schemas.agent import (
@@ -32,6 +32,33 @@ class UserOut(ORMModel):
     id: uuid.UUID
     email: str
     role: UserRole
+    full_name: str | None = None
+    position: str | None = None
+
+
+class MemberCreate(BaseModel):
+    """Новый сотрудник: администратор БД задаёт временный пароль."""
+
+    email: EmailStr
+    full_name: str = Field(min_length=2, max_length=120)
+    position: str | None = Field(default=None, max_length=120)
+    role: UserRole = UserRole.ANALYST
+    password: str = Field(min_length=8, max_length=128)
+
+
+class MemberUpdate(BaseModel):
+    full_name: str | None = Field(default=None, min_length=2, max_length=120)
+    position: str | None = Field(default=None, max_length=120)
+    role: UserRole | None = None
+
+
+class TeamMemberOut(UserOut):
+    """Сотрудник в разделе «Команда»: профиль и активность в диалогах."""
+
+    created_at: datetime
+    sessions: int
+    questions: int
+    last_active_at: datetime | None
 
 
 class Token(BaseModel):
@@ -73,7 +100,26 @@ class SessionOut(ORMModel):
     id: uuid.UUID
     datasource_id: uuid.UUID
     title: str
+    pinned: bool = False
     created_at: datetime
+
+
+class SessionSearchHit(BaseModel):
+    """Диалог, найденный по названию или по тексту переписки."""
+
+    session: SessionOut
+    # фрагмент сообщения вокруг совпадения; None — совпало только название
+    snippet: str | None = None
+
+
+class SessionUpdate(BaseModel):
+    """Переименование и закрепление диалога; поля без значения не меняются."""
+
+    title: (
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+        | None
+    ) = None
+    pinned: bool | None = None
 
 
 class MessageCreate(BaseModel):
@@ -138,3 +184,51 @@ class StatsOut(BaseModel):
     feedback_up: int
     feedback_down: int
     activity: list[DailyActivity]
+
+
+class AgentModel(BaseModel):
+    task: str
+    model: str
+
+
+class AgentInfo(BaseModel):
+    provider: str
+    mode: str
+    models: list[AgentModel]
+
+
+class Share(BaseModel):
+    """Значение в разрезе: месяц, товар, категория, регион, канал, способ оплаты."""
+
+    name: str
+    value: float
+    group: str | None = None
+    count: int | None = None
+
+
+class InsightsKpi(BaseModel):
+    revenue: float
+    revenue_prev: float
+    orders: int
+    orders_prev: int
+    avg_check: float
+    avg_check_prev: float
+    new_customers: int
+    new_customers_prev: int
+    returns: float
+    returns_prev: float
+
+
+class Insights(BaseModel):
+    """Сводка продаж за последние period_days дней до data_until и за такой же период до них."""
+
+    supported: bool
+    period_days: int
+    data_until: date | None = None
+    kpi: InsightsKpi | None = None
+    monthly: list[Share] = []
+    top_products: list[Share] = []
+    categories: list[Share] = []
+    regions: list[Share] = []
+    channels: list[Share] = []
+    payments: list[Share] = []

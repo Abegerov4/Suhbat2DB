@@ -51,6 +51,7 @@ class AgentState(TypedDict, total=False):
     examples: list[dict[str, str]]
     # генерация и проверка
     sql: str | None
+    column_labels: list[dict[str, Any]]  # подписи и единицы столбцов от генератора SQL
     attempts: int
     feedback: list[Feedback]
     normalized_sql: str | None
@@ -74,6 +75,7 @@ def new_turn(question: str) -> AgentState:
         linked_tables=[],
         examples=[],
         sql=None,
+        column_labels=[],
         attempts=0,
         feedback=[],
         normalized_sql=None,

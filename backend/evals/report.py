@@ -170,12 +170,109 @@ def security() -> list[str]:
     return lines
 
 
+# Сравнение моделей: та же система, другая модель во всех узлах (gpt-4.1 → Claude Haiku 5.5)
+MODEL_PAIRS = (("agent", "agent_haiku"), ("baseline", "baseline_haiku"))
+
+
+def model_comparison() -> list[str]:
+    lines = [
+        "| Set | System | gpt-4.1 EX, % | Haiku 5.5 EX, % | Diff, pp | 95% CI "
+        "| Haiku better / worse | p (McNemar) | gpt-4.1 $ / q | Haiku $ / q | Haiku refusals |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for suite in ("spider_subset", "bird_subset"):
+        for base, other in MODEL_PAIRS:
+            a, b = latest(suite, base), latest(suite, other)
+            if not a or not b:
+                continue
+            sa, sb, r = a["summary"], b["summary"], compare(a, b)
+            m = r["mcnemar"]
+            lines.append(
+                f"| {suite} | {base} | {pct(sa['ex'])} {ci(sa['ex_ci95'])} | "
+                f"{pct(sb['ex'])} {ci(sb['ex_ci95'])} | {100 * r['diff']:+.1f} | "
+                f"[{100 * r['diff_ci95'][0]:+.1f}; {100 * r['diff_ci95'][1]:+.1f}] | "
+                f"{m['b01']} / {m['b10']} | {p_value(m['p_value'])} | "
+                f"{sa['cost_usd_per_question']:.4f} | {sb['cost_usd_per_question']:.4f} | "
+                f"{sb['refusals']} |"
+            )
+    return lines
+
+
+def output_rules() -> list[str]:
+    """Эксперимент 7: правила вывода столбцов в промпте генератора (agent_haiku → v2)."""
+    lines = [
+        "| Set | Before EX, % | After EX, % | Diff, pp | Fixed / broken | p (McNemar) "
+        "| Relaxed before → after, % | Baseline EX, % | After vs baseline p |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    # holdout100 — 100 вопросов Spider, которые не участвовали в разборе ошибок
+    runs = (
+        ("spider_subset", ""),
+        ("spider_subset", "_holdout100"),
+        ("bird_subset", ""),
+        ("demo_ru", ""),
+    )
+    for suite, part in runs:
+        a, b = latest(suite, f"agent_haiku{part}"), latest(suite, f"agent_haiku_v2{part}")
+        if not a or not b:
+            continue
+        sa, sb, r = a["summary"], b["summary"], compare(a, b)
+        m = r["mcnemar"]
+        base = latest(suite, f"baseline_haiku{part}")
+        vs_base = "—"
+        base_ex = "—"
+        if base:
+            base_ex = pct(base["summary"]["ex"])
+            vs_base = p_value(compare(base, b)["mcnemar"]["p_value"])
+        lines.append(
+            f"| {suite}{part} | {pct(sa['ex'])} | {pct(sb['ex'])} {ci(sb['ex_ci95'])} | "
+            f"{100 * r['diff']:+.1f} | {m['b01']} / {m['b10']} | {p_value(m['p_value'])} | "
+            f"{pct(sa['ex_relaxed'])} → {pct(sb['ex_relaxed'])} | {base_ex} | {vs_base} |"
+        )
+    return lines
+
+
+def demo_questions() -> list[str]:
+    """Набор demo_ru: бизнес-вопросы к демо-базе разной сложности (агент на Haiku 5.5)."""
+    r = latest("demo_ru", "agent_haiku_v2")
+    if not r:
+        return []
+    s = r["summary"]
+    lines = [
+        "| Difficulty | n | EX, % | Relaxed EX, % |",
+        "|---|---|---|---|",
+    ]
+    for level in ("simple", "medium", "hard", "ambiguous"):
+        block = s["by_difficulty"].get(level)
+        if block:
+            lines.append(
+                f"| {level} | {block['n']} | {pct(block['ex'])} {ci(block['ex_ci95'])} | "
+                f"{pct(block['ex_relaxed'])} |"
+            )
+    det = s["ambiguity_detection"]
+    lines += [
+        f"| **total** | **{s['n']}** | **{pct(s['ex'])}** {ci(s['ex_ci95'])} | "
+        f"{pct(s['ex_relaxed'])} |",
+        "",
+        "| Clarification precision / recall | Unnecessary clarifications, % | Refusals "
+        "| $ / question | p50, s |",
+        "|---|---|---|---|---|",
+        f"| {det['precision']:.2f} / {det['recall']:.2f} | "
+        f"{pct(s['over_clarification_rate'])} | {s['refusals']} | "
+        f"{s['cost_usd_per_question']:.4f} | {s['latency_p50_s'] or '—'} |",
+    ]
+    return lines
+
+
 def main() -> None:
     sections = (
         ("Experiment 1. Baseline vs agent", experiment1),
         ("Agent: self-correction, table selection, cost", agent_details),
         ("Experiment 2. Ambiguity clarification", experiment2),
         ("Security", security),
+        ("Experiment 6. Model comparison: gpt-4.1 vs Claude Haiku 5.5", model_comparison),
+        ("Experiment 7. Output rules of the SQL generator", output_rules),
+        ("Business questions on the demo database (demo_ru, Haiku 5.5)", demo_questions),
     )
     print("\n\n".join(f"### {title}\n\n" + "\n".join(section()) for title, section in sections))
 

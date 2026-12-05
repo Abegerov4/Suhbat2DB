@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.agent.factory import create_agent, reindex_missing
-from app.api import auth, datasources, health, messages, sessions, stats
+from app.api import auth, datasources, health, insights, messages, sessions, stats, users
 from app.api.deps import set_runner
 from app.bootstrap import bootstrap
 from app.core.config import get_settings
@@ -47,7 +47,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
         expose_headers=["x-request-id"],
     )
-    for module in (health, auth, datasources, sessions, messages, stats):
+    for module in (health, auth, datasources, insights, sessions, messages, stats, users):
         app.include_router(module.router, prefix="/api")
     return app
 

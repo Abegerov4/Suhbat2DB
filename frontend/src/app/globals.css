@@ -7,9 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-manrope);
+  --color-page: var(--page);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-chart-muted: var(--chart-muted);
   --color-chart-6: var(--chart-6);
   --color-chart-7: var(--chart-7);
   --color-chart-8: var(--chart-8);
@@ -85,25 +89,31 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  /* фирменный синий логотипа; белый текст на нём — 5,4:1 (WCAG AA) */
-  --primary: #256abf;
-  --primary-foreground: #ffffff;
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: #5598e7;
+  /* нейтральная палитра интерфейса: фон, поверхности и текст без оттенка цвета */
+  /* серый фон страницы, светлое «окно» приложения и белые карточки */
+  --page: #dfe0e2;
+  --background: #f4f4f4;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  /* главное действие — тёмная кнопка; синий остаётся акцентом выбора и графиков */
+  --primary: #121311;
+  --primary-foreground: #f6f6f3;
+  --secondary: #eeeeee;
+  --secondary-foreground: #141414;
+  --muted: #eeeeee;
+  --muted-foreground: #666666;
+  --accent: #eeeeee;
+  --accent-foreground: #141414;
+  --destructive: #b83c27;
+  --border: rgb(0 0 0 / 7%);
+  --input: rgb(0 0 0 / 12%);
+  --ring: #2a78d6;
+  /* фирменный синий логотипа; белый текст на нём — 4,6:1 */
+  --brand: #2a78d6;
+  --brand-foreground: #ffffff;
   /* категориальная палитра графиков: порядок фиксирован, проверен на CVD (dataviz) */
   --chart-1: #2a78d6;
   --chart-2: #eb6834;
@@ -113,42 +123,47 @@
   --chart-6: #008300;
   --chart-7: #6250d6;
   --chart-8: #e34948;
+  /* нейтральные столбцы графиков рядом с одним выделенным */
+  --chart-muted: #e3e3e3;
+  /* акцентный текст (ссылки, подсветка совпадений) */
+  --brand-text: #1f65bb;
   /* статусы проверки SQL — только вместе с иконкой и подписью */
-  /* акцентный текст (ссылки, надзаголовки) */
-  --brand-text: #1c5cab;
-  --status-good: #0a7d0a;
+  --status-good: #1f7a45;
   --status-warning: #b77900;
-  --status-critical: #d03b3b;
+  --status-critical: #b83c27;
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #256abf;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8f1fc;
-  --sidebar-accent-foreground: #1c5cab;
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: #5598e7;
+  --sidebar: #fbfbfa;
+  --sidebar-foreground: #141513;
+  --sidebar-primary: #121311;
+  --sidebar-primary-foreground: #f6f6f3;
+  --sidebar-accent: #e4e5e1;
+  --sidebar-accent-foreground: #141513;
+  --sidebar-border: rgb(20 21 19 / 9%);
+  --sidebar-ring: #2a78d6;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: #256abf;
-  --primary-foreground: #ffffff;
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --page: #050505;
+  --background: #0e0e0e;
+  --foreground: #f2f2ee;
+  --card: #181818;
+  --card-foreground: #f2f2ee;
+  --popover: #181818;
+  --popover-foreground: #f2f2ee;
+  --primary: #f2f2ee;
+  --primary-foreground: #141513;
+  --secondary: #242424;
+  --secondary-foreground: #f2f2ee;
+  --muted: #242424;
+  --muted-foreground: #93958e;
+  --accent: #242424;
+  --accent-foreground: #f2f2ee;
+  --destructive: #f08067;
+  --border: rgb(242 242 238 / 9%);
+  --input: rgb(242 242 238 / 15%);
   --ring: #3987e5;
+  --brand: #3987e5;
+  --brand-foreground: #ffffff;
   --chart-1: #3987e5;
   --chart-2: #d95926;
   --chart-3: #199e70;
@@ -157,17 +172,18 @@
   --chart-6: #008300;
   --chart-7: #9085e9;
   --chart-8: #e66767;
-  --brand-text: #86b6ef;
-  --status-good: #0ca30c;
+  --chart-muted: #333333;
+  --brand-text: #6aa6ee;
+  --status-good: #58c784;
   --status-warning: #fab219;
-  --status-critical: #e66767;
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: #256abf;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #16243a;
-  --sidebar-accent-foreground: #b7d3f6;
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --status-critical: #f08067;
+  --sidebar: #181916;
+  --sidebar-foreground: #f2f2ee;
+  --sidebar-primary: #f2f2ee;
+  --sidebar-primary-foreground: #141513;
+  --sidebar-accent: #23241f;
+  --sidebar-accent-foreground: #f2f2ee;
+  --sidebar-border: rgb(242 242 238 / 9%);
   --sidebar-ring: #3987e5;
 }
 
@@ -198,4 +214,60 @@
 .dark .shiki,
 .dark .shiki span {
   color: var(--shiki-dark);
+}
+
+/* смена темы «шторкой»: без стандартного crossfade, новая тема открывается clip-path */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* ячейка таблицы: значение сначала бледное, потом полное */
+@keyframes cell-in {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* «Думаю»: по тексту бежит блик */
+@keyframes text-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.text-shimmer {
+  background: linear-gradient(
+      90deg,
+      var(--muted-foreground) 35%,
+      var(--foreground) 50%,
+      var(--muted-foreground) 65%
+    )
+    0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 1.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer {
+    animation: none;
+    color: var(--muted-foreground);
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

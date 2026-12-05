@@ -1,5 +1,6 @@
 """Пароли (argon2), JWT и шифрование строк подключения (Fernet)."""
 
+import asyncio
 import uuid
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
@@ -23,6 +24,17 @@ def hash_password(password: str) -> str:
 
 def verify_password(password: str, hashed: str | None) -> bool:
     return password_hash.verify(password, hashed or DUMMY_HASH) and hashed is not None
+
+
+# argon2 нагружает CPU на десятки миллисекунд (под нагрузкой — на секунды).
+# В обработчиках запросов хэширование идёт в отдельном потоке, иначе оно
+# блокирует event loop и вместе с ним все остальные запросы и SSE-потоки.
+async def hash_password_async(password: str) -> str:
+    return await asyncio.to_thread(hash_password, password)
+
+
+async def verify_password_async(password: str, hashed: str | None) -> bool:
+    return await asyncio.to_thread(verify_password, password, hashed)
 
 
 def create_access_token(user_id: uuid.UUID) -> str:

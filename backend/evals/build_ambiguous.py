@@ -96,7 +96,7 @@ def units(cond: str, join: str = "") -> str:
 
 
 def avg_check(cond: str, join: str = "") -> str:
-    return f"SELECT ROUND(AVG(o.total_amount), 2) AS avg_check FROM orders o {join} WHERE {where(NOT_CANCELLED, cond)}"
+    return f"SELECT AVG(o.total_amount) AS avg_check FROM orders o {join} WHERE {where(NOT_CANCELLED, cond)}"
 
 
 ALMATY_CITY = "r.name = 'Алматы'"
@@ -406,11 +406,11 @@ def items() -> list[Item]:
                 [
                     (
                         "цена на момент продажи (order_items.unit_price)",
-                        f"SELECT ROUND(AVG(oi.unit_price), 2) AS avg_price FROM orders o {ITEMS_JOIN} WHERE {cond}",
+                        f"SELECT AVG(oi.unit_price) AS avg_price FROM orders o {ITEMS_JOIN} WHERE {cond}",
                     ),
                     (
                         "текущая цена из каталога (products.price)",
-                        f"SELECT ROUND(AVG(p.price), 2) AS avg_price FROM orders o {ITEMS_JOIN} WHERE {cond}",
+                        f"SELECT AVG(p.price) AS avg_price FROM orders o {ITEMS_JOIN} WHERE {cond}",
                     ),
                 ],
                 ["schema"],
@@ -450,7 +450,7 @@ def items() -> list[Item]:
         clear("Выручка в городе Алматы (без области) за 2025 год", revenue(where(cal_year("o.created_at", 2025), ALMATY_CITY), REGION_JOIN)),
         clear("Выручка в Алматинской области без города Алматы за 2025 год", revenue(where(cal_year("o.created_at", 2025), "r.name = 'Алматинская область'"), REGION_JOIN)),
         clear("Выручка в Астане за 2025 год", revenue(where(cal_year("o.created_at", 2025), "r.name = 'Астана'"), REGION_JOIN)),
-        clear("Средний чек онлайн и в магазинах за 2025 год", f"SELECT o.channel, ROUND(AVG(o.total_amount), 2) AS avg_check FROM orders o WHERE {where(NOT_CANCELLED, cal_year('o.created_at', 2025))} GROUP BY o.channel"),
+        clear("Средний чек онлайн и в магазинах за 2025 год", f"SELECT o.channel, AVG(o.total_amount) AS avg_check FROM orders o WHERE {where(NOT_CANCELLED, cal_year('o.created_at', 2025))} GROUP BY o.channel"),
         clear("Средний чек за 2026 год", avg_check(cal_year("o.created_at", 2026))),
         clear("Сколько заказов оформлялось в каждом месяце 2025 года, включая отменённые?", f"SELECT date_trunc('month', o.created_at) AS month, COUNT(*) AS orders FROM orders o WHERE {cal_year('o.created_at', 2025)} GROUP BY 1 ORDER BY 1"),
         clear("Количество заказов по каналам продаж за 2026 год", f"SELECT o.channel, COUNT(*) AS orders FROM orders o WHERE {where(NOT_CANCELLED, cal_year('o.created_at', 2026))} GROUP BY o.channel"),
@@ -470,8 +470,8 @@ def items() -> list[Item]:
         clear("Сколько менеджеров уволено в каждом регионе?", "SELECT r.name AS region, COUNT(*) AS fired FROM managers m JOIN regions r ON r.id = m.region_id WHERE m.fired_at IS NOT NULL GROUP BY r.name"),
         clear("Сколько товаров снято с продажи?", "SELECT COUNT(*) AS discontinued FROM products p WHERE p.is_discontinued"),
         clear("Сколько товаров в каждой категории?", "SELECT cat.name AS category, COUNT(*) AS products FROM products p JOIN categories cat ON cat.id = p.category_id GROUP BY cat.name"),
-        clear("Средняя текущая цена смартфонов в каталоге", "SELECT ROUND(AVG(p.price), 2) AS avg_price FROM products p JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Смартфоны'"),
-        clear("Средняя цена продажи ноутбуков в 2025 году по позициям заказов", f"SELECT ROUND(AVG(oi.unit_price), 2) AS avg_price FROM orders o {ITEMS_JOIN} WHERE {where(NOT_CANCELLED, cal_year('o.created_at', 2025), "cat.name = 'Ноутбуки'")}"),
+        clear("Средняя текущая цена смартфонов в каталоге", "SELECT AVG(p.price) AS avg_price FROM products p JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Смартфоны'"),
+        clear("Средняя цена продажи ноутбуков в 2025 году по позициям заказов", f"SELECT AVG(oi.unit_price) AS avg_price FROM orders o {ITEMS_JOIN} WHERE {where(NOT_CANCELLED, cal_year('o.created_at', 2025), "cat.name = 'Ноутбуки'")}"),
         clear("Какой самый дорогой товар в каталоге?", "SELECT p.name, p.price FROM products p ORDER BY p.price DESC LIMIT 1"),
         clear("Сумма скидок по заказам за 2025 год", f"SELECT SUM(o.discount_amount) AS discounts FROM orders o WHERE {where(NOT_CANCELLED, cal_year('o.created_at', 2025))}"),
         clear("Выручка онлайн-заказов за 2024 год", revenue(where(cal_year("o.created_at", 2024), "o.channel = 'online'"))),

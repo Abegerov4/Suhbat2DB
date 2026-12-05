@@ -29,3 +29,7 @@ class AgentRunner(Protocol):
         clarification: ClarificationRequest,
         answers: list[ClarificationAnswer],
     ) -> AsyncIterator[AgentEvent]: ...
+
+    async def forget(self, session_id: uuid.UUID) -> None:
+        """Удалить состояние диалога (чекпоинты графа) при удалении сессии."""
+        ...

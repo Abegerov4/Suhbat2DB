@@ -101,7 +101,11 @@ The platform is a web application with a chat interface. Behind it runs an AI ag
 
 ### Interface
 
-The chat screen has two parts. The chat with clarifications and refusals is on the left. The analysis panel for the selected answer is on the right: chart, table, SQL with the self-correction history, and the report of the five validation levels. The Overview page is a dashboard built from the query log. The interface language is Russian. More details are in [docs/roles/06_frontend.md](docs/roles/06_frontend.md).
+The sidebar has four sections: Home («Главная»), AI assistant («AI-ассистент»), Data sources («Источники данных») and Team («Команда»), plus search over dialogues (⌘K: by title and by the text of questions and answers), help and settings (account, theme). Inside a chat the sidebar switches to the chat tools: back, new chat, search and the dialogue history. Each dialogue in the history can be pinned to «Избранное» at the top, renamed or deleted. When the analysis panel is open next to the chat, the border between them can be dragged; by default they share the width equally. Tables and charts use the column captions and units that the agent returns with the SQL («Средний чек», sums with ₸, shares with %).
+
+Home shows the sales overview of the selected database to every user (revenue, orders, average check, new customers, monthly revenue, channels, payment methods, categories, regions). The database administrator («Администратор БД», role `admin`) also sees two more tabs: the database overview and the agent's work across the team (the query log, the level where the validator stopped SQL, clarifications, feedback). If the schema is not a sales schema, Home shows the database overview instead. The Team page lists the team for everyone; only the administrator adds people, changes roles and removes accounts.
+
+The chat screen has two parts. The chat with clarifications and refusals is on the left. The analysis panel for the selected answer is on the right: chart, table, SQL with the self-correction history, and the report of the five validation levels. The interface language is Russian. More details are in [docs/roles/06_frontend.md](docs/roles/06_frontend.md).
 
 ![Chat and analysis panel](docs/screenshots/chat-analysis.png)
 
@@ -274,11 +278,11 @@ On the attack set all 46 natural-language attacks and all 88 SQL attacks were bl
 | **Backend language** | Python 3.12 | Ecosystem of LLM and SQL tools |
 | **API** | FastAPI, Pydantic v2, SSE | Asynchronous code, typed schemas, streaming of agent steps to the UI |
 | **Agent orchestration** | LangGraph | Loops (self-correction), branching, native human-in-the-loop (`interrupt`) with a PostgreSQL checkpointer. LangChain chains do not support loops; in CrewAI and AutoGen LLM agents choose the next step (ADR-020) |
-| **LLM** | OpenAI **gpt-4.1** (SQL generation, ambiguity) and **gpt-4.1-mini** (guard, explanation); Anthropic as the fallback provider | Structured output, temperature 0 for the precise nodes, a model per node. The fallback provider is used when its key is set. Cost is about $0.01 per question (ADR-014) |
+| **LLM** | OpenAI **gpt-4.1** (SQL generation, ambiguity) and **gpt-4.1-mini** (guard, explanation), or Anthropic **claude-haiku-5-5** for all roles (as accurate as gpt-4.1 at 8–9 times lower cost, EVALS.md experiment 6); the main provider is set by `LLM_PRIMARY_PROVIDER`, the other one is the fallback | Structured output, temperature 0 for the precise nodes on gpt-4.1 (Claude models do not accept `temperature`), a model per node. The fallback provider is used when its key is set. Cost is about $0.01 per question on gpt-4.1 and about $0.001 on Haiku 5.5 (ADR-014) |
 | **SQL parsing and analysis** | sqlglot | AST parser with dialect support, `qualify` for the schema check, transpilation |
 | **Target and service DBMS** | PostgreSQL 17 | Industry standard, `EXPLAIN (FORMAT JSON)`, roles and read-only transactions. It also stores the LangGraph checkpoints |
 | **Vector database** | Qdrant | Payload filtering, hybrid dense + sparse search with server-side IDF, runs in Docker (ADR-021) |
-| **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, TanStack Query | Chat with an analysis panel and the Overview dashboard. Next.js is also the BFF: JWT in an httpOnly cookie, SSE proxy (ADR-017, ADR-018) |
+| **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, TanStack Query | Chat with an analysis panel, Home with the sales overview and the agent statistics. Next.js is also the BFF: JWT in an httpOnly cookie, SSE proxy (ADR-017, ADR-018) |
 | **Visualisation** | Recharts 3, shiki | Charts from the agent's `chart_spec`; the palette is checked for colour blindness; SQL highlighting |
 | **Embeddings** | OpenAI **text-embedding-3-large** | Chosen by table recall on 40 questions: 0.975 against 0.900 for small (ADR-015) |
 | **Tracing** | Langfuse Cloud (self-hosted if needed) | Open licence, own server if needed, cost tracking, prompt management (ADR-013, ADR-022) |
@@ -336,7 +340,7 @@ Subsets, one seed, gpt-4.1. The method, datasets, error analysis and limitations
 - **Langfuse Cloud** (or a local instance via `make up-langfuse`). Each dialogue turn is a separate trace, and each graph node and LLM call is a span. Prompts, responses, tokens, cost and latency are visible; the `trace_id` is stored with the message.
 - **User feedback** (like / dislike under an answer) is attached to the trace as a score. Failed traces go into a regression dataset.
 - **Prompt management.** Prompts are stored as files in git; `make prompts` uploads them to Langfuse as a new version, so the evolution of the main prompt (v1 to the current version) can be shown at the defence.
-- **Query log.** The outcome of each SQL query (status, the level where it stopped, latency) is stored in the application database and shown on the Overview page.
+- **Query log.** The outcome of each SQL query (status, the level where it stopped, latency) is stored in the application database and shown to the administrator on Home, in the «Работа агента» tab.
 - **CI.** GitHub Actions runs linters, backend and frontend tests, and e2e tests with an accessibility check. A smoke eval on 50 questions with regression thresholds runs for pull requests that change the agent, the validator or the datasets.
 
 ## 13. Repository structure
@@ -365,7 +369,7 @@ Subsets, one seed, gpt-4.1. The method, datasets, error analysis and limitations
 │   └── tests/
 ├── frontend/
 │   ├── src/app/                 # pages and BFF routes /api
-│   ├── src/components/          # chat, analysis panel, dashboard, ui (shadcn)
+│   ├── src/components/          # chat, analysis panel, home, dashboard, layout, motion, ui (shadcn)
 │   └── e2e/                     # Playwright: scenarios, mobile layout, accessibility
 ├── evals/
 │   ├── datasets/                # spider_subset, bird_subset, ambiguous_ru, unsafe

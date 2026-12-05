@@ -1,0 +1,5 @@
+# Сравнение моделей: baseline на Claude Haiku 5.5
+description: Baseline на claude-haiku-5-5 — полная схема, один вызов
+system: baseline
+models:
+  generate_sql: claude-haiku-5-5

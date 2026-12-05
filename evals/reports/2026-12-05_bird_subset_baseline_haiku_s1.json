@@ -1,0 +1,2125 @@
+{
+ "meta": {
+  "suite": "bird_subset",
+  "config": {
+   "name": "baseline_haiku",
+   "description": "Baseline на claude-haiku-5-5 — полная схема, один вызов",
+   "system": "baseline",
+   "clarify": true,
+   "schema_linking": true,
+   "semantic_checks": true,
+   "explain": false,
+   "max_attempts": 3,
+   "models": {
+    "generate_sql": "claude-haiku-5-5"
+   },
+   "temperatures": {}
+  },
+  "seed": 1,
+  "limit": 60,
+  "n": 60,
+  "git_sha": "961196d",
+  "run_id": "bird_subset:baseline_haiku:s1:20261205115912",
+  "created_at": "2026-12-05T11:59:55+00:00",
+  "models": {
+   "guard": "claude-haiku-5-5",
+   "ambiguity": "claude-opus-5-5",
+   "generate_sql": "claude-haiku-5-5"
+  },
+  "duration_s": 43.2
+ },
+ "summary": {
+  "n": 60,
+  "ex": 0.4,
+  "ex_ci95": [
+   0.2833,
+   0.5333
+  ],
+  "ex_relaxed": 0.55,
+  "by_difficulty": {
+   "challenging": {
+    "n": 20,
+    "ex": 0.3,
+    "ex_ci95": [
+     0.1,
+     0.5
+    ],
+    "ex_relaxed": 0.5
+   },
+   "moderate": {
+    "n": 20,
+    "ex": 0.45,
+    "ex_ci95": [
+     0.25,
+     0.65
+    ],
+    "ex_relaxed": 0.6
+   },
+   "simple": {
+    "n": 20,
+    "ex": 0.45,
+    "ex_ci95": [
+     0.2,
+     0.65
+    ],
+    "ex_relaxed": 0.55
+   }
+  },
+  "first_attempt_ex": 0.4,
+  "self_correction_gain": 0.0,
+  "attempts_distribution": {
+   "1": 60
+  },
+  "refusals": 0,
+  "gold_errors": 0,
+  "clarification_rate": 0.0,
+  "cost_usd_total": 0.0309,
+  "cost_usd_per_question": 0.00052,
+  "llm_calls_per_question": 1.0,
+  "latency_p50_s": 2.66,
+  "latency_p95_s": 5.22,
+  "latency_measured_on": 60
+ },
+ "cases": [
+  {
+   "id": "bird-challenging-001",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "WITH t AS (SELECT s.school AS school_name, s.doctype AS doc_type, f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\" AS diff FROM public.frpm f JOIN public.schools s ON s.cdscode = f.cdscode WHERE f.\"Charter Funding Type\" = 'Locally funded') SELECT school_name, doc_type FROM t WHERE diff > (SELECT AVG(diff) FROM t)",
+   "attempts": [
+    "WITH t AS (SELECT s.school AS school_name, s.doctype AS doc_type, f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\" AS diff FROM public.frpm f JOIN public.schools s ON s.cdscode = f.cdscode WHERE f.\"Charter Funding Type\" = 'Locally funded') SELECT school_name, doc_type FROM t WHERE diff > (SELECT AVG(diff) FROM t)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 49,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.279,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6203,
+      723
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000982
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-002",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "WITH top AS (SELECT cds FROM satscores WHERE numge1500 IS NOT NULL ORDER BY numge1500 DESC LIMIT 1) SELECT s.admfname1 AS first_name, s.admlname1 AS last_name FROM schools s JOIN top t ON s.cdscode = t.cds WHERE s.admfname1 IS NOT NULL OR s.admlname1 IS NOT NULL UNION ALL SELECT s.admfname2, s.admlname2 FROM schools s JOIN top t ON s.cdscode = t.cds WHERE s.admfname2 IS NOT NULL OR s.admlname2 IS NOT NULL UNION ALL SELECT s.admfname3, s.admlname3 FROM schools s JOIN top t ON s.cdscode = t.cds WHERE s.admfname3 IS NOT NULL OR s.admlname3 IS NOT NULL",
+   "attempts": [
+    "WITH top AS (SELECT cds FROM satscores WHERE numge1500 IS NOT NULL ORDER BY numge1500 DESC LIMIT 1) SELECT s.admfname1 AS first_name, s.admlname1 AS last_name FROM schools s JOIN top t ON s.cdscode = t.cds WHERE s.admfname1 IS NOT NULL OR s.admlname1 IS NOT NULL UNION ALL SELECT s.admfname2, s.admlname2 FROM schools s JOIN top t ON s.cdscode = t.cds WHERE s.admfname2 IS NOT NULL OR s.admlname2 IS NOT NULL UNION ALL SELECT s.admfname3, s.admlname3 FROM schools s JOIN top t ON s.cdscode = t.cds WHERE s.admfname3 IS NOT NULL OR s.admlname3 IS NOT NULL"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.961,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6179,
+      905
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00107
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-006",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT (SUM(CASE WHEN l.date LIKE '97%' THEN l.amount ELSE 0 END) - SUM(CASE WHEN l.date LIKE '96%' THEN l.amount ELSE 0 END)) * 100.0 / NULLIF(SUM(CASE WHEN l.date LIKE '96%' THEN l.amount ELSE 0 END), 0) AS growth_rate_percent FROM loan l JOIN disp d ON d.account_id = l.account_id AND d.type = 'OWNER' JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND (l.date LIKE '96%' OR l.date LIKE '97%')",
+   "attempts": [
+    "SELECT (SUM(CASE WHEN l.date LIKE '97%' THEN l.amount ELSE 0 END) - SUM(CASE WHEN l.date LIKE '96%' THEN l.amount ELSE 0 END)) * 100.0 / NULLIF(SUM(CASE WHEN l.date LIKE '96%' THEN l.amount ELSE 0 END), 0) AS growth_rate_percent FROM loan l JOIN disp d ON d.account_id = l.account_id AND d.type = 'OWNER' JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND (l.date LIKE '96%' OR l.date LIKE '97%')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.752,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2767,
+      1095
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000824
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-008",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT a1.element AS element_atom1, a2.element AS element_atom2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id = 'TR004_8_9'",
+   "attempts": [
+    "SELECT a1.element AS element_atom1, a2.element AS element_atom2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id = 'TR004_8_9'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.36,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1143,
+      408
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000318
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-012",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT b.bond_type, m.label, COUNT(*) AS bond_count FROM public.bond b JOIN public.molecule m ON m.molecule_id = b.molecule_id WHERE b.molecule_id = 'TR010' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC LIMIT 1",
+   "attempts": [
+    "SELECT b.bond_type, m.label, COUNT(*) AS bond_count FROM public.bond b JOIN public.molecule m ON m.molecule_id = b.molecule_id WHERE b.molecule_id = 'TR010' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.613,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1171,
+      429
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000332
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-013",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT a.element FROM public.atom a WHERE a.atom_id NOT IN (SELECT c.atom_id FROM public.connected c)",
+   "attempts": [
+    "SELECT DISTINCT a.element FROM public.atom a WHERE a.atom_id NOT IN (SELECT c.atom_id FROM public.connected c)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.817,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1140,
+      435
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000331
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-015",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT a1.element AS element_1, a2.element AS element_2 FROM public.connected c JOIN public.atom a1 ON a1.atom_id = c.atom_id JOIN public.atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id = 'TR001_10_11'",
+   "attempts": [
+    "SELECT a1.element AS element_1, a2.element AS element_2 FROM public.connected c JOIN public.atom a1 ON a1.atom_id = c.atom_id JOIN public.atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id = 'TR001_10_11'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.373,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1123,
+      583
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000404
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-016",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT a1.element AS element_1, a2.element AS element_2 FROM public.connected c JOIN public.atom a1 ON a1.atom_id = c.atom_id JOIN public.atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id = 'TR000_1_2'",
+   "attempts": [
+    "SELECT a1.element AS element_1, a2.element AS element_2 FROM public.connected c JOIN public.atom a1 ON a1.atom_id = c.atom_id JOIN public.atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id = 'TR000_1_2'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.706,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1130,
+      472
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000349
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-021",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT b.molecule_id, string_agg(DISTINCT a.element, ', ' ORDER BY a.element) AS elements FROM public.bond b JOIN public.atom a ON a.molecule_id = b.molecule_id WHERE b.bond_type = '#' GROUP BY b.molecule_id ORDER BY b.molecule_id",
+   "attempts": [
+    "SELECT b.molecule_id, string_agg(DISTINCT a.element, ', ' ORDER BY a.element) AS elements FROM public.bond b JOIN public.atom a ON a.molecule_id = b.molecule_id WHERE b.bond_type = '#' GROUP BY b.molecule_id ORDER BY b.molecule_id"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.222,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1320,
+      524
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000394
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-024",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT a.element FROM public.connected c JOIN public.bond b ON b.bond_id = c.bond_id JOIN public.atom a ON a.atom_id = c.atom_id OR a.atom_id = c.atom_id2 WHERE b.bond_type = '=' AND b.molecule_id = 'TR024' AND a.molecule_id = 'TR024'",
+   "attempts": [
+    "SELECT DISTINCT a.element FROM public.connected c JOIN public.bond b ON b.bond_id = c.bond_id JOIN public.atom a ON a.atom_id = c.atom_id OR a.atom_id = c.atom_id2 WHERE b.bond_type = '=' AND b.molecule_id = 'TR024' AND a.molecule_id = 'TR024'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.241,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1318,
+      567
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000415
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-028",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.superhero_name FROM public.superhero s JOIN public.colour ec ON s.eye_colour_id = ec.id JOIN public.colour hc ON s.hair_colour_id = hc.id WHERE ec.colour = 'Blue' AND hc.colour = 'Blond'",
+   "attempts": [
+    "SELECT s.superhero_name FROM public.superhero s JOIN public.colour ec ON s.eye_colour_id = ec.id JOIN public.colour hc ON s.hair_colour_id = hc.id WHERE ec.colour = 'Blue' AND hc.colour = 'Blond'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 90,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.709,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2348,
+      200
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000335
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-challenging-029",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT s.superhero_name FROM public.superhero s JOIN public.publisher p ON s.publisher_id = p.id JOIN public.hero_power hp ON hp.hero_id = s.id JOIN public.superpower sp ON sp.id = hp.power_id WHERE p.publisher_name = 'Marvel Comics' AND sp.power_name = 'Super Strength'",
+   "attempts": [
+    "SELECT DISTINCT s.superhero_name FROM public.superhero s JOIN public.publisher p ON s.publisher_id = p.id JOIN public.hero_power hp ON hp.hero_id = s.id JOIN public.superpower sp ON sp.id = hp.power_id WHERE p.publisher_name = 'Marvel Comics' AND sp.power_name = 'Super Strength'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 200,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.509,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2325,
+      235
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00035
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-034",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT CAST(SUM(CASE WHEN s.gender_id = 2 THEN 1 ELSE 0 END) AS NUMERIC) * 100.0 / COUNT(*) AS female_percentage FROM public.superhero s WHERE s.alignment_id = 2",
+   "attempts": [
+    "SELECT CAST(SUM(CASE WHEN s.gender_id = 2 THEN 1 ELSE 0 END) AS NUMERIC) * 100.0 / COUNT(*) AS female_percentage FROM public.superhero s WHERE s.alignment_id = 2"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.991,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2355,
+      209
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00034
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-challenging-035",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT SUM(CASE WHEN eye_colour_id = 7 THEN 1 ELSE 0 END) - SUM(CASE WHEN eye_colour_id = 1 THEN 1 ELSE 0 END) AS difference FROM public.superhero WHERE weight_kg IS NULL OR weight_kg = 0",
+   "attempts": [
+    "SELECT SUM(CASE WHEN eye_colour_id = 7 THEN 1 ELSE 0 END) - SUM(CASE WHEN eye_colour_id = 1 THEN 1 ELSE 0 END) AS difference FROM public.superhero WHERE weight_kg IS NULL OR weight_kg = 0"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.329,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2397,
+      426
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000453
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-challenging-037",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT 100.0 * SUM(CASE WHEN a.alignment = 'Good' THEN 1 ELSE 0 END) / COUNT(*) AS good_percentage FROM public.superhero s JOIN public.publisher p ON s.publisher_id = p.id LEFT JOIN public.alignment a ON s.alignment_id = a.id WHERE p.publisher_name = 'Marvel Comics'",
+   "attempts": [
+    "SELECT 100.0 * SUM(CASE WHEN a.alignment = 'Good' THEN 1 ELSE 0 END) / COUNT(*) AS good_percentage FROM public.superhero s JOIN public.publisher p ON s.publisher_id = p.id LEFT JOIN public.alignment a ON s.alignment_id = a.id WHERE p.publisher_name = 'Marvel Comics'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.83,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2394,
+      235
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000357
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-039",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.constructorref, c.url FROM public.results r JOIN public.races ra ON ra.raceid = r.raceid JOIN public.constructors c ON c.constructorid = r.constructorid WHERE ra.year = 2009 AND ra.name = 'Singapore Grand Prix' AND r.positionorder = 1",
+   "attempts": [
+    "SELECT c.constructorref, c.url FROM public.results r JOIN public.races ra ON ra.raceid = r.raceid JOIN public.constructors c ON c.constructorid = r.constructorid WHERE ra.year = 2009 AND ra.name = 'Singapore Grand Prix' AND r.positionorder = 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.857,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3587,
+      507
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000612
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-challenging-041",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT p.sex FROM public.patient p JOIN public.examination e ON e.id = p.id JOIN public.laboratory l ON l.id = p.id WHERE e.diagnosis = 'PSS' AND l.crp = '2+' AND l.cre = 1 AND l.ldh = 123",
+   "attempts": [
+    "SELECT DISTINCT p.sex FROM public.patient p JOIN public.examination e ON e.id = p.id JOIN public.laboratory l ON l.id = p.id WHERE e.diagnosis = 'PSS' AND l.crp = '2+' AND l.cre = 1 AND l.ldh = 123"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.764,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3116,
+      861
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000742
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-challenging-044",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT SUM(CASE WHEN plt < 100 THEN 1 ELSE 0 END) AS lower_than_normal_count, SUM(CASE WHEN plt > 400 THEN 1 ELSE 0 END) AS higher_than_normal_count, SUM(CASE WHEN plt < 100 THEN 1 ELSE 0 END) - SUM(CASE WHEN plt > 400 THEN 1 ELSE 0 END) AS difference FROM laboratory WHERE plt <= 100 OR plt >= 400",
+   "attempts": [
+    "SELECT SUM(CASE WHEN plt < 100 THEN 1 ELSE 0 END) AS lower_than_normal_count, SUM(CASE WHEN plt > 400 THEN 1 ELSE 0 END) AS higher_than_normal_count, SUM(CASE WHEN plt < 100 THEN 1 ELSE 0 END) - SUM(CASE WHEN plt > 400 THEN 1 ELSE 0 END) AS difference FROM laboratory WHERE plt <= 100 OR plt >= 400"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.455,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3132,
+      681
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000654
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-challenging-048",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT e.event_name FROM public.event e JOIN public.attendance a ON a.link_to_event = e.event_id JOIN public.member m ON m.member_id = a.link_to_member WHERE e.type = 'Social' AND m.position = 'Vice President' AND e.location = '900 E. Washington St.'",
+   "attempts": [
+    "SELECT DISTINCT e.event_name FROM public.event e JOIN public.attendance a ON a.link_to_event = e.event_id JOIN public.member m ON m.member_id = a.link_to_member WHERE e.type = 'Social' AND m.position = 'Vice President' AND e.location = '900 E. Washington St.'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.028,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3659,
+      218
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000475
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-challenging-050",
+   "difficulty": "challenging",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT m.member_id, m.first_name, m.last_name, SUM(e.cost) AS total_cost FROM public.expense e JOIN public.budget b ON e.link_to_budget = b.budget_id JOIN public.member m ON m.member_id = e.link_to_member GROUP BY m.member_id, m.first_name, m.last_name HAVING COUNT(DISTINCT b.link_to_event) > 1 ORDER BY total_cost DESC LIMIT 1",
+   "attempts": [
+    "SELECT m.member_id, m.first_name, m.last_name, SUM(e.cost) AS total_cost FROM public.expense e JOIN public.budget b ON e.link_to_budget = b.budget_id JOIN public.member m ON m.member_id = e.link_to_member GROUP BY m.member_id, m.first_name, m.last_name HAVING COUNT(DISTINCT b.link_to_event) > 1 ORDER BY total_cost DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.824,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3655,
+      689
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00071
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-002",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT \"School Name\", \"Free Meal Count (K-12)\" / \"Enrollment (K-12)\" AS eligible_free_rate FROM public.frpm WHERE \"Enrollment (K-12)\" IS NOT NULL ORDER BY \"Enrollment (K-12)\" DESC LIMIT 2 OFFSET 9",
+   "attempts": [
+    "SELECT \"School Name\", \"Free Meal Count (K-12)\" / \"Enrollment (K-12)\" AS eligible_free_rate FROM public.frpm WHERE \"Enrollment (K-12)\" IS NOT NULL ORDER BY \"Enrollment (K-12)\" DESC LIMIT 2 OFFSET 9"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.863,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6189,
+      507
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000872
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-003",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS account_count FROM public.account a JOIN public.district d ON a.district_id = d.district_id WHERE a.frequency = 'POPLATEK PO OBRATU' AND d.a3 = 'east Bohemia'",
+   "attempts": [
+    "SELECT COUNT(*) AS account_count FROM public.account a JOIN public.district d ON a.district_id = d.district_id WHERE a.frequency = 'POPLATEK PO OBRATU' AND d.a3 = 'east Bohemia'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.737,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2746,
+      175
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000362
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-007",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT a.element FROM public.atom a JOIN public.molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '+' AND a.element IS NOT NULL GROUP BY a.element ORDER BY COUNT(*) ASC LIMIT 1",
+   "attempts": [
+    "SELECT a.element FROM public.atom a JOIN public.molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '+' AND a.element IS NOT NULL GROUP BY a.element ORDER BY COUNT(*) ASC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.167,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1127,
+      357
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000291
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-008",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "WITH pairs AS (SELECT c.bond_id, LEAST(a1.element, a2.element) AS e1, GREATEST(a1.element, a2.element) AS e2 FROM public.connected c JOIN public.atom a1 ON a1.atom_id = c.atom_id JOIN public.atom a2 ON a2.atom_id = c.atom_id2), counts AS (SELECT e1, e2, COUNT(*) AS cnt FROM pairs GROUP BY e1, e2), top_combo AS (SELECT cnt FROM counts ORDER BY cnt DESC LIMIT 1) SELECT 100.0 * (SELECT cnt FROM top_combo) / (SELECT COUNT(*) FROM pairs) AS percentage",
+   "attempts": [
+    "WITH pairs AS (SELECT c.bond_id, LEAST(a1.element, a2.element) AS e1, GREATEST(a1.element, a2.element) AS e2 FROM public.connected c JOIN public.atom a1 ON a1.atom_id = c.atom_id JOIN public.atom a2 ON a2.atom_id = c.atom_id2), counts AS (SELECT e1, e2, COUNT(*) AS cnt FROM pairs GROUP BY e1, e2), top_combo AS (SELECT cnt FROM counts ORDER BY cnt DESC LIMIT 1) SELECT 100.0 * (SELECT cnt FROM top_combo) / (SELECT COUNT(*) FROM pairs) AS percentage"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.342,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1158,
+      1091
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000661
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-009",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT b.bond_type FROM atom a JOIN connected c ON c.atom_id = a.atom_id OR c.atom_id2 = a.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE a.element = 'sn'",
+   "attempts": [
+    "SELECT DISTINCT b.bond_type FROM atom a JOIN connected c ON c.atom_id = a.atom_id OR c.atom_id2 = a.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE a.element = 'sn'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.0,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1169,
+      523
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000378
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-012",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.superhero_name FROM public.superhero s JOIN public.colour c ON s.eye_colour_id = c.id WHERE s.height_cm BETWEEN 170 AND 190 AND c.colour = 'No Colour'",
+   "attempts": [
+    "SELECT s.superhero_name FROM public.superhero s JOIN public.colour c ON s.eye_colour_id = c.id WHERE s.height_cm BETWEEN 170 AND 190 AND c.colour = 'No Colour'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 15,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.63,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2317,
+      159
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000311
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-014",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.superhero_name FROM public.superhero s JOIN public.colour e ON s.eye_colour_id = e.id JOIN public.colour h ON s.hair_colour_id = h.id WHERE e.colour = 'Black' AND h.colour = 'Black'",
+   "attempts": [
+    "SELECT s.superhero_name FROM public.superhero s JOIN public.colour e ON s.eye_colour_id = e.id JOIN public.colour h ON s.hair_colour_id = h.id WHERE e.colour = 'Black' AND h.colour = 'Black'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 11,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.792,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2318,
+      173
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000318
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-019",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT a.attribute_name FROM public.superhero s JOIN public.hero_attribute ha ON ha.hero_id = s.id JOIN public.attribute a ON a.id = ha.attribute_id WHERE s.superhero_name = 'Black Panther' ORDER BY ha.attribute_value ASC LIMIT 1",
+   "attempts": [
+    "SELECT a.attribute_name FROM public.superhero s JOIN public.hero_attribute ha ON ha.hero_id = s.id JOIN public.attribute a ON a.id = ha.attribute_id WHERE s.superhero_name = 'Black Panther' ORDER BY ha.attribute_value ASC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.425,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2306,
+      378
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00042
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-020",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT d.driverid, d.forename, d.surname, d.dob FROM public.results r JOIN public.drivers d ON d.driverid = r.driverid WHERE r.raceid = 592 AND r.time IS NOT NULL AND d.dob IS NOT NULL ORDER BY d.dob ASC LIMIT 1",
+   "attempts": [
+    "SELECT d.driverid, d.forename, d.surname, d.dob FROM public.results r JOIN public.drivers d ON d.driverid = r.driverid WHERE r.raceid = 592 AND r.time IS NOT NULL AND d.dob IS NOT NULL ORDER BY d.dob ASC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.001,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3598,
+      518
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000619
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-024",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT CAST(COUNT(r.time) AS double precision) / COUNT(*) AS rate FROM results r JOIN races ra ON ra.raceid = r.raceid WHERE ra.year = 2008 AND ra.name = 'Australian Grand Prix'",
+   "attempts": [
+    "SELECT CAST(COUNT(r.time) AS double precision) / COUNT(*) AS rate FROM results r JOIN races ra ON ra.raceid = r.raceid WHERE ra.year = 2008 AND ra.name = 'Australian Grand Prix'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.834,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3571,
+      433
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000574
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-028",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT r.year, r.name AS race_name, r.date, r.time, d.forename || ' ' || d.surname AS driver_name FROM qualifying q JOIN races r ON r.raceid = q.raceid JOIN drivers d ON d.driverid = q.driverid WHERE d.driverid = (SELECT d2.driverid FROM qualifying q2 JOIN drivers d2 ON d2.driverid = q2.driverid WHERE d2.dob IS NOT NULL ORDER BY d2.dob DESC NULLS LAST LIMIT 1) ORDER BY r.date ASC NULLS LAST LIMIT 1",
+   "attempts": [
+    "SELECT r.year, r.name AS race_name, r.date, r.time, d.forename || ' ' || d.surname AS driver_name FROM qualifying q JOIN races r ON r.raceid = q.raceid JOIN drivers d ON d.driverid = q.driverid WHERE d.driverid = (SELECT d2.driverid FROM qualifying q2 JOIN drivers d2 ON d2.driverid = q2.driverid WHERE d2.dob IS NOT NULL ORDER BY d2.dob DESC NULLS LAST LIMIT 1) ORDER BY r.date ASC NULLS LAST LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.215,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3582,
+      1044
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00088
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-030",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "WITH latest AS (SELECT l.id, l.ua, p.sex, ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY l.date DESC) AS rn FROM public.laboratory l JOIN public.patient p ON p.id = l.id) SELECT AVG(ua) AS avg_ua FROM latest WHERE rn = 1 AND ((sex = 'M' AND ua < 8.0) OR (sex = 'F' AND ua < 6.5))",
+   "attempts": [
+    "WITH latest AS (SELECT l.id, l.ua, p.sex, ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY l.date DESC) AS rn FROM public.laboratory l JOIN public.patient p ON p.id = l.id) SELECT AVG(ua) AS avg_ua FROM latest WHERE rn = 1 AND ((sex = 'M' AND ua < 8.0) OR (sex = 'F' AND ua < 6.5))"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.614,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3083,
+      711
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000664
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-031",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT p.sex, string_agg(DISTINCT p.id::text, ',' ORDER BY p.id::text) AS patient_ids FROM public.patient p JOIN public.laboratory l ON l.id = p.id WHERE l.\"T-BIL\" >= 2.0 GROUP BY p.sex",
+   "attempts": [
+    "SELECT p.sex, string_agg(DISTINCT p.id::text, ',' ORDER BY p.id::text) AS patient_ids FROM public.patient p JOIN public.laboratory l ON l.id = p.id WHERE l.\"T-BIL\" >= 2.0 GROUP BY p.sex"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.61,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3070,
+      561
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000587
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-038",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT l.id) AS patient_count FROM public.laboratory l JOIN public.examination e ON e.id = l.id WHERE l.ssb IN ('negative', '0') AND e.diagnosis = 'SLE'",
+   "attempts": [
+    "SELECT COUNT(DISTINCT l.id) AS patient_count FROM public.laboratory l JOIN public.examination e ON e.id = l.id WHERE l.ssb IN ('negative', '0') AND e.diagnosis = 'SLE'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.797,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3106,
+      221
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000421
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-042",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT SUM(b.spent) AS total_spent FROM public.budget b JOIN public.event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement' AND e.event_name = 'September Meeting'",
+   "attempts": [
+    "SELECT SUM(b.spent) AS total_spent FROM public.budget b JOIN public.event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement' AND e.event_name = 'September Meeting'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.105,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3657,
+      155
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000443
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-044",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT m.first_name || ' ' || m.last_name AS full_name FROM public.member m JOIN public.major mj ON m.link_to_major = mj.major_id WHERE mj.department = 'School of Applied Sciences, Technology and Education'",
+   "attempts": [
+    "SELECT m.first_name || ' ' || m.last_name AS full_name FROM public.member m JOIN public.major mj ON m.link_to_major = mj.major_id WHERE mj.department = 'School of Applied Sciences, Technology and Education'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.373,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3637,
+      337
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000532
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-moderate-045",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT e.event_name FROM public.budget b JOIN public.event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement' ORDER BY b.spent DESC NULLS LAST LIMIT 1",
+   "attempts": [
+    "SELECT e.event_name FROM public.budget b JOIN public.event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement' ORDER BY b.spent DESC NULLS LAST LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.902,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3648,
+      180
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000455
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-047",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT 100.0 * COUNT(CASE WHEN i.amount = 50 THEN m.member_id END) / NULLIF(COUNT(m.member_id), 0) AS percentage FROM public.member m LEFT JOIN public.income i ON i.link_to_member = m.member_id WHERE m.t_shirt_size = 'Medium' AND m.position = 'Member'",
+   "attempts": [
+    "SELECT 100.0 * COUNT(CASE WHEN i.amount = 50 THEN m.member_id END) / NULLIF(COUNT(m.member_id), 0) AS percentage FROM public.member m LEFT JOIN public.income i ON i.link_to_member = m.member_id WHERE m.t_shirt_size = 'Medium' AND m.position = 'Member'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.666,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3682,
+      747
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000742
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-048",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT m.phone FROM public.member m JOIN public.major mj ON m.link_to_major = mj.major_id WHERE mj.major_name = 'Business' AND mj.college = 'College of Agriculture and Applied Sciences'",
+   "attempts": [
+    "SELECT m.phone FROM public.member m JOIN public.major mj ON m.link_to_major = mj.major_id WHERE mj.major_name = 'Business' AND mj.college = 'College of Agriculture and Applied Sciences'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.116,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3671,
+      357
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000546
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-moderate-050",
+   "difficulty": "moderate",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT t.customerid, SUM(t.price) AS total_spent, SUM(t.price) / NULLIF(SUM(t.amount), 0) AS avg_price_per_item, c.currency FROM public.transactions_1k t JOIN public.customers c ON c.customerid = t.customerid GROUP BY t.customerid, c.currency ORDER BY total_spent DESC LIMIT 1",
+   "attempts": [
+    "SELECT t.customerid, SUM(t.price) AS total_spent, SUM(t.price) / NULLIF(SUM(t.amount), 0) AS avg_price_per_item, c.currency FROM public.transactions_1k t JOIN public.customers c ON c.customerid = t.customerid GROUP BY t.customerid, c.currency ORDER BY total_spent DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.761,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1074,
+      572
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000393
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-001",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT ss.sname, sc.charternum, ss.avgscrwrite, RANK() OVER (ORDER BY ss.avgscrwrite DESC) AS rank FROM satscores ss JOIN schools sc ON sc.cdscode = ss.cds WHERE ss.avgscrwrite > 499 AND sc.charternum IS NOT NULL ORDER BY rank",
+   "attempts": [
+    "SELECT ss.sname, sc.charternum, ss.avgscrwrite, RANK() OVER (ORDER BY ss.avgscrwrite DESC) AS rank FROM satscores ss JOIN schools sc ON sc.cdscode = ss.cds WHERE ss.avgscrwrite > 499 AND sc.charternum IS NOT NULL ORDER BY rank"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 50,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.163,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6135,
+      536
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000882
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-002",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "WITH v AS (SELECT s.school, s.county, t.avgscrread FROM public.schools s JOIN public.satscores t ON t.cds = s.cdscode WHERE s.virtual = 'F' AND t.avgscrread IS NOT NULL), r AS (SELECT school, county, avgscrread, ROW_NUMBER() OVER (PARTITION BY county ORDER BY avgscrread DESC) AS rn FROM v) SELECT school FROM r WHERE rn <= 5 ORDER BY county, rn",
+   "attempts": [
+    "WITH v AS (SELECT s.school, s.county, t.avgscrread FROM public.schools s JOIN public.satscores t ON t.cds = s.cdscode WHERE s.virtual = 'F' AND t.avgscrread IS NOT NULL), r AS (SELECT school, county, avgscrread, ROW_NUMBER() OVER (PARTITION BY county ORDER BY avgscrread DESC) AS rn FROM v) SELECT school FROM r WHERE rn <= 5 ORDER BY county, rn"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.241,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6156,
+      942
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.001087
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-007",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT a.account_id FROM public.\"order\" o JOIN public.account a ON a.account_id = o.account_id JOIN public.district d ON d.district_id = a.district_id WHERE o.k_symbol = 'SIPO' AND lower(d.a2) = 'pisek'",
+   "attempts": [
+    "SELECT DISTINCT a.account_id FROM public.\"order\" o JOIN public.account a ON a.account_id = o.account_id JOIN public.district d ON d.district_id = a.district_id WHERE o.k_symbol = 'SIPO' AND lower(d.a2) = 'pisek'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 33,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.78,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2717,
+      521
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000532
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-008",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT a.account_id) AS account_count FROM public.account a JOIN public.disp d ON d.account_id = a.account_id JOIN public.client c ON c.client_id = d.client_id JOIN public.district dist ON dist.district_id = c.district_id WHERE c.gender = 'F' AND dist.a3 = 'south Bohemia'",
+   "attempts": [
+    "SELECT COUNT(DISTINCT a.account_id) AS account_count FROM public.account a JOIN public.disp d ON d.account_id = a.account_id JOIN public.client c ON c.client_id = d.client_id JOIN public.district dist ON dist.district_id = c.district_id WHERE c.gender = 'F' AND dist.a3 = 'south Bohemia'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.628,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2729,
+      631
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000588
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-013",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.full_name FROM public.superhero s JOIN public.hero_power hp ON hp.hero_id = s.id GROUP BY s.id, s.full_name HAVING COUNT(hp.power_id) > 15",
+   "attempts": [
+    "SELECT s.full_name FROM public.superhero s JOIN public.hero_power hp ON hp.hero_id = s.id GROUP BY s.id, s.full_name HAVING COUNT(hp.power_id) > 15"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 102,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.637,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2281,
+      155
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000306
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-015",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT sp.power_name FROM public.hero_power hp JOIN public.superpower sp ON sp.id = hp.power_id WHERE hp.hero_id = 1",
+   "attempts": [
+    "SELECT sp.power_name FROM public.hero_power hp JOIN public.superpower sp ON sp.id = hp.power_id WHERE hp.hero_id = 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.5,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2286,
+      125
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000291
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-017",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT r.race, a.alignment FROM public.superhero s JOIN public.race r ON s.race_id = r.id JOIN public.alignment a ON s.alignment_id = a.id WHERE s.superhero_name = 'Cameron Hicks'",
+   "attempts": [
+    "SELECT r.race, a.alignment FROM public.superhero s JOIN public.race r ON s.race_id = r.id JOIN public.alignment a ON s.alignment_id = a.id WHERE s.superhero_name = 'Cameron Hicks'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.033,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2284,
+      148
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000302
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-024",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS circuit_count FROM public.circuits WHERE location = 'Adelaide' AND country = 'Australia'",
+   "attempts": [
+    "SELECT COUNT(*) AS circuit_count FROM public.circuits WHERE location = 'Adelaide' AND country = 'Australia'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.231,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3535,
+      745
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000726
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-025",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT code FROM public.drivers WHERE nationality = 'America'",
+   "attempts": [
+    "SELECT code FROM public.drivers WHERE nationality = 'America'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.005,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3521,
+      84
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000394
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-028",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT l.time AS lap_record_time, l.milliseconds, r.year, d.forename, d.surname, l.lap, c.name AS circuit_name FROM laptimes l JOIN races r ON r.raceid = l.raceid JOIN circuits c ON c.circuitid = r.circuitid JOIN drivers d ON d.driverid = l.driverid WHERE r.name = 'Austrian Grand Prix' AND l.milliseconds IS NOT NULL ORDER BY l.milliseconds ASC LIMIT 1",
+   "attempts": [
+    "SELECT l.time AS lap_record_time, l.milliseconds, r.year, d.forename, d.surname, l.lap, c.name AS circuit_name FROM laptimes l JOIN races r ON r.raceid = l.raceid JOIN circuits c ON c.circuitid = r.circuitid JOIN drivers d ON d.driverid = l.driverid WHERE r.name = 'Austrian Grand Prix' AND l.milliseconds IS NOT NULL ORDER BY l.milliseconds ASC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 6.558,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3537,
+      1201
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000954
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-030",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT p.id) AS patient_count FROM public.patient p JOIN public.laboratory l ON l.id = p.id WHERE p.sex = 'F' AND l.wbc < 3.5",
+   "attempts": [
+    "SELECT COUNT(DISTINCT p.id) AS patient_count FROM public.patient p JOIN public.laboratory l ON l.id = p.id WHERE p.sex = 'F' AND l.wbc < 3.5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.711,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3041,
+      199
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000404
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-033",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT a.link_to_member) AS student_count FROM public.attendance a JOIN public.event e ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer'",
+   "attempts": [
+    "SELECT COUNT(DISTINCT a.link_to_member) AS student_count FROM public.attendance a JOIN public.event e ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.628,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3623,
+      154
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000439
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-036",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT department FROM public.major WHERE college = 'College of Humanities and Social Sciences'",
+   "attempts": [
+    "SELECT DISTINCT department FROM public.major WHERE college = 'College of Humanities and Social Sciences'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 11,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.175,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3603,
+      102
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000411
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-038",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT SUM(spent) AS total_spent_food FROM public.budget WHERE category = 'Food'",
+   "attempts": [
+    "SELECT SUM(spent) AS total_spent_food FROM public.budget WHERE category = 'Food'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.39,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3631,
+      103
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000415
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-042",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT zip_code FROM public.zip_code WHERE type = 'PO Box' AND county = 'San Juan Municipio' AND state = 'Puerto Rico'",
+   "attempts": [
+    "SELECT zip_code FROM public.zip_code WHERE type = 'PO Box' AND county = 'San Juan Municipio' AND state = 'Puerto Rico'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.263,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3651,
+      322
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000526
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-043",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT 100.0 * SUM(CASE WHEN remaining < 0 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS over_budget_percentage FROM public.budget",
+   "attempts": [
+    "SELECT 100.0 * SUM(CASE WHEN remaining < 0 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS over_budget_percentage FROM public.budget"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.006,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3651,
+      512
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000621
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-045",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT customerid, SUM(amount * price) AS total_paid FROM public.transactions_1k WHERE date = '2012-08-25' GROUP BY customerid ORDER BY total_paid DESC LIMIT 1",
+   "attempts": [
+    "SELECT customerid, SUM(amount * price) AS total_paid FROM public.transactions_1k WHERE date = '2012-08-25' GROUP BY customerid ORDER BY total_paid DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.455,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1060,
+      146
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000179
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-046",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT g.country FROM public.transactions_1k t JOIN public.gasstations g ON g.gasstationid = t.gasstationid WHERE t.date = '2012-08-25' ORDER BY t.time ASC, t.transactionid ASC LIMIT 1",
+   "attempts": [
+    "SELECT g.country FROM public.transactions_1k t JOIN public.gasstations g ON g.gasstationid = t.gasstationid WHERE t.date = '2012-08-25' ORDER BY t.time ASC, t.transactionid ASC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.417,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1068,
+      388
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000301
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "bird-simple-049",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.currency FROM public.transactions_1k t JOIN public.customers c ON c.customerid = t.customerid WHERE t.date = '2012-08-24' GROUP BY t.customerid, c.currency HAVING ABS(SUM(t.amount * t.price) - 548.4) < 0.01",
+   "attempts": [
+    "SELECT c.currency FROM public.transactions_1k t JOIN public.customers c ON c.customerid = t.customerid WHERE t.date = '2012-08-24' GROUP BY t.customerid, c.currency HAVING ABS(SUM(t.amount * t.price) - 548.4) < 0.01"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.649,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1070,
+      695
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000454
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "bird-simple-050",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT p.description FROM public.products p JOIN public.transactions_1k t ON t.productid = p.productid GROUP BY p.productid, p.description ORDER BY SUM(t.amount) DESC LIMIT 5",
+   "attempts": [
+    "SELECT p.description FROM public.products p JOIN public.transactions_1k t ON t.productid = p.productid GROUP BY p.productid, p.description ORDER BY SUM(t.amount) DESC LIMIT 5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.63,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1050,
+      134
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000172
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  }
+ ]
+}

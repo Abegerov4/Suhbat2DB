@@ -1,10 +1,12 @@
 """LangGraphAgentRunner: поток графа → события SSE (CONTRACTS §2) + трассировка Langfuse."""
 
+import uuid
 from collections.abc import AsyncIterator
 from typing import Any, cast
 
 import structlog
 from langchain_core.runnables import RunnableConfig
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command
 
@@ -35,6 +37,12 @@ class LangGraphAgentRunner:
     ) -> None:
         self.graph = graph
         self.settings = settings
+
+    async def forget(self, session_id: uuid.UUID) -> None:
+        """Чекпоинты треда хранятся отдельно от сообщений и каскадом не удаляются."""
+        checkpointer = self.graph.checkpointer
+        if isinstance(checkpointer, BaseCheckpointSaver):
+            await checkpointer.adelete_thread(str(session_id))
 
     async def _context(self, ctx: RunContext) -> AgentContext:
         async with get_sessionmaker()() as db:

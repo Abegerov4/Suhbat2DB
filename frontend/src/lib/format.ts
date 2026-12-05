@@ -33,6 +33,50 @@ export function formatCell(value: unknown, type: string): string {
   return String(value);
 }
 
+export type ColumnUnit =
+  "money" | "percent" | "count" | "number" | "text" | "date";
+type Column = {
+  name: string;
+  type: string;
+  label?: string | null;
+  unit?: ColumnUnit | null;
+};
+
+const NUMERIC_UNITS = new Set(["money", "percent", "count", "number"]);
+const UNIT_SUFFIX = /,\s*(₸|%|тг\.?|тенге)\s*$/i;
+
+/**
+ * Заголовок столбца: подпись от агента («Средний чек») или имя столбца из SQL.
+ * Знак ₸ или % стоит у каждого значения, поэтому из подписи он убирается.
+ */
+export function columnTitle(column: Column): string {
+  const label = column.label?.trim();
+  if (!label) return column.name;
+  return column.unit === "money" || column.unit === "percent"
+    ? label.replace(UNIT_SUFFIX, "") || label
+    : label;
+}
+
+export const isNumericColumn = (column: Column) =>
+  isNumericType(column.type) || NUMERIC_UNITS.has(column.unit ?? "");
+
+/** Число со знаком единицы: «1 234,5 ₸», «38,5 %». */
+export function withUnit(text: string, unit?: ColumnUnit | null): string {
+  if (unit === "money") return `${text}\u00a0₸`;
+  if (unit === "percent") return `${text}\u00a0%`;
+  return text;
+}
+
+/** Значение ячейки с учётом смысла столбца (деньги, проценты), иначе — как formatCell. */
+export function formatValue(value: unknown, column: Column): string {
+  if (value === null || value === undefined) return "—";
+  if (isNumericColumn(column)) {
+    const n = Number(value);
+    if (Number.isFinite(n)) return withUnit(number.format(n), column.unit);
+  }
+  return formatCell(value, column.type);
+}
+
 export const formatNumber = (n: number) => number.format(n);
 export const formatCompact = (n: number) =>
   Math.abs(n) >= 10_000 ? compact.format(n) : number.format(n);

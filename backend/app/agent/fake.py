@@ -7,6 +7,7 @@
 """
 
 import asyncio
+import uuid
 from collections.abc import AsyncIterator
 
 from pydantic import BaseModel
@@ -45,7 +46,10 @@ ORDER BY revenue DESC
 LIMIT 1000"""
 
 FAKE_RESULT = QueryResult(
-    columns=[ColumnMeta(name="region", type="text"), ColumnMeta(name="revenue", type="numeric")],
+    columns=[
+        ColumnMeta(name="region", type="text", label="Регион", unit="text"),
+        ColumnMeta(name="revenue", type="numeric", label="Выручка, ₸", unit="money"),
+    ],
     rows=[
         ["Алматы", 1489214330],
         ["Астана", 1192873110],
@@ -112,6 +116,9 @@ def event(type_: EventType, data: BaseModel) -> AgentEvent:
 class FakeAgentRunner:
     def __init__(self, delay: float = 0.2) -> None:
         self.delay = delay
+
+    async def forget(self, session_id: uuid.UUID) -> None:
+        """У заглушки нет состояния между ходами."""
 
     async def _pause(self) -> None:
         if self.delay:

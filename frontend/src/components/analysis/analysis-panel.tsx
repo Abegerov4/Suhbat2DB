@@ -1,9 +1,23 @@
 "use client";
 
-import { BarChart3, Code2, ShieldCheck, Table2, Wrench } from "lucide-react";
+import {
+  BarChart3,
+  Check,
+  Code2,
+  Copy,
+  Download,
+  RefreshCw,
+  ShieldCheck,
+  Table2,
+  Wrench,
+  X,
+} from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { AgentTrace } from "@/components/chat/agent-progress";
+import { ACTION, FeedbackButtons } from "@/components/chat/feedback-buttons";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
   Empty,
@@ -15,12 +29,13 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { countOf, formatDuration, ROWS } from "@/lib/format";
+import { toCsv, toTsv } from "@/lib/chart";
 import { lastAttempt, type Turn } from "@/lib/turn";
 
 import { ChartView } from "./chart-view";
-import { ResultTable } from "./result-table";
 import { isSingleRow, ResultTiles } from "./result-tiles";
 import { SqlPanel } from "./sql-panel";
+import { Spreadsheet } from "./spreadsheet";
 import { ValidationReport } from "./validation-report";
 
 type Tab = "chart" | "table" | "sql" | "validation";
@@ -29,7 +44,6 @@ const hasPlot = (turn: Turn) =>
   Boolean(turn.result && turn.chart && turn.chart.type !== "none");
 
 function defaultTab(turn: Turn): Tab {
-  if (hasPlot(turn) || isSingleRow(turn.result)) return "chart";
   if (turn.result) return "table";
   if (turn.attempts.length) return "validation";
   return "sql";
@@ -39,13 +53,17 @@ function defaultTab(turn: Turn): Tab {
  * Аналитическая панель: подробности выбранного ответа — график, таблица,
  * SQL с историей самокоррекции и отчёт пяти уровней проверки.
  */
+type PanelProps = {
+  turn: Turn;
+  question?: string;
+  onClose?: () => void;
+  onRegenerate?: () => void;
+};
+
 export function AnalysisPanel({
   turn,
-  question,
-}: {
-  turn: Turn | null;
-  question?: string;
-}) {
+  ...rest
+}: Omit<PanelProps, "turn"> & { turn: Turn | null }) {
   if (!turn) {
     return (
       <Empty className="h-full">
@@ -63,10 +81,11 @@ export function AnalysisPanel({
     );
   }
   // key: при выборе другого ответа вкладка выбирается заново
-  return <PanelBody key={turn.key} turn={turn} question={question} />;
+  return <PanelBody key={turn.key} turn={turn} {...rest} />;
 }
 
-function PanelBody({ turn, question }: { turn: Turn; question?: string }) {
+function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
+  const [copied, setCopied] = useState(false);
   const [tab, setTab] = useState<Tab | null>(null);
   const active = tab ?? defaultTab(turn);
   const attempt = lastAttempt(turn);
@@ -76,26 +95,82 @@ function PanelBody({ turn, question }: { turn: Turn; question?: string }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-col gap-2 border-b px-4 py-3 sm:px-6">
-        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Анализ ответа
-        </p>
-        {question && (
-          <h2 className="line-clamp-2 text-base font-semibold">{question}</h2>
+      <div className="flex flex-wrap items-center gap-3 border-b px-4 py-3 sm:px-5">
+        {onClose && (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className={ACTION}
+            onClick={onClose}
+            aria-label="Закрыть таблицу"
+          >
+            <X aria-hidden />
+          </Button>
         )}
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-lg font-semibold">
+            {turn.chart?.title || question || "Результат"}
+          </h2>
+          <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            {turn.result && (
+              <>
+                <span>{countOf(turn.result.row_count, ROWS)}</span>
+                <span aria-hidden>·</span>
+                <span>{formatDuration(turn.result.duration_ms)}</span>
+              </>
+            )}
+            {turn.attempts.length > 1 && (
+              <Badge variant="secondary" className="gap-1">
+                <Wrench className="size-3" aria-hidden />
+                самокоррекция: {turn.attempts.length} попытки
+              </Badge>
+            )}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-start gap-1">
           {turn.result && (
             <>
-              <span>{countOf(turn.result.row_count, ROWS)}</span>
-              <span aria-hidden>·</span>
-              <span>{formatDuration(turn.result.duration_ms)}</span>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className={ACTION}
+                aria-label="Копировать таблицу"
+                onClick={() => {
+                  navigator.clipboard
+                    .writeText(toTsv(turn.result!))
+                    .then(() => {
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 1500);
+                    })
+                    .catch(() => toast.error("Не удалось скопировать"));
+                }}
+              >
+                {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className={ACTION}
+                aria-label="Скачать CSV"
+                onClick={() => downloadCsv(turn)}
+              >
+                <Download aria-hidden />
+              </Button>
             </>
           )}
-          {turn.attempts.length > 1 && (
-            <Badge variant="secondary" className="gap-1">
-              <Wrench className="size-3" aria-hidden />
-              самокоррекция: {turn.attempts.length} попытки
-            </Badge>
+          {turn.id && turn.phase === "done" && (
+            <FeedbackButtons messageId={turn.id} />
+          )}
+          {onRegenerate && turn.phase === "done" && (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className={ACTION}
+              aria-label="Ответить заново"
+              onClick={onRegenerate}
+            >
+              <RefreshCw aria-hidden />
+            </Button>
           )}
         </div>
       </div>
@@ -103,7 +178,7 @@ function PanelBody({ turn, question }: { turn: Turn; question?: string }) {
       {/* шаги известны у ходов этой вкладки; у истории из БД их нет */}
       {turn.steps.length > 0 && (
         <div className="border-b px-4 py-3 sm:px-6">
-          <AgentTrace steps={turn.steps} defaultOpen={streaming} />
+          <AgentTrace steps={turn.steps} defaultOpen={false} />
         </div>
       )}
 
@@ -114,13 +189,13 @@ function PanelBody({ turn, question }: { turn: Turn; question?: string }) {
       >
         <div className="overflow-x-auto px-4 pt-3 sm:px-6">
           <TabsList>
-            <TabsTrigger value="chart" disabled={!hasChart && !single}>
-              <BarChart3 aria-hidden />
-              {single ? "Итог" : "График"}
-            </TabsTrigger>
             <TabsTrigger value="table" disabled={!turn.result}>
               <Table2 aria-hidden />
               Таблица
+            </TabsTrigger>
+            <TabsTrigger value="chart" disabled={!hasChart && !single}>
+              <BarChart3 aria-hidden />
+              {single ? "Итог" : "График"}
             </TabsTrigger>
             <TabsTrigger value="sql" disabled={!attempt}>
               <Code2 aria-hidden />
@@ -148,9 +223,7 @@ function PanelBody({ turn, question }: { turn: Turn; question?: string }) {
               {single && <ResultTiles result={turn.result!} />}
             </TabsContent>
             <TabsContent value="table">
-              {turn.result && (
-                <ResultTable result={turn.result} filename="suhbat2db" />
-              )}
+              {turn.result && <Spreadsheet result={turn.result} />}
             </TabsContent>
             <TabsContent value="sql">
               <SqlPanel attempts={turn.attempts} />
@@ -165,4 +238,16 @@ function PanelBody({ turn, question }: { turn: Turn; question?: string }) {
       </Tabs>
     </div>
   );
+}
+
+function downloadCsv(turn: Turn) {
+  const blob = new Blob([toCsv(turn.result!)], {
+    type: "text/csv;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  Object.assign(document.createElement("a"), {
+    href: url,
+    download: "suhbat2db.csv",
+  }).click();
+  URL.revokeObjectURL(url);
 }

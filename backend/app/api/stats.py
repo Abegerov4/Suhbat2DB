@@ -1,11 +1,11 @@
 """Сводка по диалогам пользователя для страницы «Обзор» (CONTRACTS §1)."""
 
 from datetime import date, datetime, timedelta
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Query, status
-from sqlalchemy import ColumnElement, Date, cast, func, select
+from sqlalchemy import ColumnElement, Date, cast, func, select, true
 
 from app.api.deps import CurrentUser, DbSession
 from app.api.sessions import CLARIFICATION_PREFIX
@@ -19,6 +19,7 @@ from app.models import (
     MessageRole,
     QueryLog,
     QueryStatus,
+    UserRole,
 )
 from app.schemas.api import BlockedLevel, DailyActivity, StatsOut
 
@@ -50,11 +51,23 @@ async def stats(
     user: CurrentUser,
     days: Annotated[int, Query(ge=1, le=90)] = 14,
     tz: Annotated[str, Query(max_length=64, description="IANA, например Asia/Almaty")] = "UTC",
+    scope: Literal["own", "team"] = "own",
 ) -> StatsOut:
-    """Ходы диалога, исход проверки SQL, оценки и активность по дням — только свои сессии."""
+    """Ходы диалога, исход проверки SQL, оценки и активность по дням.
+
+    По умолчанию — только свои сессии; scope=team (работа агента по всей команде)
+    доступен администратору БД.
+    """
+    if scope == "team" and user.role != UserRole.ADMIN:
+        raise AppError(
+            status.HTTP_403_FORBIDDEN, "forbidden", "Статистика команды доступна администратору БД"
+        )
+    team = scope == "team"
     local_now = datetime.now(zone(tz))
     first_day = local_now.date() - timedelta(days=days - 1)
-    own = select(ChatSession.id).where(ChatSession.user_id == user.id)
+    own = select(ChatSession.id)
+    if not team:
+        own = own.where(ChatSession.user_id == user.id)
 
     turns = (
         await db.execute(
@@ -98,7 +111,7 @@ async def stats(
             select(
                 func.count().filter(Feedback.score == 1),
                 func.count().filter(Feedback.score == -1),
-            ).where(Feedback.user_id == user.id)
+            ).where(true() if team else Feedback.user_id == user.id)
         )
     ).one()
 

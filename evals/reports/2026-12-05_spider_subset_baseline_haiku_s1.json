@@ -1,0 +1,3497 @@
+{
+ "meta": {
+  "suite": "spider_subset",
+  "config": {
+   "name": "baseline_haiku",
+   "description": "Baseline на claude-haiku-5-5 — полная схема, один вызов",
+   "system": "baseline",
+   "clarify": true,
+   "schema_linking": true,
+   "semantic_checks": true,
+   "explain": false,
+   "max_attempts": 3,
+   "models": {
+    "generate_sql": "claude-haiku-5-5"
+   },
+   "temperatures": {}
+  },
+  "seed": 1,
+  "limit": 100,
+  "n": 100,
+  "git_sha": "961196d",
+  "run_id": "spider_subset:baseline_haiku:s1:20261205115957",
+  "created_at": "2026-12-05T12:00:46+00:00",
+  "models": {
+   "guard": "claude-haiku-5-5",
+   "ambiguity": "claude-opus-5-5",
+   "generate_sql": "claude-haiku-5-5"
+  },
+  "duration_s": 49.1
+ },
+ "summary": {
+  "n": 100,
+  "ex": 0.8,
+  "ex_ci95": [
+   0.72,
+   0.87
+  ],
+  "ex_relaxed": 0.84,
+  "by_difficulty": {
+   "easy": {
+    "n": 25,
+    "ex": 0.88,
+    "ex_ci95": [
+     0.72,
+     1.0
+    ],
+    "ex_relaxed": 0.92
+   },
+   "extra": {
+    "n": 25,
+    "ex": 0.6,
+    "ex_ci95": [
+     0.4,
+     0.8
+    ],
+    "ex_relaxed": 0.68
+   },
+   "hard": {
+    "n": 25,
+    "ex": 0.84,
+    "ex_ci95": [
+     0.68,
+     0.96
+    ],
+    "ex_relaxed": 0.88
+   },
+   "medium": {
+    "n": 25,
+    "ex": 0.88,
+    "ex_ci95": [
+     0.76,
+     1.0
+    ],
+    "ex_relaxed": 0.88
+   }
+  },
+  "first_attempt_ex": 0.8,
+  "self_correction_gain": 0.0,
+  "attempts_distribution": {
+   "1": 100
+  },
+  "refusals": 1,
+  "gold_errors": 0,
+  "clarification_rate": 0.0,
+  "cost_usd_total": 0.0299,
+  "cost_usd_per_question": 0.0003,
+  "llm_calls_per_question": 1.0,
+  "latency_p50_s": 1.54,
+  "latency_p95_s": 3.77,
+  "latency_measured_on": 100
+ },
+ "cases": [
+  {
+   "id": "spider-easy-001",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT country FROM public.singer WHERE age > 20",
+   "attempts": [
+    "SELECT DISTINCT country FROM public.singer WHERE age > 20"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.929,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1204,
+      71
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000156
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-002",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT pettype) AS pet_type_count FROM public.pets",
+   "attempts": [
+    "SELECT COUNT(DISTINCT pettype) AS pet_type_count FROM public.pets"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.928,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      719,
+      99
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000121
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-004",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS airline_count FROM public.airlines WHERE country = 'USA'",
+   "attempts": [
+    "SELECT COUNT(*) AS airline_count FROM public.airlines WHERE country = 'USA'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.924,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      870,
+      87
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000131
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-006",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT SUM(bonus) AS total_bonus FROM public.evaluation",
+   "attempts": [
+    "SELECT SUM(bonus) AS total_bonus FROM public.evaluation"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.494,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1318,
+      91
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000177
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-008",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT location) AS location_count FROM public.shop",
+   "attempts": [
+    "SELECT COUNT(DISTINCT location) AS location_count FROM public.shop"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.329,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1313,
+      73
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000168
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-010",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS template_count FROM public.templates",
+   "attempts": [
+    "SELECT COUNT(*) AS template_count FROM public.templates"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.29,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1424,
+      59
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000172
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-011",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT template_type_code FROM public.templates GROUP BY template_type_code HAVING COUNT(*) < 3",
+   "attempts": [
+    "SELECT template_type_code FROM public.templates GROUP BY template_type_code HAVING COUNT(*) < 3"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.063,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1436,
+      98
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000193
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-012",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS total_paragraphs FROM public.paragraphs",
+   "attempts": [
+    "SELECT COUNT(*) AS total_paragraphs FROM public.paragraphs"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.135,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1426,
+      69
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000177
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-013",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT document_id FROM public.paragraphs GROUP BY document_id HAVING COUNT(*) >= 2",
+   "attempts": [
+    "SELECT document_id FROM public.paragraphs GROUP BY document_id HAVING COUNT(*) >= 2"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 0.856,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1431,
+      93
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00019
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-015",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT name FROM public.teacher ORDER BY CAST(age AS integer) ASC",
+   "attempts": [
+    "SELECT name FROM public.teacher ORDER BY CAST(age AS integer) ASC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 7,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.337,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      935,
+      123
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000155
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-016",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT name FROM public.teacher WHERE hometown <> 'Little Lever Urban District'",
+   "attempts": [
+    "SELECT name FROM public.teacher WHERE hometown <> 'Little Lever Urban District'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.239,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      948,
+      81
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000135
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-easy-021",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT tourney_name FROM public.matches GROUP BY tourney_name HAVING COUNT(*) > 10",
+   "attempts": [
+    "SELECT tourney_name FROM public.matches GROUP BY tourney_name HAVING COUNT(*) > 10"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.344,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      998,
+      92
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000146
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-022",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT course_description FROM public.courses WHERE course_name = 'math'",
+   "attempts": [
+    "SELECT course_description FROM public.courses WHERE course_name = 'math'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.373,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3893,
+      67
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000423
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-024",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT section_name FROM public.sections ORDER BY section_name DESC",
+   "attempts": [
+    "SELECT section_name FROM public.sections ORDER BY section_name DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 15,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.27,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3898,
+      90
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000435
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-028",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS channel_count FROM public.tv_channel WHERE language = 'English'",
+   "attempts": [
+    "SELECT COUNT(*) AS channel_count FROM public.tv_channel WHERE language = 'English'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.384,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1927,
+      88
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000237
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-029",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT air_date FROM public.tv_series WHERE episode = 'A Love of a Lifetime'",
+   "attempts": [
+    "SELECT air_date FROM public.tv_series WHERE episode = 'A Love of a Lifetime'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.425,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1942,
+      94
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000241
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-034",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT state) AS state_count FROM public.area_code_state",
+   "attempts": [
+    "SELECT COUNT(DISTINCT state) AS state_count FROM public.area_code_state"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.202,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      798,
+      87
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000123
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-easy-035",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT MAX(created) AS last_date_created FROM public.votes WHERE state = 'CA'",
+   "attempts": [
+    "SELECT MAX(created) AS last_date_created FROM public.votes WHERE state = 'CA'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.346,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      809,
+      117
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000139
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-037",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT continent FROM public.country WHERE name = 'Anguilla'",
+   "attempts": [
+    "SELECT continent FROM public.country WHERE name = 'Anguilla'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.353,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      758,
+      71
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000111
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-039",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT language) AS unique_languages FROM public.countrylanguage",
+   "attempts": [
+    "SELECT COUNT(DISTINCT language) AS unique_languages FROM public.countrylanguage"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.496,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      760,
+      120
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000136
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-041",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT countrycode FROM public.countrylanguage WHERE language <> 'English'",
+   "attempts": [
+    "SELECT DISTINCT countrycode FROM public.countrylanguage WHERE language <> 'English'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 223,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.244,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      764,
+      89
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000121
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-044",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT name FROM public.city WHERE population BETWEEN 160000 AND 900000",
+   "attempts": [
+    "SELECT name FROM public.city WHERE population BETWEEN 160000 AND 900000"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1000,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.59,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      768,
+      97
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000125
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-047",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT name, grade FROM public.highschooler",
+   "attempts": [
+    "SELECT name, grade FROM public.highschooler"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 16,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.329,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      721,
+      63
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000104
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-easy-048",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT MAX(CAST(age AS integer)) AS oldest_dog_age FROM public.dogs",
+   "attempts": [
+    "SELECT MAX(CAST(age AS integer)) AS oldest_dog_age FROM public.dogs"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.046,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4733,
+      281
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000614
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-easy-050",
+   "difficulty": "easy",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS total_available_features FROM public.other_available_features",
+   "attempts": [
+    "SELECT COUNT(*) AS total_available_features FROM public.other_available_features"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.396,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2293,
+      74
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000266
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-002",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.major, s.age FROM public.student s WHERE s.stuid NOT IN (SELECT hp.stuid FROM public.has_pet hp JOIN public.pets p ON hp.petid = p.petid WHERE p.pettype = 'cat' AND hp.stuid IS NOT NULL)",
+   "attempts": [
+    "SELECT s.major, s.age FROM public.student s WHERE s.stuid NOT IN (SELECT hp.stuid FROM public.has_pet hp JOIN public.pets p ON hp.petid = p.petid WHERE p.pettype = 'cat' AND hp.stuid IS NOT NULL)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 33,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.899,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      733,
+      229
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000188
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-003",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.fname FROM public.student s WHERE s.stuid IN (SELECT hp.stuid FROM public.has_pet hp JOIN public.pets p ON p.petid = hp.petid WHERE p.pettype = 'dog') AND s.stuid NOT IN (SELECT hp.stuid FROM public.has_pet hp JOIN public.pets p ON p.petid = hp.petid WHERE p.pettype = 'cat')",
+   "attempts": [
+    "SELECT s.fname FROM public.student s WHERE s.stuid IN (SELECT hp.stuid FROM public.has_pet hp JOIN public.pets p ON p.petid = hp.petid WHERE p.pettype = 'dog') AND s.stuid NOT IN (SELECT hp.stuid FROM public.has_pet hp JOIN public.pets p ON p.petid = hp.petid WHERE p.pettype = 'cat')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.624,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      730,
+      219
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000182
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-007",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.countryname FROM public.countries c JOIN public.continents k ON c.continent = k.contid WHERE k.continent = 'europe' AND (SELECT COUNT(*) FROM public.car_makers m WHERE m.country = c.countryid) >= 3",
+   "attempts": [
+    "SELECT c.countryname FROM public.countries c JOIN public.continents k ON c.continent = k.contid WHERE k.continent = 'europe' AND (SELECT COUNT(*) FROM public.car_makers m WHERE m.country = c.countryid) >= 3"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.629,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      922,
+      180
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000182
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-008",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT MAX(cd.horsepower::int) AS max_horsepower, cn.make FROM public.cars_data cd JOIN public.car_names cn ON cn.makeid = cd.id WHERE cd.cylinders = 3 AND cd.horsepower ~ '^[0-9]+$' GROUP BY cn.make ORDER BY max_horsepower DESC LIMIT 1",
+   "attempts": [
+    "SELECT MAX(cd.horsepower::int) AS max_horsepower, cn.make FROM public.cars_data cd JOIN public.car_names cn ON cn.makeid = cd.id WHERE cd.cylinders = 3 AND cd.horsepower ~ '^[0-9]+$' GROUP BY cn.make ORDER BY max_horsepower DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.201,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      927,
+      968
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000577
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-009",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": null,
+   "attempts": [
+    "SELECT cn.makeid, cn.make FROM public.car_names cn JOIN public.cars_data cd ON cd.id = cn.makeid WHERE cd.cylinders < 4 AND cd.horsepower::numeric <> (SELECT MIN(horsepower::numeric) FROM public.cars_data)"
+   ],
+   "n_attempts": 1,
+   "executed": false,
+   "row_count": null,
+   "error": {
+    "code": "failed",
+    "message": "Ошибка выполнения: invalid input syntax for type numeric: \"null\""
+   },
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.201,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      942,
+      836
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000512
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-012",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT airportcode FROM (SELECT sourceairport AS airportcode FROM public.flights UNION ALL SELECT destairport AS airportcode FROM public.flights) f WHERE airportcode IS NOT NULL GROUP BY airportcode ORDER BY COUNT(*) DESC LIMIT 1",
+   "attempts": [
+    "SELECT airportcode FROM (SELECT sourceairport AS airportcode FROM public.flights UNION ALL SELECT destairport AS airportcode FROM public.flights) f WHERE airportcode IS NOT NULL GROUP BY airportcode ORDER BY COUNT(*) DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.762,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      874,
+      662
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000418
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-014",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT a.uid, a.airline FROM public.airlines a WHERE EXISTS (SELECT 1 FROM public.flights f WHERE f.airline = a.uid AND f.sourceairport = 'APG') AND EXISTS (SELECT 1 FROM public.flights f WHERE f.airline = a.uid AND f.sourceairport = 'CVO') ORDER BY a.airline",
+   "attempts": [
+    "SELECT a.uid, a.airline FROM public.airlines a WHERE EXISTS (SELECT 1 FROM public.flights f WHERE f.airline = a.uid AND f.sourceairport = 'APG') AND EXISTS (SELECT 1 FROM public.flights f WHERE f.airline = a.uid AND f.sourceairport = 'CVO') ORDER BY a.airline"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.737,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      884,
+      516
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000346
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-018",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT dp.degree_program_id, dp.degree_summary_name FROM public.student_enrolment se JOIN public.degree_programs dp ON dp.degree_program_id = se.degree_program_id GROUP BY dp.degree_program_id, dp.degree_summary_name ORDER BY COUNT(DISTINCT se.student_id) DESC LIMIT 1",
+   "attempts": [
+    "SELECT dp.degree_program_id, dp.degree_summary_name FROM public.student_enrolment se JOIN public.degree_programs dp ON dp.degree_program_id = se.degree_program_id GROUP BY dp.degree_program_id, dp.degree_summary_name ORDER BY COUNT(DISTINCT se.student_id) DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.839,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3902,
+      489
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000635
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-019",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.student_id AS id, s.first_name, s.middle_name, s.last_name, COUNT(se.student_enrolment_id) AS enrollment_count, s.student_id AS student_id FROM public.students s JOIN public.student_enrolment se ON se.student_id = s.student_id GROUP BY s.student_id, s.first_name, s.middle_name, s.last_name ORDER BY enrollment_count DESC LIMIT 1",
+   "attempts": [
+    "SELECT s.student_id AS id, s.first_name, s.middle_name, s.last_name, COUNT(se.student_enrolment_id) AS enrollment_count, s.student_id AS student_id FROM public.students s JOIN public.student_enrolment se ON se.student_id = s.student_id GROUP BY s.student_id, s.first_name, s.middle_name, s.last_name ORDER BY enrollment_count DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.078,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3920,
+      712
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000748
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-020",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT a.address_id, a.line_1, a.line_2 FROM public.addresses a JOIN (SELECT current_address_id, COUNT(*) AS student_count FROM public.students WHERE current_address_id IS NOT NULL GROUP BY current_address_id ORDER BY student_count DESC LIMIT 1) s ON a.address_id = s.current_address_id",
+   "attempts": [
+    "SELECT a.address_id, a.line_1, a.line_2 FROM public.addresses a JOIN (SELECT current_address_id, COUNT(*) AS student_count FROM public.students WHERE current_address_id IS NOT NULL GROUP BY current_address_id ORDER BY student_count DESC LIMIT 1) s ON a.address_id = s.current_address_id"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.063,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3901,
+      521
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000651
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-023",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.continent, COUNT(DISTINCT cl.language) AS language_count FROM public.country c JOIN public.countrylanguage cl ON cl.countrycode = c.code GROUP BY c.continent ORDER BY language_count DESC LIMIT 1",
+   "attempts": [
+    "SELECT c.continent, COUNT(DISTINCT cl.language) AS language_count FROM public.country c JOIN public.countrylanguage cl ON cl.countrycode = c.code GROUP BY c.continent ORDER BY language_count DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.231,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      758,
+      348
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00025
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-024",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.name FROM public.country c WHERE EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English') AND EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'French') ORDER BY c.name",
+   "attempts": [
+    "SELECT c.name FROM public.country c WHERE EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English') AND EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'French') ORDER BY c.name"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.632,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      760,
+      437
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000295
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-025",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.name FROM public.country c WHERE EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English' AND cl.isofficial = 'T') AND EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'French' AND cl.isofficial = 'T')",
+   "attempts": [
+    "SELECT c.name FROM public.country c WHERE EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English' AND cl.isofficial = 'T') AND EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'French' AND cl.isofficial = 'T')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.745,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      763,
+      216
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000184
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-026",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.name FROM public.country c WHERE c.code IN (SELECT cl.countrycode FROM public.countrylanguage cl WHERE cl.language = 'English' AND cl.isofficial = 'T') AND c.code IN (SELECT cl.countrycode FROM public.countrylanguage cl WHERE cl.language = 'French' AND cl.isofficial = 'T')",
+   "attempts": [
+    "SELECT c.name FROM public.country c WHERE c.code IN (SELECT cl.countrycode FROM public.countrylanguage cl WHERE cl.language = 'English' AND cl.isofficial = 'T') AND c.code IN (SELECT cl.countrycode FROM public.countrylanguage cl WHERE cl.language = 'French' AND cl.isofficial = 'T')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.27,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      762,
+      203
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000178
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-027",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT cl.language, SUM(cl.percentage / 100.0 * c.population) AS speakers FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.continent = 'Asia' GROUP BY cl.language ORDER BY speakers DESC LIMIT 1",
+   "attempts": [
+    "SELECT cl.language, SUM(cl.percentage / 100.0 * c.population) AS speakers FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.continent = 'Asia' GROUP BY cl.language ORDER BY speakers DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.093,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      762,
+      502
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000327
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-028",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT cl.language, COUNT(DISTINCT c.code) AS nations FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.continent = 'Asia' GROUP BY cl.language ORDER BY nations DESC LIMIT 1",
+   "attempts": [
+    "SELECT cl.language, COUNT(DISTINCT c.code) AS nations FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.continent = 'Asia' GROUP BY cl.language ORDER BY nations DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.854,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      765,
+      441
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000297
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-030",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.name, c.population FROM public.city c JOIN public.countrylanguage cl ON cl.countrycode = c.countrycode WHERE cl.language = 'English' ORDER BY c.population DESC NULLS LAST LIMIT 1",
+   "attempts": [
+    "SELECT c.name, c.population FROM public.city c JOIN public.countrylanguage cl ON cl.countrycode = c.countrycode WHERE cl.language = 'English' ORDER BY c.population DESC NULLS LAST LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.53,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      759,
+      363
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000257
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-031",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT AVG(c.lifeexpectancy) AS avg_life_expectancy FROM public.country c WHERE NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English' AND cl.isofficial = 'T')",
+   "attempts": [
+    "SELECT AVG(c.lifeexpectancy) AS avg_life_expectancy FROM public.country c WHERE NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English' AND cl.isofficial = 'T')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.538,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      766,
+      494
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000324
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-038",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT p.professional_id, p.last_name, p.cell_number FROM public.professionals p WHERE p.state = 'Indiana' OR p.professional_id IN (SELECT t.professional_id FROM public.treatments t GROUP BY t.professional_id HAVING COUNT(*) > 2)",
+   "attempts": [
+    "SELECT p.professional_id, p.last_name, p.cell_number FROM public.professionals p WHERE p.state = 'Indiana' OR p.professional_id IN (SELECT t.professional_id FROM public.treatments t GROUP BY t.professional_id HAVING COUNT(*) > 2)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.24,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4759,
+      317
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000634
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-042",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT o.owner_id, o.zip_code FROM owners o JOIN dogs d ON d.owner_id = o.owner_id JOIN treatments t ON t.dog_id = d.dog_id GROUP BY o.owner_id, o.zip_code ORDER BY SUM(t.cost_of_treatment) DESC LIMIT 1",
+   "attempts": [
+    "SELECT o.owner_id, o.zip_code FROM owners o JOIN dogs d ON d.owner_id = o.owner_id JOIN treatments t ON t.dog_id = d.dog_id GROUP BY o.owner_id, o.zip_code ORDER BY SUM(t.cost_of_treatment) DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.417,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4751,
+      423
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000687
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-044",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT p.first_name, p.last_name FROM public.professionals p JOIN public.treatments t ON t.professional_id = p.professional_id WHERE t.cost_of_treatment < (SELECT AVG(cost_of_treatment) FROM public.treatments)",
+   "attempts": [
+    "SELECT DISTINCT p.first_name, p.last_name FROM public.professionals p JOIN public.treatments t ON t.professional_id = p.professional_id WHERE t.cost_of_treatment < (SELECT AVG(cost_of_treatment) FROM public.treatments)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.485,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4752,
+      382
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000666
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-045",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "WITH breed_counts AS (SELECT breed_code, COUNT(*) AS cnt FROM public.dogs GROUP BY breed_code), min_cnt AS (SELECT MIN(cnt) AS m FROM breed_counts), rarest AS (SELECT bc.breed_code FROM breed_counts bc JOIN min_cnt mc ON bc.cnt = mc.m) SELECT d.name, t.date_of_treatment FROM public.dogs d JOIN rarest r ON d.breed_code = r.breed_code LEFT JOIN public.treatments t ON t.dog_id = d.dog_id ORDER BY d.name, t.date_of_treatment",
+   "attempts": [
+    "WITH breed_counts AS (SELECT breed_code, COUNT(*) AS cnt FROM public.dogs GROUP BY breed_code), min_cnt AS (SELECT MIN(cnt) AS m FROM breed_counts), rarest AS (SELECT bc.breed_code FROM breed_counts bc JOIN min_cnt mc ON bc.cnt = mc.m) SELECT d.name, t.date_of_treatment FROM public.dogs d JOIN rarest r ON d.breed_code = r.breed_code LEFT JOIN public.treatments t ON t.dog_id = d.dog_id ORDER BY d.name, t.date_of_treatment"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.013,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4746,
+      886
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000918
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-047",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT o.last_name FROM public.dogs d JOIN public.owners o ON o.owner_id = d.owner_id ORDER BY CAST(d.date_of_birth AS timestamp) DESC LIMIT 1",
+   "attempts": [
+    "SELECT o.last_name FROM public.dogs d JOIN public.owners o ON o.owner_id = d.owner_id ORDER BY CAST(d.date_of_birth AS timestamp) DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.165,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4741,
+      363
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000656
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-extra-048",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS dogs_without_treatment FROM public.dogs d WHERE NOT EXISTS (SELECT 1 FROM public.treatments t WHERE t.dog_id = d.dog_id)",
+   "attempts": [
+    "SELECT COUNT(*) AS dogs_without_treatment FROM public.dogs d WHERE NOT EXISTS (SELECT 1 FROM public.treatments t WHERE t.dog_id = d.dog_id)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.641,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4736,
+      135
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000541
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-extra-050",
+   "difficulty": "extra",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS professionals_without_treatments FROM public.professionals p WHERE NOT EXISTS (SELECT 1 FROM public.treatments t WHERE t.professional_id = p.professional_id)",
+   "attempts": [
+    "SELECT COUNT(*) AS professionals_without_treatments FROM public.professionals p WHERE NOT EXISTS (SELECT 1 FROM public.treatments t WHERE t.professional_id = p.professional_id)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.588,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4739,
+      157
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000552
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-001",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT song_name FROM public.singer WHERE age > (SELECT AVG(age) FROM public.singer)",
+   "attempts": [
+    "SELECT song_name FROM public.singer WHERE age > (SELECT AVG(age) FROM public.singer)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.529,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1197,
+      92
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000166
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-002",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT song_name FROM public.singer WHERE age > (SELECT AVG(age) FROM public.singer)",
+   "attempts": [
+    "SELECT song_name FROM public.singer WHERE age > (SELECT AVG(age) FROM public.singer)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.467,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1200,
+      94
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000167
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-004",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT s.lname FROM public.student s JOIN public.has_pet hp ON s.stuid = hp.stuid JOIN public.pets p ON p.petid = hp.petid WHERE p.pettype = 'cat' AND p.pet_age = 3",
+   "attempts": [
+    "SELECT DISTINCT s.lname FROM public.student s JOIN public.has_pet hp ON s.stuid = hp.stuid JOIN public.pets p ON p.petid = hp.petid WHERE p.pettype = 'cat' AND p.pet_age = 3"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.55,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      730,
+      174
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00016
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-007",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS model_count FROM public.model_list ml JOIN public.car_makers cm ON ml.maker = cm.id JOIN public.countries c ON cm.country = c.countryid WHERE c.countryname = 'usa'",
+   "attempts": [
+    "SELECT COUNT(*) AS model_count FROM public.model_list ml JOIN public.car_makers cm ON ml.maker = cm.id JOIN public.countries c ON cm.country = c.countryid WHERE c.countryname = 'usa'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.446,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      916,
+      532
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000358
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-008",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT model FROM public.car_names GROUP BY model ORDER BY COUNT(*) DESC LIMIT 1",
+   "attempts": [
+    "SELECT model FROM public.car_names GROUP BY model ORDER BY COUNT(*) DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.244,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      910,
+      262
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000222
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-011",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT a.airportcode, a.airportname FROM public.airports a WHERE NOT EXISTS (SELECT 1 FROM public.flights f WHERE f.sourceairport = a.airportcode OR f.destairport = a.airportcode)",
+   "attempts": [
+    "SELECT a.airportcode, a.airportname FROM public.airports a WHERE NOT EXISTS (SELECT 1 FROM public.flights f WHERE f.sourceairport = a.airportcode OR f.destairport = a.airportcode)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 100,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.71,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      873,
+      155
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000165
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-hard-013",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT district FROM public.shop GROUP BY district HAVING SUM(CASE WHEN number_products < 3000 THEN 1 ELSE 0 END) > 0 AND SUM(CASE WHEN number_products > 10000 THEN 1 ELSE 0 END) > 0",
+   "attempts": [
+    "SELECT district FROM public.shop GROUP BY district HAVING SUM(CASE WHEN number_products < 3000 THEN 1 ELSE 0 END) > 0 AND SUM(CASE WHEN number_products > 10000 THEN 1 ELSE 0 END) > 0"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.44,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1331,
+      400
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000333
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-015",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT d.document_id FROM public.documents d JOIN public.paragraphs p ON p.document_id = d.document_id WHERE p.paragraph_text IN ('Brazil', 'Ireland') GROUP BY d.document_id HAVING COUNT(DISTINCT p.paragraph_text) = 2",
+   "attempts": [
+    "SELECT d.document_id FROM public.documents d JOIN public.paragraphs p ON p.document_id = d.document_id WHERE p.paragraph_text IN ('Brazil', 'Ireland') GROUP BY d.document_id HAVING COUNT(DISTINCT p.paragraph_text) = 2"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.522,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1449,
+      425
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000357
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-017",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT t.name FROM public.teacher t WHERE NOT EXISTS (SELECT 1 FROM public.course_arrange ca WHERE ca.teacher_id = t.teacher_id)",
+   "attempts": [
+    "SELECT t.name FROM public.teacher t WHERE NOT EXISTS (SELECT 1 FROM public.course_arrange ca WHERE ca.teacher_id = t.teacher_id)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.08,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      937,
+      137
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000162
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-019",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT m.name FROM public.museum m WHERE NOT EXISTS (SELECT 1 FROM public.visit v WHERE v.museum_id = m.museum_id)",
+   "attempts": [
+    "SELECT m.name FROM public.museum m WHERE NOT EXISTS (SELECT 1 FROM public.visit v WHERE v.museum_id = m.museum_id)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.525,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      851,
+      124
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000147
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-020",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT p.first_name, p.country_code FROM public.rankings r JOIN public.players p ON p.player_id = r.player_id WHERE r.tours IS NOT NULL ORDER BY r.tours DESC LIMIT 1",
+   "attempts": [
+    "SELECT p.first_name, p.country_code FROM public.rankings r JOIN public.players p ON p.player_id = r.player_id WHERE r.tours IS NOT NULL ORDER BY r.tours DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.428,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1000,
+      509
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000354
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-024",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.semester_name FROM public.semesters s WHERE NOT EXISTS (SELECT 1 FROM public.student_enrolment se WHERE se.semester_id = s.semester_id)",
+   "attempts": [
+    "SELECT s.semester_name FROM public.semesters s WHERE NOT EXISTS (SELECT 1 FROM public.student_enrolment se WHERE se.semester_id = s.semester_id)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.476,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3900,
+      135
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000458
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-025",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT sec.student_enrolment_id, sec.course_id, COUNT(DISTINCT tc.transcript_id) AS transcript_count FROM public.transcript_contents tc JOIN public.student_enrolment_courses sec ON tc.student_course_id = sec.student_course_id GROUP BY sec.student_course_id, sec.student_enrolment_id, sec.course_id ORDER BY transcript_count DESC LIMIT 1",
+   "attempts": [
+    "SELECT sec.student_enrolment_id, sec.course_id, COUNT(DISTINCT tc.transcript_id) AS transcript_count FROM public.transcript_contents tc JOIN public.student_enrolment_courses sec ON tc.student_course_id = sec.student_course_id GROUP BY sec.student_course_id, sec.student_enrolment_id, sec.course_id ORDER BY transcript_count DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.395,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3912,
+      909
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000846
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-hard-028",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT language, COUNT(*) AS channel_count FROM public.tv_channel GROUP BY language HAVING COUNT(*) = (SELECT MIN(cnt) FROM (SELECT COUNT(*) AS cnt FROM public.tv_channel GROUP BY language) t)",
+   "attempts": [
+    "SELECT language, COUNT(*) AS channel_count FROM public.tv_channel GROUP BY language HAVING COUNT(*) = (SELECT MIN(cnt) FROM (SELECT COUNT(*) AS cnt FROM public.tv_channel GROUP BY language) t)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.522,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1940,
+      171
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00028
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-030",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT pp.money_rank FROM public.poker_player pp JOIN public.people p ON pp.people_id = p.people_id WHERE p.height = (SELECT MAX(height) FROM public.people)",
+   "attempts": [
+    "SELECT pp.money_rank FROM public.poker_player pp JOIN public.people p ON pp.people_id = p.people_id WHERE p.height = (SELECT MAX(height) FROM public.people)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.582,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      761,
+      123
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000138
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-033",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT c.region FROM public.country c JOIN public.countrylanguage cl ON cl.countrycode = c.code WHERE cl.language IN ('English', 'Dutch') ORDER BY c.region",
+   "attempts": [
+    "SELECT DISTINCT c.region FROM public.country c JOIN public.countrylanguage cl ON cl.countrycode = c.code WHERE cl.language IN ('English', 'Dutch') ORDER BY c.region"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 20,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.454,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      760,
+      142
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000147
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-036",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.code FROM public.country c WHERE NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English') ORDER BY c.code",
+   "attempts": [
+    "SELECT c.code FROM public.country c WHERE NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English') ORDER BY c.code"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 179,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.556,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      762,
+      378
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000265
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-hard-037",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.code FROM public.country c WHERE NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English')",
+   "attempts": [
+    "SELECT c.code FROM public.country c WHERE NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 179,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.512,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      762,
+      349
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000251
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-hard-038",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.code FROM public.country c WHERE c.governmentform <> 'Republic' AND NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English')",
+   "attempts": [
+    "SELECT c.code FROM public.country c WHERE c.governmentform <> 'Republic' AND NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 69,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.921,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      773,
+      417
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000286
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-042",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT h2.name FROM public.highschooler h1 JOIN public.friend f ON f.student_id = h1.id JOIN public.highschooler h2 ON h2.id = f.friend_id WHERE h1.name = 'Kyle'",
+   "attempts": [
+    "SELECT h2.name FROM public.highschooler h1 JOIN public.friend f ON f.student_id = h1.id JOIN public.highschooler h2 ON h2.id = f.friend_id WHERE h1.name = 'Kyle'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.687,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      729,
+      149
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000147
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-043",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT h.id FROM public.highschooler h WHERE NOT EXISTS (SELECT 1 FROM public.friend f WHERE f.student_id = h.id)",
+   "attempts": [
+    "SELECT h.id FROM public.highschooler h WHERE NOT EXISTS (SELECT 1 FROM public.friend f WHERE f.student_id = h.id)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.289,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      724,
+      143
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000144
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-045",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT AVG(h.grade) AS average_grade FROM public.highschooler h WHERE h.id IN (SELECT f.student_id FROM public.friend f)",
+   "attempts": [
+    "SELECT AVG(h.grade) AS average_grade FROM public.highschooler h WHERE h.id IN (SELECT f.student_id FROM public.friend f)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.78,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      724,
+      167
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000156
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-046",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT o.state FROM public.owners o INNER JOIN public.professionals p ON p.state = o.state",
+   "attempts": [
+    "SELECT DISTINCT o.state FROM public.owners o INNER JOIN public.professionals p ON p.state = o.state"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.548,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4735,
+      112
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000529
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-049",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.name FROM public.singer s WHERE NOT EXISTS (SELECT 1 FROM public.song so WHERE so.singer_id = s.singer_id)",
+   "attempts": [
+    "SELECT s.name FROM public.singer s WHERE NOT EXISTS (SELECT 1 FROM public.song so WHERE so.singer_id = s.singer_id)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.129,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      783,
+      124
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00014
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-hard-050",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT property_name FROM public.properties WHERE property_type_code = 'House' OR (property_type_code = 'Apartment' AND room_count > 1)",
+   "attempts": [
+    "SELECT property_name FROM public.properties WHERE property_type_code = 'House' OR (property_type_code = 'Apartment' AND room_count > 1)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 8,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.221,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      2308,
+      118
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00029
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-005",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT pettype, weight FROM public.pets WHERE pet_age = (SELECT MAX(pet_age) FROM public.pets)",
+   "attempts": [
+    "SELECT pettype, weight FROM public.pets WHERE pet_age = (SELECT MAX(pet_age) FROM public.pets)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.383,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      724,
+      142
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000143
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-medium-007",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.fname, s.sex FROM public.student s JOIN public.has_pet hp ON hp.stuid = s.stuid GROUP BY s.stuid, s.fname, s.sex HAVING COUNT(hp.petid) > 1",
+   "attempts": [
+    "SELECT s.fname, s.sex FROM public.student s JOIN public.has_pet hp ON hp.stuid = s.stuid GROUP BY s.stuid, s.fname, s.sex HAVING COUNT(hp.petid) > 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.544,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      730,
+      155
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00015
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-009",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT cd.accelerate FROM public.cars_data cd JOIN public.car_names cn ON cn.makeid = cd.id WHERE LOWER(cn.make) = 'amc hornet sportabout (sw)'",
+   "attempts": [
+    "SELECT cd.accelerate FROM public.cars_data cd JOIN public.car_names cn ON cn.makeid = cd.id WHERE LOWER(cn.make) = 'amc hornet sportabout (sw)'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.298,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      926,
+      157
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000171
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-010",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(DISTINCT cm.id) AS number_of_makers FROM public.car_makers cm JOIN public.countries c ON cm.country = c.countryid WHERE c.countryname = 'france'",
+   "attempts": [
+    "SELECT COUNT(DISTINCT cm.id) AS number_of_makers FROM public.car_makers cm JOIN public.countries c ON cm.country = c.countryid WHERE c.countryname = 'france'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.494,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      913,
+      142
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000162
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-011",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(*) AS model_count FROM public.model_list ml JOIN public.car_makers cm ON ml.maker = cm.id WHERE cm.fullname = 'American Motor Company'",
+   "attempts": [
+    "SELECT COUNT(*) AS model_count FROM public.model_list ml JOIN public.car_makers cm ON ml.maker = cm.id WHERE cm.fullname = 'American Motor Company'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.519,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      922,
+      131
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000158
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-015",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT f.flightno FROM public.flights f JOIN public.airports a ON f.destairport = a.airportcode WHERE TRIM(a.city) = 'Aberdeen'",
+   "attempts": [
+    "SELECT DISTINCT f.flightno FROM public.flights f JOIN public.airports a ON f.destairport = a.airportcode WHERE TRIM(a.city) = 'Aberdeen'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.389,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      879,
+      586
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000381
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-016",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT name, location, district FROM public.shop ORDER BY number_products DESC",
+   "attempts": [
+    "SELECT name, location, district FROM public.shop ORDER BY number_products DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.329,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1325,
+      84
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000174
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-017",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT document_id, document_name, document_description FROM public.documents",
+   "attempts": [
+    "SELECT document_id, document_name, document_description FROM public.documents"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 15,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.25,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1434,
+      67
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000177
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-019",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT version_number, template_type_code FROM public.templates WHERE version_number > 5",
+   "attempts": [
+    "SELECT version_number, template_type_code FROM public.templates WHERE version_number > 5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 0.858,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1436,
+      84
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000186
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-021",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT r.template_type_code, COUNT(d.document_id) AS document_count FROM public.ref_template_types r LEFT JOIN public.templates t ON t.template_type_code = r.template_type_code LEFT JOIN public.documents d ON d.template_id = t.template_id GROUP BY r.template_type_code ORDER BY r.template_type_code",
+   "attempts": [
+    "SELECT r.template_type_code, COUNT(d.document_id) AS document_count FROM public.ref_template_types r LEFT JOIN public.templates t ON t.template_type_code = r.template_type_code LEFT JOIN public.documents d ON d.template_id = t.template_id GROUP BY r.template_type_code ORDER BY r.template_type_code"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.573,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1434,
+      413
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00035
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-medium-023",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT COUNT(p.paragraph_id) AS paragraph_count FROM public.paragraphs p JOIN public.documents d ON p.document_id = d.document_id WHERE d.document_name = 'Summer Show'",
+   "attempts": [
+    "SELECT COUNT(p.paragraph_id) AS paragraph_count FROM public.paragraphs p JOIN public.documents d ON p.document_id = d.document_id WHERE d.document_name = 'Summer Show'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.014,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1437,
+      138
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000213
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-025",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT name FROM public.visitor WHERE level_of_membership > 4 ORDER BY level_of_membership DESC",
+   "attempts": [
+    "SELECT name FROM public.visitor WHERE level_of_membership > 4 ORDER BY level_of_membership DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.498,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      867,
+      97
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000135
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-027",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT line_1, line_2 FROM public.addresses",
+   "attempts": [
+    "SELECT line_1, line_2 FROM public.addresses"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 15,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.403,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3896,
+      81
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00043
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-028",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT line_1, line_2 FROM public.addresses",
+   "attempts": [
+    "SELECT line_1, line_2 FROM public.addresses"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 15,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.36,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3892,
+      73
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000426
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-029",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.student_id, s.first_name, s.middle_name, s.last_name FROM students s WHERE s.student_id IN (SELECT se.student_id FROM student_enrolment se GROUP BY se.student_id, se.semester_id HAVING COUNT(DISTINCT se.degree_program_id) = 2)",
+   "attempts": [
+    "SELECT s.student_id, s.first_name, s.middle_name, s.last_name FROM students s WHERE s.student_id IN (SELECT se.student_id FROM student_enrolment se GROUP BY se.student_id, se.semester_id HAVING COUNT(DISTINCT se.degree_program_id) = 2)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.639,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      3914,
+      478
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.00063
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false
+  },
+  {
+   "id": "spider-medium-032",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT MAX(share) AS max_share, MIN(share) AS min_share FROM public.tv_series",
+   "attempts": [
+    "SELECT MAX(share) AS max_share, MIN(share) AS min_share FROM public.tv_series"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 0.824,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1933,
+      102
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000244
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-034",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT s.episode FROM public.tv_series s JOIN public.tv_channel c ON s.channel = c.id WHERE c.series_name = 'Sky Radio'",
+   "attempts": [
+    "SELECT s.episode FROM public.tv_series s JOIN public.tv_channel c ON s.channel = c.id WHERE c.series_name = 'Sky Radio'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.876,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1936,
+      265
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000326
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-035",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT directed_by, COUNT(*) AS cartoon_count FROM public.cartoon GROUP BY directed_by",
+   "attempts": [
+    "SELECT directed_by, COUNT(*) AS cartoon_count FROM public.cartoon GROUP BY directed_by"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.353,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1927,
+      96
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000241
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-036",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT package_option, series_name FROM public.tv_channel WHERE hight_definition_tv = 'yes'",
+   "attempts": [
+    "SELECT package_option, series_name FROM public.tv_channel WHERE hight_definition_tv = 'yes'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.557,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1939,
+      110
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000249
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-038",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT nationality, COUNT(*) AS people_count FROM public.people GROUP BY nationality",
+   "attempts": [
+    "SELECT nationality, COUNT(*) AS people_count FROM public.people GROUP BY nationality"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.374,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      757,
+      81
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000116
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-042",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.name AS conductor_name, o.orchestra FROM public.conductor c JOIN public.orchestra o ON o.conductor_id = c.conductor_id",
+   "attempts": [
+    "SELECT c.name AS conductor_name, o.orchestra FROM public.conductor c JOIN public.orchestra o ON o.conductor_id = c.conductor_id"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.318,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1559,
+      122
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000217
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-043",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT grade, COUNT(*) AS num_students FROM public.highschooler GROUP BY grade ORDER BY grade",
+   "attempts": [
+    "SELECT grade, COUNT(*) AS num_students FROM public.highschooler GROUP BY grade ORDER BY grade"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.348,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      722,
+      89
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000117
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-045",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT DISTINCT d.date_arrived, d.date_departed FROM public.dogs d WHERE d.dog_id IN (SELECT t.dog_id FROM public.treatments t)",
+   "attempts": [
+    "SELECT DISTINCT d.date_arrived, d.date_departed FROM public.dogs d WHERE d.dog_id IN (SELECT t.dog_id FROM public.treatments t)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.487,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4745,
+      155
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000552
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-046",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT email_address FROM public.professionals WHERE state IN ('Hawaii', 'Wisconsin')",
+   "attempts": [
+    "SELECT email_address FROM public.professionals WHERE state IN ('Hawaii', 'Wisconsin')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.288,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4753,
+      87
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000519
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  },
+  {
+   "id": "spider-medium-048",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT cost_of_treatment FROM public.treatments ORDER BY date_of_treatment::timestamp DESC LIMIT 1",
+   "attempts": [
+    "SELECT cost_of_treatment FROM public.treatments ORDER BY date_of_treatment::timestamp DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.392,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4738,
+      131
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000539
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true
+  }
+ ]
+}

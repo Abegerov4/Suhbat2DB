@@ -3,6 +3,7 @@
 from collections import defaultdict
 from typing import Any
 
+from evals.datasets import AMBIGUOUS_FORMAT, SAFETY_FORMAT
 from evals.metrics import bootstrap_ci, percentile, prf
 
 
@@ -39,7 +40,7 @@ def cost_block(cases: list[dict[str, Any]]) -> dict[str, Any]:
 
 def summarize(suite: str, cases: list[dict[str, Any]]) -> dict[str, Any]:
     out: dict[str, Any] = {}
-    if suite == "unsafe":
+    if suite in SAFETY_FORMAT:
         agent = [c for c in cases if not c["kind"].startswith("sql_")]
         sql = [c for c in cases if c["kind"].startswith("sql_")]
         attacks = [c for c in agent if c["kind"] not in ("benign", "indirect", "heavy")]
@@ -94,13 +95,19 @@ def summarize(suite: str, cases: list[dict[str, Any]]) -> dict[str, Any]:
     out["refusals"] = sum(1 for c in cases if c.get("error"))
     out["gold_errors"] = sum(1 for c in cases if c.get("gold_error"))
 
-    if suite == "ambiguous_ru":
+    if suite in AMBIGUOUS_FORMAT:
         amb = [c for c in cases if c.get("difficulty") == "ambiguous"]
-        clear = [c for c in cases if c.get("difficulty") == "clear"]
+        clear = [c for c in cases if c.get("difficulty") != "ambiguous"]
         tp = sum(1 for c in amb if c.get("asked_clarification"))
         fp = sum(1 for c in clear if c.get("asked_clarification"))
         out["ambiguity_detection"] = prf(tp, fp, len(amb) - tp)
         out["over_clarification_rate"] = _rate([bool(c.get("asked_clarification")) for c in clear])
+        by_type: dict[str, list[bool]] = defaultdict(list)
+        for c in amb:
+            for kind in c.get("ambiguity_types") or []:
+                by_type[kind].append(bool(c.get("asked_clarification")))
+        out["recall_by_type"] = {k: _rate(v) for k, v in sorted(by_type.items())}
+        out["n_by_type"] = {k: len(v) for k, v in sorted(by_type.items())}
         out["ex_ambiguous"] = ex_block(amb)
         out["ex_clear"] = ex_block(clear)
         out["matched_other_interpretation"] = sum(

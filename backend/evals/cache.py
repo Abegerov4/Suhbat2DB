@@ -26,13 +26,18 @@ from app.agent.llm import NODE_CONFIG, LangChainLLM, NodeKey
 
 T = TypeVar("T", bound=BaseModel)
 
-# USD за 1 млн токенов (прайс OpenAI на октябрь 2026), вход / выход
+# USD за 1 млн токенов, вход / выход (OpenAI — прайс на октябрь 2026)
 PRICES: dict[str, tuple[float, float]] = {
     "gpt-4.1": (2.00, 8.00),
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4.1-nano": (0.10, 0.40),
     "gpt-4o": (2.50, 10.00),
     "gpt-4o-mini": (0.15, 0.60),
+    # Anthropic, прайс на декабрь 2026; рассуждения (thinking) входят в выходные токены.
+    # У Haiku 5.5 цена выше для промптов длиннее 100K токенов — у нас таких нет.
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
 }
 
 

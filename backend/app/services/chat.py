@@ -48,6 +48,10 @@ def release_session(session_id: uuid.UUID) -> None:
     _active_sessions.discard(session_id)
 
 
+def is_busy(session_id: uuid.UUID) -> bool:
+    return session_id in _active_sessions
+
+
 @dataclass
 class TurnAccumulator:
     """Собирает итог хода из событий, чтобы сохранить его как сообщение ассистента."""
@@ -187,16 +191,21 @@ async def run_turn(
         release_session(session_id)
 
 
-async def stream_turn(
-    session_id: uuid.UUID, events: AsyncIterator[AgentEvent]
-) -> AsyncGenerator[bytes]:
-    """SSE-поток хода: читает очередь задачи run_turn и подставляет message_id в `done`.
+def stream_turn(session_id: uuid.UUID, events: AsyncIterator[AgentEvent]) -> AsyncGenerator[bytes]:
+    """Запускает ход задачей run_turn и возвращает SSE-поток, читающий её очередь.
 
+    Задача создаётся сразу, при приёме вопроса, а не при первом чтении потока: если
+    браузер отключится до начала ответа, ход всё равно выполнится и освободит сессию
+    (раньше вопрос оставался без ответа, а диалог — «занятым» до перезапуска).
     Сессия уже захвачена (acquire_session) вызывающим кодом; освобождает её run_turn.
     Обрыв соединения отменяет только чтение очереди, а не сам ход.
     """
     queue: asyncio.Queue[bytes | None] = asyncio.Queue()
     _turns[session_id] = asyncio.create_task(run_turn(session_id, events, queue))
+    return _drain(queue)
+
+
+async def _drain(queue: asyncio.Queue[bytes | None]) -> AsyncGenerator[bytes]:
     while (chunk := await queue.get()) is not None:
         yield chunk
 
@@ -209,6 +218,18 @@ def stop_turn(session_id: uuid.UUID) -> bool:
         return False
     task.cancel()
     return True
+
+
+STOP_WAIT_S = 10
+
+
+async def stop_and_wait(session_id: uuid.UUID) -> None:
+    """Остановить ход и дождаться, пока он сохранится и освободит сессию."""
+    task = _turns.get(session_id)
+    if task is None:
+        return
+    stop_turn(session_id)
+    await asyncio.wait({task}, timeout=STOP_WAIT_S)
 
 
 async def wait_turns() -> None:

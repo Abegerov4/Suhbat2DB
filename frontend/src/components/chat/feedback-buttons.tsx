@@ -1,13 +1,19 @@
 "use client";
 
 import { ThumbsDown, ThumbsUp } from "lucide-react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { EASE_OUT } from "@/lib/motion-tokens";
 import { useFeedback } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+
+/** Кнопка-иконка под ответом: серая, темнеет при наведении. */
+export const ACTION =
+  "size-8 rounded-lg text-muted-foreground ring-1 ring-border hover:text-foreground";
 
 /** 👍/👎 уходит в БД и в Langfuse (score user_feedback по trace_id ответа). */
 export function FeedbackButtons({ messageId }: { messageId: string }) {
@@ -38,6 +44,7 @@ export function FeedbackButtons({ messageId }: { messageId: string }) {
         <Button
           variant="ghost"
           size="icon-sm"
+          className={ACTION}
           aria-label="Полезный ответ"
           aria-pressed={score === 1}
           onClick={() => {
@@ -45,14 +52,22 @@ export function FeedbackButtons({ messageId }: { messageId: string }) {
             send(1);
           }}
         >
-          <ThumbsUp
-            className={cn(score === 1 && "fill-current text-status-good")}
-            aria-hidden
-          />
+          <motion.span
+            key={score === 1 ? "on" : "off"}
+            className="flex"
+            animate={score === 1 ? { scale: [1, 1.2, 1] } : { scale: 1 }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
+          >
+            <ThumbsUp
+              className={cn(score === 1 && "fill-current text-status-good")}
+              aria-hidden
+            />
+          </motion.span>
         </Button>
         <Button
           variant="ghost"
           size="icon-sm"
+          className={ACTION}
           aria-label="Неполезный ответ"
           aria-pressed={score === -1}
           onClick={() => {
@@ -60,10 +75,19 @@ export function FeedbackButtons({ messageId }: { messageId: string }) {
             setCommenting(true);
           }}
         >
-          <ThumbsDown
-            className={cn(score === -1 && "fill-current text-status-critical")}
-            aria-hidden
-          />
+          <motion.span
+            key={score === -1 ? "on" : "off"}
+            className="flex"
+            animate={score === -1 ? { scale: [1, 1.2, 1] } : { scale: 1 }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
+          >
+            <ThumbsDown
+              className={cn(
+                score === -1 && "fill-current text-status-critical",
+              )}
+              aria-hidden
+            />
+          </motion.span>
         </Button>
       </div>
       {commenting && (

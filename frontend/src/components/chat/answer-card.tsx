@@ -9,16 +9,20 @@ import {
   Table2,
 } from "lucide-react";
 
+import { motion } from "motion/react";
+
 import { ValidationBadges } from "@/components/analysis/validation-report";
 import type { ClarificationAnswer } from "@/lib/api/types";
 import { countOf, ROWS } from "@/lib/format";
+import { Markdown } from "@/lib/markdown";
+import { DUR, EASE_OUT } from "@/lib/motion-tokens";
 import { hasAnalysis, lastAttempt, type Turn } from "@/lib/turn";
 import { cn } from "@/lib/utils";
 
 import { AgentThinking } from "./agent-progress";
 import { ClarificationCard } from "./clarification-card";
 import { ErrorCard } from "./error-card";
-import { FeedbackButtons } from "./feedback-buttons";
+import { AnswerActions } from "./answer-actions";
 
 const CHART_ICON = {
   bar: BarChart3,
@@ -35,12 +39,14 @@ export function AnswerCard({
   onSelect,
   onClarify,
   onRetry,
+  onRegenerate,
 }: {
   turn: Turn;
   selected: boolean;
   onSelect?: () => void;
   onClarify: (answers: ClarificationAnswer[], summary: string) => void;
   onRetry?: () => void;
+  onRegenerate?: () => void;
 }) {
   const streaming = turn.phase === "streaming";
   const attempt = lastAttempt(turn);
@@ -53,13 +59,18 @@ export function AnswerCard({
       )}
 
       {turn.answer && (
-        // ответ модели — обычный текст: без Markdown, ссылок и картинок (ai_security §8)
-        <p className="text-sm leading-relaxed whitespace-pre-wrap">
-          {turn.answer}
+        // только жирный и списки: ссылки, картинки и HTML не рендерятся (ai_security §8)
+        <motion.div
+          className="flex flex-col gap-2 text-sm leading-relaxed"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: DUR.micro, ease: EASE_OUT }}
+        >
+          <Markdown text={turn.answer} />
           {streaming && (
-            <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-foreground/60 align-text-bottom" />
+            <span className="inline-block h-4 w-1.5 animate-pulse bg-foreground/60" />
           )}
-        </p>
+        </motion.div>
       )}
 
       {turn.clarification && (
@@ -78,14 +89,17 @@ export function AnswerCard({
           onClick={onSelect}
           aria-pressed={selected}
           className={cn(
-            "flex w-full max-w-sm items-center gap-3 rounded-lg border bg-card px-3 py-2 text-left text-sm shadow-xs transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
-            selected && "border-primary/60 ring-1 ring-primary/40",
+            "flex w-full max-w-sm items-center gap-3 rounded-xl bg-card px-3 py-2 text-left text-sm ring-1 ring-border transition-colors outline-none hover:ring-muted-foreground focus-visible:ring-2 focus-visible:ring-ring",
+            selected && "ring-2 ring-brand hover:ring-brand",
           )}
         >
           <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted">
             <Icon className="size-4 text-muted-foreground" aria-hidden />
           </span>
           <span className="min-w-0 flex-1">
+            <span className="block truncate text-xs text-muted-foreground">
+              Открыть таблицу
+            </span>
             <span className="block truncate font-medium">
               {turn.result
                 ? countOf(turn.result.row_count, ROWS)
@@ -104,7 +118,11 @@ export function AnswerCard({
       )}
 
       {turn.phase === "done" && turn.id && !turn.clarification && (
-        <FeedbackButtons messageId={turn.id} />
+        <AnswerActions
+          text={turn.answer}
+          messageId={turn.id}
+          onRegenerate={onRegenerate}
+        />
       )}
     </div>
   );

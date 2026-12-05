@@ -7,11 +7,15 @@ import type { components } from "./schema";
 type Schemas = components["schemas"];
 
 export type User = Schemas["UserOut"];
+export type TeamMember = Schemas["TeamMemberOut"];
+export type AgentInfo = Schemas["AgentInfo"];
+export type Insights = Schemas["Insights"];
 export type Datasource = Schemas["DatasourceOut"];
 export type SchemaSnapshot = Schemas["SchemaSnapshot"];
 export type TableInfo = Schemas["TableInfo"];
 export type ColumnInfo = Schemas["ColumnInfo"];
 export type Session = Schemas["SessionOut"];
+export type SessionSearchHit = Schemas["SessionSearchHit"];
 export type ChartSpec = Schemas["ChartSpec"];
 export type ClarificationRequest = Schemas["ClarificationRequest"];
 export type ClarificationAnswer = Schemas["ClarificationAnswer"];

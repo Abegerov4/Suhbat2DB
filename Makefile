@@ -75,8 +75,8 @@ prompts:  ## Загрузить промпты в Langfuse (новая верс�
 eval-smoke:  ## Smoke-eval: 50 вопросов, пороги регрессии (нужен OPENAI_API_KEY, ~$0,4)
 	cd backend && uv run python -m evals.smoke
 
-eval:  ## Прогон набора: make eval SUITE=spider_subset CONFIG=agent SEED=1 [LIMIT=20]
-	cd backend && uv run python -m evals.run --suite $(SUITE) --config $(CONFIG) --seed $(or $(SEED),1) $(if $(LIMIT),--limit $(LIMIT))
+eval:  ## Прогон набора: make eval SUITE=spider_subset CONFIG=agent SEED=1 [LIMIT=20] [HOLDOUT=100]
+	cd backend && uv run python -m evals.run --suite $(SUITE) --config $(CONFIG) --seed $(or $(SEED),1) $(if $(LIMIT),--limit $(LIMIT)) $(if $(HOLDOUT),--holdout $(HOLDOUT))
 
 eval-data:  ## Скачать Spider/BIRD, загрузить базы в target-db, собрать наборы
 	./scripts/eval-data.sh

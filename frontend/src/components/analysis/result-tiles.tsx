@@ -1,5 +1,5 @@
 import type { QueryResult } from "@/lib/api/types";
-import { formatCell, isNumericType } from "@/lib/format";
+import { columnTitle, formatValue, isNumericColumn } from "@/lib/format";
 
 /** Результат из одной строки — крупные числа вместо графика из одного столбца. */
 export const isSingleRow = (result?: QueryResult) =>
@@ -11,15 +11,17 @@ export function ResultTiles({ result }: { result: QueryResult }) {
     <dl className="grid gap-3 sm:grid-cols-2">
       {result.columns.map((c, i) => (
         <div key={c.name + i} className="rounded-xl border bg-card p-4">
-          <dt className="truncate text-xs text-muted-foreground">{c.name}</dt>
+          <dt className="truncate text-xs text-muted-foreground">
+            {columnTitle(c)}
+          </dt>
           <dd
             className={
-              isNumericType(c.type)
+              isNumericColumn(c)
                 ? "mt-1 text-3xl font-semibold tracking-tight"
                 : "mt-1 text-lg font-medium break-words"
             }
           >
-            {formatCell(row[i], c.type)}
+            {formatValue(row[i], c)}
           </dd>
         </div>
       ))}

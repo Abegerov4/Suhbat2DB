@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { registerAndLogin } from "./helpers";
+import { openMenu, registerAndLogin } from "./helpers";
 
 test("unauthenticated user is redirected to login with return path", async ({
   page,
@@ -12,15 +12,35 @@ test("unauthenticated user is redirected to login with return path", async ({
   ).toBeVisible();
 });
 
-test("registration opens the overview; the token is not readable from JS", async ({
+test("registration opens the home overview; the token is not readable from JS", async ({
   page,
 }) => {
   const email = await registerAndLogin(page);
   await expect(
-    page.getByRole("heading", { name: /Добро пожаловать/ }),
+    page.getByRole("heading", { name: "Главная", level: 1 }),
   ).toBeVisible();
-  await expect(page.getByText("Вопросов задано")).toBeVisible();
-  await expect(page.getByText(email)).toBeVisible();
+  const menu = await openMenu(
+    page,
+    page.getByRole("button", { name: "Настройки" }),
+  );
+  await expect(menu.getByText(email)).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  // команду видят все, настраивает её только администратор БД
+  await page.getByRole("link", { name: "Команда", exact: true }).click();
+  await expect(
+    page.getByRole("cell", { name: new RegExp(email) }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Настроить команду" }),
+  ).toHaveCount(0);
+  // аналитик видит продажи; устройство базы и работа агента — только у администратора
+  await page.goto("/");
+  await expect(
+    page.getByRole("region", { name: "Сводка продаж" }),
+  ).toBeVisible();
+  await expect(page.getByRole("tab", { name: "База данных" })).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: "Работа агента" })).toHaveCount(0);
   expect(await page.evaluate(() => document.cookie)).not.toContain("s2d_token");
 });
 

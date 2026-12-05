@@ -28,6 +28,6 @@ Nothing else leaves the system. The validator (levels 1–4) and the execution o
 
 ## 3. Which data the system may be used with
 
-- **Open, synthetic or educational data** (the demo database, Spider, BIRD, data.egov.kz): may be used in the default configuration.
+- **Open, synthetic or educational data** (the demo database, Spider, BIRD): may be used in the default configuration.
 - **Internal data without personal information:** may be used if the organisation accepts that the schema, sample values and up to 50 result rows are processed by OpenAI and stored in Langfuse Cloud. Tracing can be switched to a local Langfuse (`make up-langfuse`) so that traces stay inside.
 - **Personal or confidential data:** must not be used in the default configuration. A local model for generation and embeddings is a "could" option ([DIP-47](https://wasm.youtrack.cloud/issue/DIP-47)); until it exists, such data is out of scope.

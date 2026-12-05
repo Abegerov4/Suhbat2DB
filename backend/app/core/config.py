@@ -42,8 +42,10 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr | None = None
     llm_openai_strong: str = "gpt-4.1"
     llm_openai_fast: str = "gpt-4.1-mini"
-    llm_anthropic_strong: str = "claude-sonnet-4-5"
-    llm_anthropic_fast: str = "claude-haiku-4-5"
+    # Haiku и для «сильных» узлов: в эксперименте 6 (EVALS.md) агент на нём так же
+    # точен, как на gpt-4.1, а вопрос в 8–9 раз дешевле; Opus для этой задачи — переплата
+    llm_anthropic_strong: str = "claude-haiku-5-5"
+    llm_anthropic_fast: str = "claude-haiku-5-5"
     llm_timeout_s: float = 60
     embedding_model: str = "text-embedding-3-large"
 
