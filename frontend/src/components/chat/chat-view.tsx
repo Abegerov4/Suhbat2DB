@@ -1,22 +1,16 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import {
-  MessageSquarePlus,
-  PanelRightClose,
-  PanelRightOpen,
-} from "lucide-react";
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 import { AnalysisPanel } from "@/components/analysis/analysis-panel";
-import { SiteHeader } from "@/components/layout/site-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "@/components/ui/resizable";
 import {
   Sheet,
   SheetContent,
@@ -28,13 +22,21 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAgentStream } from "@/hooks/use-agent-stream";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { Message } from "@/lib/api/types";
+import {
+  loadChatSplit,
+  noSubscribe,
+  saveChatSplit,
+  saveLastSession,
+} from "@/lib/draft";
 import { takePendingQuestion } from "@/lib/pending-question";
 import { useDatasources, useMessages, useSessions } from "@/lib/queries";
 import { hasAnalysis, turnFromMessage, type Turn } from "@/lib/turn";
+import { cssEase, DUR, EASE_OUT } from "@/lib/motion-tokens";
+import { cn } from "@/lib/utils";
 
 import { AnswerCard } from "./answer-card";
 import { Composer } from "./composer";
-import { ExampleQuestions } from "./example-questions";
+import { DEFAULT_SPLIT, SplitHandle } from "./split-handle";
 
 const CLARIFICATION_PREFIX = "Уточнение: ";
 
@@ -110,6 +112,16 @@ export function ChatView({ sessionId }: { sessionId: string }) {
   const [panelOpen, setPanelOpen] = useState(true);
   const [sheetOpen, setSheetOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  // доля ширины чата рядом с панелью: запоминается между визитами
+  const storedSplit = useSyncExternalStore(
+    noSubscribe,
+    loadChatSplit,
+    () => null,
+  );
+  const [liveSplit, setLiveSplit] = useState<number | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const ratio = liveSplit ?? storedSplit ?? DEFAULT_SPLIT;
 
   const session = sessions.data?.find((s) => s.id === sessionId);
   const datasource = datasources.data?.find(
@@ -122,11 +134,9 @@ export function ChatView({ sessionId }: { sessionId: string }) {
   const assistantRows = rows.filter((r) => r.kind === "assistant");
   const awaiting = assistantRows.at(-1)?.turn.awaitingClarification ?? false;
 
-  // без явного выбора панель следует за последним ответом с данными
-  // во время ответа — живой ход (подробный ход работы агента в панели)
-  const auto = assistantRows.findLast(
-    (r) => (r.live && r.turn.phase === "streaming") || hasAnalysis(r.turn),
-  );
+  // без явного выбора панель следует за последним ответом с SQL или данными;
+  // пока такого ответа нет, панели нет и диалог занимает одну колонку
+  const auto = assistantRows.findLast((r) => hasAnalysis(r.turn));
   const current =
     (selected && assistantRows.find((r) => r.key === selected)) || auto || null;
 
@@ -136,7 +146,7 @@ export function ChatView({ sessionId }: { sessionId: string }) {
     const el = scroller.current;
     if (!el) return;
     if (el.scrollHeight - el.scrollTop - el.clientHeight < 160) {
-      el.scrollTo({ top: el.scrollHeight });
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
     }
   }, [rows.length, liveTurn]);
 
@@ -145,7 +155,9 @@ export function ChatView({ sessionId }: { sessionId: string }) {
     if (messages.isSuccess && el) el.scrollTo({ top: el.scrollHeight });
   }, [messages.isSuccess, sessionId]);
 
-  // первый вопрос, заданный на странице /chat до создания сессии
+  useEffect(() => saveLastSession(sessionId), [sessionId]);
+
+  // первый вопрос, заданный на главном экране до создания сессии
   const { send: sendQuestion } = stream;
   useEffect(() => {
     const question = takePendingQuestion(sessionId);
@@ -166,10 +178,25 @@ export function ChatView({ sessionId }: { sessionId: string }) {
   const notReady = datasource && datasource.status !== "ready";
   const empty = messages.isSuccess && rows.length === 0;
 
+  const split = Boolean(current) && !isMobile && panelOpen;
+  const regenerate = (question?: string) =>
+    question && !stream.busy ? () => send(question) : undefined;
+
   const chat = (
-    <div className="flex h-full min-h-0 flex-col">
-      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6">
+    <div
+      className={cn(
+        "flex h-full min-h-0 flex-col",
+        split && "rounded-2xl bg-card px-4 pb-4",
+      )}
+    >
+      <section
+        ref={scroller}
+        aria-label="Переписка"
+        // запас по бокам: рамка выбранной карточки и фокус кнопок рисуются
+        // снаружи элемента, а прокручиваемая лента обрезает всё за своим краем
+        className="-mx-2 min-h-0 flex-1 overflow-y-auto px-2"
+      >
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 py-4">
           {messages.isPending && (
             <div className="flex flex-col gap-4">
               <Skeleton className="ml-auto h-10 w-2/3" />
@@ -182,15 +209,24 @@ export function ChatView({ sessionId }: { sessionId: string }) {
             </Alert>
           )}
           {empty && (
-            <ExampleQuestions onPick={send} disabled={Boolean(notReady)} />
+            <p className="py-4 text-[13px] text-muted-foreground">
+              О чём спросить данные? Напишите вопрос или выберите пример в
+              панели слева.
+            </p>
           )}
           {rows.map((row) =>
             row.kind === "user" ? (
-              <div key={row.key} className="flex justify-end">
-                <p className="max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2 text-sm whitespace-pre-wrap text-primary-foreground">
+              <motion.div
+                key={row.key}
+                className="flex justify-end"
+                initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: DUR.enter, ease: EASE_OUT }}
+              >
+                <p className="max-w-[86%] rounded-2xl bg-card px-4 py-3 text-sm whitespace-pre-wrap shadow-[0_1px_2px_rgb(0_0_0/4%)]">
                   {row.text}
                 </p>
-              </div>
+              </motion.div>
             ) : (
               <AnswerCard
                 key={row.key}
@@ -206,14 +242,16 @@ export function ChatView({ sessionId }: { sessionId: string }) {
                     ? stream.retry
                     : undefined
                 }
+                onRegenerate={regenerate(row.question)}
               />
             ),
           )}
         </div>
-      </div>
-      <div className="border-t bg-background px-4 py-3 sm:px-6">
-        <div className="mx-auto max-w-3xl">
+      </section>
+      <div className="pt-2">
+        <div className="mx-auto w-full max-w-3xl">
           <Composer
+            draftKey={sessionId}
             onSend={send}
             onStop={stream.stop}
             busy={stream.busy}
@@ -232,66 +270,100 @@ export function ChatView({ sessionId }: { sessionId: string }) {
   );
 
   const panel = (
-    <AnalysisPanel turn={current?.turn ?? null} question={current?.question} />
+    <AnalysisPanel
+      turn={current?.turn ?? null}
+      question={current?.question}
+      onClose={() => {
+        setPanelOpen(false);
+        setSheetOpen(false);
+      }}
+      onRegenerate={regenerate(current?.question)}
+    />
   );
 
   return (
-    <div className="flex h-svh flex-col">
-      <SiteHeader
-        title={session?.title ?? "Диалог"}
-        description={datasource ? `Источник: ${datasource.name}` : undefined}
-      >
-        {!isMobile && (
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={() => setPanelOpen((o) => !o)}
-            aria-label={
-              panelOpen ? "Скрыть панель анализа" : "Показать панель анализа"
-            }
-            aria-pressed={panelOpen}
-          >
-            {panelOpen ? (
-              <PanelRightClose aria-hidden />
-            ) : (
-              <PanelRightOpen aria-hidden />
-            )}
-          </Button>
+    <div>
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        <div className="min-w-0 flex-[1_1_280px]">
+          <h1 className="text-[28px] leading-tight font-medium tracking-[-0.02em] md:text-[32px]">
+            AI-ассистент
+          </h1>
+          <p className="mt-1 truncate text-[13px] text-muted-foreground">
+            {session?.title ?? "Диалог"}
+          </p>
+        </div>
+        {datasource && (
+          <span className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[13px] font-medium">
+            <span
+              aria-hidden
+              className="size-1.5 rounded-full bg-status-good"
+            />
+            {datasource.name}
+          </span>
         )}
-        <Button variant="outline" size="sm" asChild>
-          <Link href="/chat" aria-label="Новый диалог">
-            <MessageSquarePlus aria-hidden />
-            <span className="hidden sm:inline">Новый</span>
-          </Link>
-        </Button>
-      </SiteHeader>
+      </div>
 
-      <div className="min-h-0 flex-1">
-        {isMobile || !panelOpen ? (
-          chat
-        ) : (
-          <ResizablePanelGroup orientation="horizontal" id="chat-layout">
-            <ResizablePanel id="chat" defaultSize="55%" minSize="35%">
-              {chat}
-            </ResizablePanel>
-            <ResizableHandle withHandle />
-            <ResizablePanel id="analysis" defaultSize="45%" minSize="30%">
-              <section
+      {/*
+        Чат сужается до левой колонки, таблица выезжает справа. Анимируется сама
+        сетка (grid-template-columns), а не scale через layout-анимацию: при scale
+        текст чата растягивался по горизонтали, а при настоящем изменении ширины
+        он просто переносится по-новому. Колонка панели есть всегда, поэтому
+        закрывающаяся панель не уходит на новую строку.
+      */}
+      <div
+        ref={grid}
+        className={cn(
+          "grid h-[calc(100svh-200px)] min-h-120 md:h-[calc(100svh-148px)]",
+          // пока тянут разделитель, колонка идёт за курсором без задержки
+          !dragging && "transition-[grid-template-columns]",
+        )}
+        style={{
+          // чат | разделитель | панель; по умолчанию поровну, ширину можно потянуть
+          gridTemplateColumns: split
+            ? `${ratio}fr 12px ${1 - ratio}fr`
+            : "1fr 0px 0fr",
+          transitionDuration: `${DUR.page * 1000}ms`,
+          transitionTimingFunction: cssEase(EASE_OUT),
+        }}
+      >
+        <div className="min-h-0 min-w-0">{chat}</div>
+        <div className="min-h-0 min-w-0 overflow-hidden">
+          {split && (
+            <SplitHandle
+              ratio={ratio}
+              container={grid}
+              onChange={setLiveSplit}
+              onCommit={saveChatSplit}
+              onDragChange={setDragging}
+            />
+          )}
+        </div>
+        <div className="min-h-0 min-w-0 overflow-hidden">
+          <AnimatePresence>
+            {split && (
+              <motion.section
+                key="panel"
                 aria-label="Панель анализа"
-                className="h-full bg-muted/20"
+                className="h-full overflow-hidden rounded-2xl bg-card"
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 24 }}
+                transition={{ duration: DUR.enter + 0.05, ease: EASE_OUT }}
               >
                 {panel}
-              </section>
-            </ResizablePanel>
-          </ResizablePanelGroup>
-        )}
+              </motion.section>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
       {isMobile && (
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+          {/* крестик — в шапке панели (onClose закрывает и шторку), второй не нужен */}
           <SheetContent
             side="bottom"
-            className="gap-0 p-0 data-[side=bottom]:h-[90svh]"
+            showCloseButton={false}
+            className="gap-0 p-0 data-[side=bottom]:h-svh"
           >
             <SheetHeader className="sr-only">
               <SheetTitle>Анализ ответа</SheetTitle>

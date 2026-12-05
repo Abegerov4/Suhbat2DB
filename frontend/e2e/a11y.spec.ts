@@ -9,6 +9,16 @@ test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 /** Нарушения WCAG 2.1 AA уровня serious/critical (тот же движок axe, что у Lighthouse). */
 async function violations(page: Page) {
+  // контраст замеряется после появления: полупрозрачный текст посреди fade — ложная тревога
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        (a) =>
+          a.playState !== "running" ||
+          a.effect?.getTiming().iterations === Infinity,
+      ),
+  );
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
@@ -24,16 +34,25 @@ test("login page has no serious accessibility violations", async ({ page }) => {
   expect(await violations(page)).toEqual([]);
 });
 
-test("overview and chat with an answer have no serious accessibility violations", async ({
+test("assistant, home overview and chat with an answer have no serious accessibility violations", async ({
   page,
 }) => {
   await registerAndLogin(page);
-  await expect(page.getByText("Сервис подключён")).toBeVisible();
+  await page.goto("/chat");
+  await expect(
+    page.getByRole("textbox", { name: "Вопрос к данным" }),
+  ).toBeEnabled();
+  expect(await violations(page)).toEqual([]);
+
+  await page.goto("/");
+  await expect(page.getByText("Топ-5 товаров")).toBeVisible();
   expect(await violations(page)).toEqual([]);
 
   await startChat(page, "Топ-5 регионов по выручке за 2025 год");
   await expect(
-    page.getByRole("button", { name: "Полезный ответ", exact: true }),
+    page
+      .getByRole("region", { name: "Переписка" })
+      .getByRole("button", { name: "Полезный ответ", exact: true }),
   ).toBeVisible();
   expect(await violations(page)).toEqual([]);
 

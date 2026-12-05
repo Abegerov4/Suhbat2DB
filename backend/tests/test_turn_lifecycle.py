@@ -54,6 +54,24 @@ async def test_turn_is_saved_after_client_disconnect(
     assert sid not in chat._active_sessions
 
 
+async def test_turn_runs_even_if_the_stream_is_never_read(
+    client: AsyncClient,
+    analyst_headers: dict[str, str],
+    session_id: str,  # noqa: F811
+) -> None:
+    sid = uuid.UUID(session_id)
+    runner = SlowRunner()
+    chat.acquire_session(sid)
+    stream = chat.stream_turn(sid, runner.run())
+    await stream.aclose()  # браузер ушёл раньше, чем сервер начал отдавать поток
+
+    runner.release.set()
+    await chat.wait_turns()
+    messages = await history(client, analyst_headers, session_id)
+    assert messages[-1]["content"] == "готово"  # вопрос не остался без ответа
+    assert sid not in chat._active_sessions  # и диалог не завис «занятым»
+
+
 async def test_stop_cancels_and_saves_the_turn(
     client: AsyncClient,
     analyst_headers: dict[str, str],

@@ -1,0 +1,9 @@
+# Эксперимент 7: тот же агент на claude-haiku-5-5, что и agent_haiku, но с новыми
+# правилами генератора — вернуть ровно запрошенные столбцы, не округлять и не менять
+# формат значений ради отображения (форматирует интерфейс).
+description: Агент на claude-haiku-5-5, правила вывода столбцов v2
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: claude-haiku-5-5
+  explain: claude-haiku-5-5

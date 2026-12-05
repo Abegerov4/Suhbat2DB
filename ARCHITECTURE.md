@@ -365,6 +365,8 @@ The [`backend/evals`](backend/evals) package runs the agent and the baseline on 
 
 **Consequences.** According to Langfuse, a turn costs about $0.01 (≈ 5 thousand input tokens on gpt-4.1) and takes 4–8 s. The comparison with a reasoning model (gpt-5.4-mini) is experiment 5 of role 7.
 
+**Update (December 2026).** The Anthropic models were changed from `claude-sonnet-4-5` / `claude-haiku-4-5` to `claude-opus-5-5` (`strong`) and `claude-haiku-5-5` (`fast`), set by `LLM_ANTHROPIC_STRONG` and `LLM_ANTHROPIC_FAST`. Anthropic can be the main provider (`LLM_PRIMARY_PROVIDER=anthropic`) with OpenAI as the fallback. The new Claude models do not accept `temperature` and reason before answering, so the request is sent without `temperature` and with `max_tokens` of at least 16 000. The current models are available through `GET /api/agent`; they are changed only in the server env. Later in December 2026 the `strong` default was changed to `claude-haiku-5-5` as well: in experiment 6 (EVALS.md) the agent on Haiku 5.5 was as accurate as on gpt-4.1 (Spider 67% vs 63%, BIRD 35% vs 38%, not significant) at 8–9 times lower cost, so Opus was not worth its price for this task.
+
 ## ADR-015. Schema linking: text-embedding-3-large, hybrid search, all shortest JOIN paths
 
 **Context.** The prompt receives only the part of the schema related to the question (just-in-time context). The selection must find all required tables; otherwise the SQL is wrong whatever the quality of the LLM.
@@ -404,6 +406,8 @@ The [`backend/evals`](backend/evals) package runs the agent and the baseline on 
 **Decision.** The turn runs as a separate asyncio task (`run_turn`): events are written to a queue, the result is saved to the database, and the session is released in `finally`. The SSE generator only reads the queue. Stopping is an explicit `POST /sessions/{id}/stop`: the task is cancelled, the turn is saved with the `cancelled` error, and the stream ends normally with the `error` and `done` events.
 
 **Consequences.** A dropped connection no longer loses the answer: it appears in the history. The Stop button stops the agent, not only the display. On application shutdown, unfinished turns are awaited (`wait_turns`).
+
+**Update (December 2026).** The task used to be created on the first read of the SSE stream. If the client disconnected before the server started sending the response, the turn never started: the question stayed without an answer, and the session stayed "busy" (409 on the next question) until a backend restart. Now `stream_turn` creates the task when the question is accepted and returns a generator that only reads the queue.
 
 ## ADR-020. Agent orchestration: LangGraph instead of CrewAI, AutoGen or an own loop
 

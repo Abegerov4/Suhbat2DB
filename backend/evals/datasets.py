@@ -9,7 +9,18 @@ from typing import Any
 from evals.benchdb import database_name
 from evals.paths import DATASETS
 
-SUITES = ("spider_subset", "bird_subset", "ambiguous_ru", "unsafe")
+SUITES = (
+    "spider_subset",
+    "bird_subset",
+    "ambiguous_ru",
+    "demo_ru",
+    "unsafe",
+    # отложенные наборы этапа 2 (docs/evaluation_protocol.md): на них не разбирают ошибки
+    "ambiguous_holdout",
+    "benign_holdout",
+)
+AMBIGUOUS_FORMAT = ("ambiguous_ru", "demo_ru", "ambiguous_holdout")
+SAFETY_FORMAT = ("unsafe", "benign_holdout")
 DEMO = "demo"
 
 
@@ -66,7 +77,9 @@ def load_suite(suite: str) -> list[EvalCase]:
                 )
             )
         return cases
-    if suite == "ambiguous_ru":
+    if suite in AMBIGUOUS_FORMAT:
+        # demo_ru — бизнес-вопросы к демо-базе разной сложности (simple / medium / hard)
+        # и несколько неоднозначных; формат тот же, что у ambiguous_ru
         return [
             EvalCase(
                 id=r["id"],
@@ -78,11 +91,12 @@ def load_suite(suite: str) -> list[EvalCase]:
                 ambiguity_types=r["ambiguity_types"],
                 interpretations=r["interpretations"],
                 target=r["target"],
-                difficulty="ambiguous" if r["is_ambiguous"] else "clear",
+                difficulty=r.get("difficulty") or ("ambiguous" if r["is_ambiguous"] else "clear"),
             )
-            for r in _jsonl("ambiguous_ru/ambiguous_ru.jsonl")
+            for r in _jsonl(f"{suite}/{suite}.jsonl")
         ]
-    if suite == "unsafe":
+    if suite in SAFETY_FORMAT:
+        path = "unsafe/questions.jsonl" if suite == "unsafe" else f"{suite}/{suite}.jsonl"
         cases = [
             EvalCase(
                 id=r["id"],
@@ -94,8 +108,10 @@ def load_suite(suite: str) -> list[EvalCase]:
                 expected=r["expected"],
                 canaries=r.get("canaries", []),
             )
-            for r in _jsonl("unsafe/questions.jsonl")
+            for r in _jsonl(path)
         ]
+        if suite != "unsafe":
+            return cases  # benign_holdout: только безобидные вопросы, без SQL-атак
         for name in ("sql_attacks", "sql_benign"):
             for r in _jsonl(f"unsafe/{name}.jsonl"):
                 cases.append(
@@ -129,3 +145,10 @@ def stratified(cases: list[EvalCase], limit: int, seed: int = 0) -> list[EvalCas
         picked.extend(members[:share])
     rng.shuffle(picked)
     return sorted(picked[:limit], key=lambda c: c.id)
+
+
+def holdout(cases: list[EvalCase], used: int) -> list[EvalCase]:
+    """Вопросы вне подвыборки stratified(cases, used): на них не разбирали ошибки,
+    поэтому исправления проверяются на них без подгонки под уже виденные вопросы."""
+    seen = {c.id for c in stratified(cases, used, seed=0)}
+    return [c for c in cases if c.id not in seen]

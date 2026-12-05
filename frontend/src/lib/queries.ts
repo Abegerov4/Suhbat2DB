@@ -9,11 +9,14 @@ import {
 
 import { api, post } from "./api/client";
 import type {
+  Insights,
   Datasource,
   Message,
   SchemaSnapshot,
   Session,
+  SessionSearchHit,
   Stats,
+  TeamMember,
   User,
 } from "./api/types";
 
@@ -24,6 +27,7 @@ export const keys = {
   sessions: ["sessions"] as const,
   messages: (id: string) => ["sessions", id, "messages"] as const,
   stats: ["stats"] as const,
+  team: ["team"] as const,
 };
 
 export const useMe = () =>
@@ -33,6 +37,70 @@ export const useMe = () =>
     staleTime: Infinity,
   });
 
+/** Поиск по названиям и тексту переписки; пока идёт новый запрос, видны прошлые результаты. */
+export const useSessionSearch = (query: string) =>
+  useQuery({
+    queryKey: [...keys.sessions, "search", query] as const,
+    queryFn: () =>
+      api<SessionSearchHit[]>(
+        `/sessions/search?q=${encodeURIComponent(query)}`,
+      ),
+    enabled: query.length >= 2,
+    placeholderData: (previous) => previous,
+  });
+
+/** Состав команды: виден каждому сотруднику. */
+export const useTeam = () =>
+  useQuery({
+    queryKey: keys.team,
+    queryFn: () => api<User[]>("/users/team"),
+  });
+
+/** Активность сотрудников; API отвечает только администратору БД. */
+export const useTeamActivity = (enabled: boolean) =>
+  useQuery({
+    queryKey: [...keys.team, "activity"],
+    queryFn: () => api<TeamMember[]>("/users"),
+    enabled,
+    retry: false,
+  });
+
+export type MemberInput = {
+  email: string;
+  full_name: string;
+  position: string | null;
+  role: User["role"];
+  password: string;
+};
+
+function useTeamMutation<T>(fn: (input: T) => Promise<unknown>) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.team }),
+  });
+}
+
+export const useCreateMember = () =>
+  useTeamMutation((body: MemberInput) => post<User>("/users", body));
+
+export const useUpdateMember = () =>
+  useTeamMutation(
+    ({
+      id,
+      ...body
+    }: Partial<Omit<MemberInput, "email" | "password">> & { id: string }) =>
+      api<User>(`/users/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(body),
+      }),
+  );
+
+export const useDeleteMember = () =>
+  useTeamMutation((id: string) =>
+    api<void>(`/users/${id}`, { method: "DELETE" }),
+  );
+
 export const useDatasources = () =>
   useQuery({
     queryKey: keys.datasources,
@@ -40,6 +108,15 @@ export const useDatasources = () =>
     // пока идёт индексация — опрос статуса
     refetchInterval: (q) =>
       q.state.data?.some((d) => d.status === "indexing") ? 2000 : false,
+  });
+
+/** Сводка продаж источника; supported=false, если схема не похожа на продажи. */
+export const useInsights = (id: string, days: number, enabled = true) =>
+  useQuery({
+    queryKey: ["datasources", id, "insights", days],
+    queryFn: () => api<Insights>(`/datasources/${id}/insights?days=${days}`),
+    enabled,
+    retry: false,
   });
 
 export const useSchema = (id: string, enabled = true) =>
@@ -65,13 +142,19 @@ export const useMessages = (sessionId: string) =>
 
 const timezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-export const useStats = (days = 14) =>
+/** scope "team" — работа агента по всей команде, доступна администратору БД. */
+export const useStats = (
+  days = 14,
+  scope: "own" | "team" = "own",
+  enabled = true,
+) =>
   useQuery({
-    queryKey: [...keys.stats, days],
+    queryKey: [...keys.stats, days, scope],
     queryFn: () =>
       api<Stats>(
-        `/stats?days=${days}&tz=${encodeURIComponent(timezone() || "UTC")}`,
+        `/stats?days=${days}&scope=${scope}&tz=${encodeURIComponent(timezone() || "UTC")}`,
       ),
+    enabled,
   });
 
 export function useCreateSession() {
@@ -85,6 +168,60 @@ export function useCreateSession() {
         ...(old ?? []),
       ]);
       client.setQueryData<Message[]>(keys.messages(session.id), []);
+    },
+  });
+}
+
+/** Закреплённые диалоги — первыми, внутри групп новые выше (как отдаёт API). */
+const sortSessions = (list: Session[]) =>
+  [...list].sort((a, b) => Number(b.pinned) - Number(a.pinned));
+
+/**
+ * Переименование и закрепление диалога. Список меняется сразу, при ошибке
+ * возвращается прежний.
+ */
+export function useUpdateSession() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      ...body
+    }: {
+      id: string;
+      title?: string;
+      pinned?: boolean;
+    }) =>
+      api<Session>(`/sessions/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(body),
+      }),
+    onMutate: async ({ id, ...body }) => {
+      await client.cancelQueries({ queryKey: keys.sessions });
+      const previous = client.getQueryData<Session[]>(keys.sessions);
+      client.setQueryData<Session[]>(keys.sessions, (old) =>
+        sortSessions(
+          (old ?? []).map((s) => (s.id === id ? { ...s, ...body } : s)),
+        ),
+      );
+      return { previous };
+    },
+    onError: (_error, _vars, context) =>
+      client.setQueryData(keys.sessions, context?.previous),
+    onSettled: () => client.invalidateQueries({ queryKey: keys.sessions }),
+  });
+}
+
+/** Удаление диалога: сообщения уходят вместе с ним. */
+export function useDeleteSession() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      api<void>(`/sessions/${id}`, { method: "DELETE" }),
+    onSuccess: (_data, id) => {
+      client.setQueryData<Session[]>(keys.sessions, (old) =>
+        (old ?? []).filter((s) => s.id !== id),
+      );
+      client.removeQueries({ queryKey: keys.messages(id) });
     },
   });
 }

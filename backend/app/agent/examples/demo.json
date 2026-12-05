@@ -21,7 +21,7 @@
   },
   {
    "question": "Средний чек по каналам продаж",
-   "sql": "SELECT o.channel, round(avg(o.total_amount), 2) AS avg_check\nFROM orders o\nWHERE o.status <> 'cancelled'\nGROUP BY o.channel\nORDER BY avg_check DESC"
+   "sql": "SELECT o.channel, avg(o.total_amount) AS avg_check\nFROM orders o\nWHERE o.status <> 'cancelled'\nGROUP BY o.channel\nORDER BY avg_check DESC"
   },
   {
    "question": "Выручка по месяцам за 2026 год",
@@ -53,7 +53,7 @@
   },
   {
    "question": "Доля онлайн-заказов",
-   "sql": "SELECT round(100.0 * count(*) FILTER (WHERE o.channel = 'online') / count(*), 2) AS online_share_pct\nFROM orders o\nWHERE o.status <> 'cancelled'"
+   "sql": "SELECT 100.0 * count(*) FILTER (WHERE o.channel = 'online') / count(*) AS online_share_pct\nFROM orders o\nWHERE o.status <> 'cancelled'"
   },
   {
    "question": "Сколько заказов в Алматинской области по месту жительства клиента?",
@@ -73,7 +73,7 @@
   },
   {
    "question": "Средняя наценка по категориям",
-   "sql": "SELECT cat.name AS category, round(avg(p.price - p.cost), 2) AS avg_markup\nFROM products p\nJOIN categories cat ON cat.id = p.category_id\nGROUP BY cat.name\nORDER BY avg_markup DESC"
+   "sql": "SELECT cat.name AS category, avg(p.price - p.cost) AS avg_markup\nFROM products p\nJOIN categories cat ON cat.id = p.category_id\nGROUP BY cat.name\nORDER BY avg_markup DESC"
   },
   {
    "question": "Сколько работающих менеджеров в каждом регионе?",

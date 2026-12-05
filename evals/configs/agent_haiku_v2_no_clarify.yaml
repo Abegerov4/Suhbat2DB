@@ -1,0 +1,8 @@
+# Протокол этапа 2, H2: тот же агент, что agent_haiku_v2, но без уточнений.
+description: Агент на claude-haiku-5-5 (правила v2) без уточнений
+clarify: false
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: claude-haiku-5-5
+  explain: claude-haiku-5-5

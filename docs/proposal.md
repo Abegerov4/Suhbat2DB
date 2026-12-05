@@ -64,7 +64,7 @@ The novelty of the work is that explicit ambiguity detection with a clarificatio
 | Questions in Russian (main language) and in Kazakh and English: questions in Kazakh are in scope and must not be refused (FR-16, DIP-21), but prompts and datasets are not optimised for Kazakh separately | Voice input; a separate Kazakh dataset |
 | Web interface, `admin` and `analyst` roles | Mobile application, SSO, multi-tenancy |
 | LLMs through an API (OpenAI, Anthropic as the fallback provider) | Fine-tuning an own model |
-| Demo database, the Spider and BIRD benchmarks and an open dataset from data.egov.kz ([DIP-46](https://wasm.youtrack.cloud/issue/DIP-46)) | Work with real personal data ([data flow](data_flow.md)) |
+| Demo database, the Spider and BIRD benchmarks | Work with real personal data ([data flow](data_flow.md)) |
 | Tracing in Langfuse | Production operation, SLA |
 
 If time allows: an MCP server with the validator tools and a semantic cache.

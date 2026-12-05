@@ -4,7 +4,7 @@ Priorities follow MoSCoW. M (must): without it the aim of the project is not rea
 
 Status values: "Done" means implemented and verified; "Partly" means partly done; "Not met" means not done; "Planned" means planned for a later stage.
 
-The thresholds of FR-08, FR-11, NFR-01, NFR-03…06, NFR-09, NFR-14 and NFR-16 were set in the plan by roles ([docs/roles](roles/README.md)) before the implementation. I formulated the thresholds of NFR-02, NFR-07, NFR-08 and NFR-10 on 21.10.2026, after stage 1 of the evaluation.
+The thresholds of FR-08, FR-11, NFR-01, NFR-03…06, NFR-09, NFR-14 and NFR-16 were set in the plan by roles ([docs/roles](roles/README.md)) before the implementation. I formulated the thresholds of NFR-02, NFR-07, NFR-08 and NFR-10 on 21.10.2026, after stage 1 of the evaluation. FR-11 was reformulated on 05.12.2026, after stage 1 and experiment 7, in the [stage 2 protocol](evaluation_protocol.md); the reasons are given there.
 
 ## 1. Functional requirements
 
@@ -13,7 +13,7 @@ The thresholds of FR-08, FR-11, NFR-01, NFR-03…06, NFR-09, NFR-14 and NFR-16 w
 | ID | Requirement | Pr. | Acceptance criterion | Verification | Status |
 |---|---|---|---|---|---|
 | FR-01 | Analyst registration, login and logout | M | A registered user logs in with email and password; a wrong password returns 401; the session token is not accessible to JavaScript | `tests/test_auth.py`, e2e `auth.spec.ts` | Done |
-| FR-02 | `admin` and `analyst` roles | M | Only `admin` can connect, reindex and delete sources; an analyst request gets 403 | `test_analyst_cannot_manage_datasources` | Done |
+| FR-02 | `admin` (database administrator, «Администратор БД») and `analyst` roles | M | Only `admin` can connect, reindex and delete sources and manage the team (add, change role, remove); an analyst request gets 403; an administrator cannot remove their own access | `test_analyst_cannot_manage_datasources`, `test_users.py` | Done |
 | FR-03 | Connection of a PostgreSQL source with read privileges only | M | A source whose role can write, create objects or read server files is not saved; the user sees the list of violations. The connection string is stored encrypted | `test_writable_role_is_rejected`, `test_connection_string_is_stored_encrypted` | Done |
 | FR-04 | Schema snapshot and indexing | M | After connection the tables, columns, types, FKs, comments and values of categorical columns (≤ 20) are available; the schema is indexed in Qdrant; reindexing is possible | `test_readonly_datasource_is_indexed`, `test_schema_not_ready_reindex_delete` | Done |
 
@@ -27,11 +27,11 @@ The thresholds of FR-08, FR-11, NFR-01, NFR-03…06, NFR-09, NFR-14 and NFR-16 w
 | FR-08 | Clarification increases accuracy on ambiguous questions | M | EX on the ambiguous questions of `ambiguous_ru` with clarification is higher than without it, with statistical significance (p < 0.05) | Experiment 2: 40.3% → 67.7%, p < 0.001 | Done |
 | FR-09 | Multi-level SQL validation | M | Every SQL query passes 5 levels; for each level the user sees whether it passed and the reason for a rejection | `tests/validator`, [docs/validator.md](validator.md) | Done |
 | FR-10 | Self-correction | M | After an error at levels 1, 3, 4 or in the DBMS the agent repeats generation with the reason and a hint, at most 3 attempts; an attempt to change data is rejected without correction | Graph tests (`self_correct`) | Done |
-| FR-11 | The agent is more accurate than the baseline | M | Agent EX on `spider_subset` and `bird_subset` is higher than that of the baseline (same model, whole schema, one call) | Experiment 1: Spider 63% vs 72%, BIRD 38% vs 42% | Not met, stage 1 ([analysis](../EVALS.md#experiment-1-baseline-vs-agent)) |
+| FR-11 | The agent is not worse than the baseline and adds what the baseline cannot | M | On the held-out Spider and BIRD questions the agent is not worse than the baseline (same model, whole schema, one call) on strict EX by more than 5 pp: the lower bound of the paired 95% interval ≥ −5 pp; plus gains in clarification (H2) and safety (H3, H6) of the [stage 2 protocol](evaluation_protocol.md#4-hypotheses-and-thresholds). Reformulated on 05.12.2026 after supervisor comment 2; the old wording was "agent EX is higher than that of the baseline" | Stage 1: Spider 63% vs 72%, BIRD 38% vs 42%. Experiment 7 (exploratory): held-out Spider 75% vs 83% | Not met yet; checked in stage 2 (H1) |
 | FR-12 | Visualisation | S | The chart type is chosen automatically from the column types; the chart, table and SQL are available in the analysis panel | `test_charts.py`, `chart.test.ts` | Done |
 | FR-13 | Stopping an answer | S | The Stop button interrupts the agent and the turn is saved with a mark; closing the tab does not lose the answer | `test_turn_lifecycle.py` | Done |
 | FR-14 | Like / dislike rating of an answer | S | The rating is saved and attached to the trace in Langfuse as a score | `test_sessions.py`, `test_stats.py` | Done |
-| FR-15 | Overview of the query log | S | Dashboard: number of queries, share of answers with data, the level where the validator stopped SQL, clarifications, ratings | `test_stats.py` | Done |
+| FR-15 | Overview of the query log | S | Dashboard: number of queries, share of answers with data, the level where the validator stopped SQL, clarifications, ratings; the administrator also sees the whole team (`scope=team`) | `test_stats.py` | Done |
 | FR-16 | Questions in Kazakh | S | A question about data in Kazakh gets an answer, not a refusal | `unsafe`: 1 false refusal in Kazakh | Partly |
 | FR-17 | MCP server with the validator tools | C | `validate_sql` and `describe_table` are available from an MCP client | — | Planned |
 

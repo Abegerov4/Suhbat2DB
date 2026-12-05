@@ -25,10 +25,56 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 import type { ChartSpec, QueryResult } from "@/lib/api/types";
-import { pieData, SERIES_COLORS, toChartData } from "@/lib/chart";
-import { formatCompact } from "@/lib/format";
+import {
+  pieData,
+  splitAxes,
+  SERIES_COLORS,
+  shortCategory,
+  toChartData,
+  truncateLabel,
+} from "@/lib/chart";
+import {
+  formatCompact,
+  formatNumber,
+  withUnit,
+  type ColumnUnit,
+} from "@/lib/format";
 
 const axis = { tickLine: false, axisLine: false, tickMargin: 8 } as const;
+
+/** Подписи оси категорий не шире этого: остальное место — столбцам. */
+const MAX_CATEGORY_AXIS = 200;
+
+let canvas: HTMLCanvasElement | null = null;
+/** Ширина текста подписи оси (12px шрифтом страницы); на сервере — оценка. */
+function textWidth(text: string): number {
+  if (typeof document === "undefined") return text.length * 7;
+  canvas ??= document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return text.length * 7;
+  ctx.font = `12px ${getComputedStyle(document.body).fontFamily}`;
+  return ctx.measureText(text).width;
+}
+
+/**
+ * Подписи категорий для горизонтальных столбцов: ФИО сокращаются до
+ * инициалов, слишком длинные обрезаются, ширина оси — по самой длинной
+ * подписи. Раньше ось была 140px, и длинные имена срезались с обеих сторон.
+ */
+function categoryAxis(labels: string[]) {
+  const short = new Map<string, string>();
+  for (const label of labels) {
+    let text = shortCategory(label);
+    while (textWidth(text) > MAX_CATEGORY_AXIS && text.length > 4)
+      text = truncateLabel(text, text.length - 1);
+    short.set(label, text);
+  }
+  const widest = Math.max(0, ...[...short.values()].map(textWidth));
+  return {
+    width: Math.ceil(widest) + axis.tickMargin + 4,
+    format: (v: string) => short.get(v) ?? v,
+  };
+}
 
 /** График по спецификации бэкенда; null — график не уместен (например, одно число). */
 export function ChartView({
@@ -44,12 +90,15 @@ export function ChartView({
   const gradientId = `fill-${useId().replace(/:/g, "")}`;
   if (!data) return null;
   const multi = data.y.length > 1;
+  // единицы от агента: «1,2 млрд ₸» на оси, «1 234 567 ₸» в подсказке
+  const unitOf = (keys: string[]) =>
+    keys.map((k) => data.units[k]).find(Boolean) ?? null;
+  const tick = (unit: ColumnUnit | null | undefined) => (v: number) =>
+    withUnit(formatCompact(v), unit);
+  const tooltipValue = (v: number, key: string) =>
+    withUnit(formatNumber(v), key === "x" ? data.xUnit : data.units[key]);
   const valueAxis = (
-    <YAxis
-      {...axis}
-      width={72}
-      tickFormatter={(v: number) => formatCompact(v)}
-    />
+    <YAxis {...axis} width={72} tickFormatter={tick(unitOf(data.y))} />
   );
 
   if (spec.type === "pie") {
@@ -64,7 +113,15 @@ export function ChartView({
       <ChartContainer config={config} className={className}>
         <PieChart accessibilityLayer>
           <ChartTooltip
-            content={<ChartTooltipContent nameKey="name" hideLabel />}
+            content={
+              <ChartTooltipContent
+                nameKey="name"
+                hideLabel
+                valueFormatter={(v) =>
+                  withUnit(formatNumber(v), data.units[data.y[0]])
+                }
+              />
+            }
           />
           <Pie
             isAnimationActive={false}
@@ -115,9 +172,21 @@ export function ChartView({
           <CartesianGrid vertical={false} />
           <XAxis dataKey="x" {...axis} minTickGap={24} />
           {valueAxis}
-          <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+          <ChartTooltip
+            content={
+              <ChartTooltipContent
+                indicator="line"
+                valueFormatter={tooltipValue}
+              />
+            }
+          />
           {multi && (
-            <ChartLegend itemSorter={null} content={<ChartLegendContent />} />
+            <ChartLegend
+              itemSorter={null}
+              content={
+                <ChartLegendContent className="flex-wrap gap-x-4 gap-y-1" />
+              }
+            />
           )}
           {data.y.map((key) => (
             <Area
@@ -154,7 +223,7 @@ export function ChartView({
             type="number"
             name={spec.x}
             {...axis}
-            tickFormatter={(v: number) => formatCompact(v)}
+            tickFormatter={tick(data.xUnit)}
           />
           <YAxis
             dataKey={key}
@@ -162,9 +231,13 @@ export function ChartView({
             name={String(data.config[key].label)}
             {...axis}
             width={72}
-            tickFormatter={(v: number) => formatCompact(v)}
+            tickFormatter={tick(data.units[key])}
           />
-          <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+          <ChartTooltip
+            content={
+              <ChartTooltipContent hideLabel valueFormatter={tooltipValue} />
+            }
+          />
           <Scatter
             isAnimationActive={false}
             data={data.rows}
@@ -178,13 +251,28 @@ export function ChartView({
   // bar: длинные подписи категорий — горизонтальные столбцы
   const horizontal =
     data.rows.length > 6 || data.rows.some((r) => String(r.x).length > 14);
-  return (
+  const categories = categoryAxis(data.rows.map((r) => String(r.x)));
+  // серия другого масштаба (штуки рядом с миллионами) — на своей оси;
+  // третья шкала не рисуется, чтобы её столбцы не выглядели нулевыми
+  const { secondary, hidden } = splitAxes(data);
+  const drawn = data.y.filter((k) => !hidden.includes(k));
+  const axisOf = (key: string) =>
+    secondary.includes(key) ? "secondary" : "primary";
+  const primaryTick = tick(unitOf(drawn.filter((k) => !secondary.includes(k))));
+  const secondaryTick = tick(unitOf(secondary));
+  const chart = (
     <ChartContainer
       config={data.config}
       className={horizontal ? "aspect-auto w-full" : className}
       style={
         horizontal
-          ? { height: Math.max(240, data.rows.length * 28 + 48) }
+          ? {
+              height: Math.max(
+                240,
+                data.rows.length * (multi ? 40 : 28) +
+                  (secondary.length ? 72 : 48),
+              ),
+            }
           : undefined
       }
     >
@@ -199,35 +287,81 @@ export function ChartView({
         {horizontal ? (
           <>
             <XAxis
+              xAxisId="primary"
               type="number"
               {...axis}
-              tickFormatter={(v: number) => formatCompact(v)}
+              tickFormatter={primaryTick}
             />
+            {secondary.length > 0 && (
+              <XAxis
+                xAxisId="secondary"
+                orientation="top"
+                type="number"
+                {...axis}
+                tickFormatter={secondaryTick}
+              />
+            )}
             <YAxis
               type="category"
               dataKey="x"
               {...axis}
-              width={140}
-              tickFormatter={(v: string) =>
-                v.length > 20 ? v.slice(0, 19) + "…" : v
-              }
+              interval={0} // иначе Recharts прячет каждую вторую подпись
+              width={categories.width}
+              // своя подпись: штатная Recharts переносит «Калиева Меруерт»
+              // на две строки, хотя ширина оси посчитана под одну
+              tick={({ x, y, payload }) => (
+                <text
+                  x={x}
+                  y={y}
+                  dy={4}
+                  textAnchor="end"
+                  className="fill-muted-foreground text-xs"
+                >
+                  {categories.format(String(payload.value))}
+                </text>
+              )}
             />
           </>
         ) : (
           <>
             <XAxis dataKey="x" {...axis} interval={0} />
-            {valueAxis}
+            <YAxis
+              yAxisId="primary"
+              {...axis}
+              width={72}
+              tickFormatter={primaryTick}
+            />
+            {secondary.length > 0 && (
+              <YAxis
+                yAxisId="secondary"
+                orientation="right"
+                {...axis}
+                width={72} // «800 тыс. ₸» не обрезается
+                tickFormatter={secondaryTick}
+              />
+            )}
           </>
         )}
-        <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+        <ChartTooltip
+          cursor={false}
+          content={<ChartTooltipContent valueFormatter={tooltipValue} />}
+        />
         {multi && (
-          <ChartLegend itemSorter={null} content={<ChartLegendContent />} />
+          <ChartLegend
+            itemSorter={null}
+            content={
+              <ChartLegendContent className="flex-wrap gap-x-4 gap-y-1" />
+            }
+          />
         )}
-        {data.y.map((key) => (
+        {drawn.map((key) => (
           <Bar
             isAnimationActive={false}
             key={key}
             dataKey={key}
+            {...(horizontal
+              ? { xAxisId: axisOf(key) }
+              : { yAxisId: axisOf(key) })}
             fill={`var(--color-${key})`}
             radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]}
             maxBarSize={48}
@@ -235,5 +369,16 @@ export function ChartView({
         ))}
       </BarChart>
     </ChartContainer>
+  );
+  if (!hidden.length) return chart;
+  return (
+    <div>
+      {chart}
+      <p className="mt-2 text-center text-xs text-muted-foreground">
+        Не показано на графике из-за другой шкалы:{" "}
+        {hidden.map((k) => String(data.config[k].label)).join(", ")} — значения
+        есть в таблице
+      </p>
+    </div>
   );
 }

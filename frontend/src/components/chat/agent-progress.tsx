@@ -13,7 +13,6 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 
 import {
   ChainOfThought,
@@ -23,8 +22,6 @@ import {
   ChainOfThoughtSearchResults,
   ChainOfThoughtStep,
 } from "@/components/ai-elements/chain-of-thought";
-import { Shimmer } from "@/components/ai-elements/shimmer";
-import { BorderBeam } from "@/components/ui/border-beam";
 import type { NodeName } from "@/lib/api/types";
 import { plural } from "@/lib/format";
 import { STEP_LABELS, type StepState } from "@/lib/turn";
@@ -44,34 +41,35 @@ const NODE_ICONS: Record<NodeName, LucideIcon> = {
 
 const TABLES_PREFIX = "Таблицы: ";
 
-/** Текущий шаг агента в ленте чата: мерцающая подпись и луч по рамке. */
+/** Короткие статусы для ленты: подробный ход работы — в панели анализа. */
+const PHASE: Record<NodeName, string> = {
+  guard_input: "Ищу нужные данные",
+  schema_linking: "Ищу нужные данные",
+  detect_ambiguity: "Ищу нужные данные",
+  clarify: "Готовлю уточнение",
+  generate_sql: "Проверяю запрос",
+  validate_sql: "Проверяю запрос",
+  self_correct: "Проверяю запрос",
+  execute: "Готовлю ответ",
+  explain_and_visualize: "Готовлю ответ",
+  refuse: "Готовлю ответ",
+};
+
+/** «Думаю» в ленте чата, пока ответ не начал приходить; ниже — текущий этап. */
 export function AgentThinking({ steps }: { steps: StepState[] }) {
-  const reduced = useReducedMotion();
   const current = steps.at(-1);
-  const label = current
-    ? `${STEP_LABELS[current.node]}…`
-    : "Агент начинает работу…";
   return (
     <p
       role="status"
-      className="relative inline-flex w-fit items-center gap-2 overflow-hidden rounded-full border bg-card px-3 py-1.5 text-sm"
+      className="inline-flex w-fit items-center gap-2 text-[13px]"
     >
-      <Sparkles className="size-3.5 shrink-0 text-chart-1" aria-hidden />
-      {reduced ? (
-        <span className="text-muted-foreground">{label}</span>
-      ) : (
-        <Shimmer as="span" duration={1.6}>
-          {label}
-        </Shimmer>
-      )}
-      {!reduced && (
-        <BorderBeam
-          size={40}
-          duration={3}
-          colorFrom="var(--chart-1)"
-          colorTo="var(--chart-7)"
-        />
-      )}
+      <span className="flex size-6 items-center justify-center rounded-md ring-1 ring-border">
+        <Sparkles className="size-3.5" strokeWidth={1.5} aria-hidden />
+      </span>
+      <span className="text-shimmer font-medium">Думаю</span>
+      <span className="text-muted-foreground">
+        · {current ? PHASE[current.node] : "Ищу нужные данные"}
+      </span>
     </p>
   );
 }

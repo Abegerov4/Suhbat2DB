@@ -46,3 +46,6 @@ evals/data/
 
 # отчёты smoke-eval — артефакты CI, не версионируются
 evals/reports/smoke_*.json
+
+# Личные материалы: референсы
+референс/

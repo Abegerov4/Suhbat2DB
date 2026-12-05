@@ -4,1153 +4,1766 @@
  */
 
 export interface paths {
-  "/api/health": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health */
+        get: operations["health_api_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Health */
-    get: operations["health_api_health_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/auth/register": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/agent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Agent Info
+         * @description Какие модели использует агент. Меняются в настройках сервера, не из интерфейса.
+         */
+        get: operations["agent_info_api_agent_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /**
-     * Register
-     * @description Регистрация аналитика. Администратор создаётся из env при старте.
-     */
-    post: operations["register_api_auth_register_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/auth/login": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register
+         * @description Регистрация аналитика. Администратор создаётся из env при старте.
+         */
+        post: operations["register_api_auth_register_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** Login */
-    post: operations["login_api_auth_login_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/auth/me": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Login */
+        post: operations["login_api_auth_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Me */
-    get: operations["me_api_auth_me_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/datasources": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me */
+        get: operations["me_api_auth_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** List Datasources */
-    get: operations["list_datasources_api_datasources_get"];
-    put?: never;
-    /**
-     * Create Datasource
-     * @description Подключение принимается, только если роль не может ничего изменить в БД.
-     */
-    post: operations["create_datasource_api_datasources_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/datasources/{datasource_id}/schema": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/datasources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Datasources */
+        get: operations["list_datasources_api_datasources_get"];
+        put?: never;
+        /**
+         * Create Datasource
+         * @description Подключение принимается, только если роль не может ничего изменить в БД.
+         */
+        post: operations["create_datasource_api_datasources_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Get Schema */
-    get: operations["get_schema_api_datasources__datasource_id__schema_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/datasources/{datasource_id}/reindex": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/datasources/{datasource_id}/schema": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Schema */
+        get: operations["get_schema_api_datasources__datasource_id__schema_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** Reindex */
-    post: operations["reindex_api_datasources__datasource_id__reindex_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/datasources/{datasource_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/datasources/{datasource_id}/reindex": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reindex */
+        post: operations["reindex_api_datasources__datasource_id__reindex_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Datasource */
-    delete: operations["delete_datasource_api_datasources__datasource_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/sessions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/datasources/{datasource_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Datasource */
+        delete: operations["delete_datasource_api_datasources__datasource_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** List Sessions */
-    get: operations["list_sessions_api_sessions_get"];
-    put?: never;
-    /** Create Session */
-    post: operations["create_session_api_sessions_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/sessions/{session_id}/messages": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/datasources/{datasource_id}/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Insights */
+        get: operations["insights_api_datasources__datasource_id__insights_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** List Messages */
-    get: operations["list_messages_api_sessions__session_id__messages_get"];
-    put?: never;
-    /** Send Message */
-    post: operations["send_message_api_sessions__session_id__messages_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/sessions/{session_id}/clarify": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sessions */
+        get: operations["list_sessions_api_sessions_get"];
+        put?: never;
+        /** Create Session */
+        post: operations["create_session_api_sessions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** Clarify */
-    post: operations["clarify_api_sessions__session_id__clarify_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/sessions/{session_id}/stop": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/sessions/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search Sessions
+         * @description Поиск по названиям диалогов и тексту переписки (вопросы и ответы агента).
+         */
+        get: operations["search_sessions_api_sessions_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /**
-     * Stop
-     * @description Остановить ответ агента. Поток завершится событиями error (cancelled) и done.
-     *
-     *     Обрыв соединения ход не останавливает: ответ дописывается и сохраняется.
-     */
-    post: operations["stop_api_sessions__session_id__stop_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/messages/{message_id}/feedback": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Session
+         * @description Удалить диалог: сообщения и оценки удаляются каскадом, журнал SQL остаётся.
+         *
+         *     Если агент ещё отвечает, ход сначала останавливается: иначе он сохранил бы
+         *     ответ в уже удалённый диалог.
+         */
+        delete: operations["delete_session_api_sessions__session_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Session
+         * @description Переименовать диалог или закрепить его в избранном.
+         */
+        patch: operations["update_session_api_sessions__session_id__patch"];
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /**
-     * Feedback
-     * @description Оценка ответа ассистента. Повторная оценка заменяет предыдущую.
-     */
-    post: operations["feedback_api_messages__message_id__feedback_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/stats": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/sessions/{session_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Messages */
+        get: operations["list_messages_api_sessions__session_id__messages_get"];
+        put?: never;
+        /** Send Message */
+        post: operations["send_message_api_sessions__session_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /**
-     * Stats
-     * @description Ходы диалога, исход проверки SQL, оценки и активность по дням — только свои сессии.
-     */
-    get: operations["stats_api_stats_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
+    "/api/sessions/{session_id}/clarify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clarify */
+        post: operations["clarify_api_sessions__session_id__clarify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sessions/{session_id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stop
+         * @description Остановить ответ агента. Поток завершится событиями error (cancelled) и done.
+         *
+         *     Обрыв соединения ход не останавливает: ответ дописывается и сохраняется.
+         */
+        post: operations["stop_api_sessions__session_id__stop_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/messages/{message_id}/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Feedback
+         * @description Оценка ответа ассистента. Повторная оценка заменяет предыдущую.
+         */
+        post: operations["feedback_api_messages__message_id__feedback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stats
+         * @description Ходы диалога, исход проверки SQL, оценки и активность по дням.
+         *
+         *     По умолчанию — только свои сессии; scope=team (работа агента по всей команде)
+         *     доступен администратору БД.
+         */
+        get: operations["stats_api_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Team
+         * @description Состав команды без активности: виден каждому сотруднику.
+         */
+        get: operations["list_team_api_users_team_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Users */
+        get: operations["list_users_api_users_get"];
+        put?: never;
+        /** Create Member */
+        post: operations["create_member_api_users_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Member */
+        delete: operations["delete_member_api_users__user_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Member */
+        patch: operations["update_member_api_users__user_id__patch"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    /** Ambiguity */
-    Ambiguity: {
-      /** Id */
-      id: string;
-      /**
-       * Type
-       * @enum {string}
-       */
-      type: "metric" | "temporal" | "value" | "schema" | "scope";
-      /** Span */
-      span: string;
-      /** Options */
-      options: components["schemas"]["ClarificationOption"][];
+    schemas: {
+        /** AgentInfo */
+        AgentInfo: {
+            /** Provider */
+            provider: string;
+            /** Mode */
+            mode: string;
+            /** Models */
+            models: components["schemas"]["AgentModel"][];
+        };
+        /** AgentModel */
+        AgentModel: {
+            /** Task */
+            task: string;
+            /** Model */
+            model: string;
+        };
+        /** Ambiguity */
+        Ambiguity: {
+            /** Id */
+            id: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "metric" | "temporal" | "value" | "schema" | "scope";
+            /** Span */
+            span: string;
+            /** Options */
+            options: components["schemas"]["ClarificationOption"][];
+        };
+        /** BlockedLevel */
+        BlockedLevel: {
+            /** Level */
+            level: number;
+            /** Name */
+            name: string;
+            /** Count */
+            count: number;
+        };
+        /** ChartSpec */
+        ChartSpec: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "bar" | "line" | "pie" | "scatter" | "none";
+            /** X */
+            x: string;
+            /** Y */
+            y: string[];
+            /** Title */
+            title?: string | null;
+        };
+        /** ClarificationAnswer */
+        ClarificationAnswer: {
+            /** Ambiguity Id */
+            ambiguity_id: string;
+            /** Option Id */
+            option_id?: string | null;
+            /** Free Text */
+            free_text?: string | null;
+        };
+        /** ClarificationOption */
+        ClarificationOption: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Description */
+            description?: string | null;
+        };
+        /** ClarificationRequest */
+        ClarificationRequest: {
+            /** Question */
+            question: string;
+            /** Ambiguities */
+            ambiguities: components["schemas"]["Ambiguity"][];
+        };
+        /** ClarifyRequest */
+        ClarifyRequest: {
+            /** Answers */
+            answers: components["schemas"]["ClarificationAnswer"][];
+        };
+        /** ColumnInfo */
+        ColumnInfo: {
+            /** Name */
+            name: string;
+            /** Data Type */
+            data_type: string;
+            /** Nullable */
+            nullable: boolean;
+            /** Comment */
+            comment?: string | null;
+            /**
+             * Is Pk
+             * @default false
+             */
+            is_pk: boolean;
+            /** Fk */
+            fk?: string | null;
+            /** Sample Values */
+            sample_values?: string[] | null;
+        };
+        /** ColumnMeta */
+        ColumnMeta: {
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+            /** Label */
+            label?: string | null;
+            /** Unit */
+            unit?: ("money" | "percent" | "count" | "number" | "text" | "date") | null;
+        };
+        /** Credentials */
+        Credentials: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Password */
+            password: string;
+        };
+        /** DailyActivity */
+        DailyActivity: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Questions
+             * @default 0
+             */
+            questions: number;
+            /**
+             * Answered
+             * @default 0
+             */
+            answered: number;
+            /**
+             * Clarifications
+             * @default 0
+             */
+            clarifications: number;
+            /**
+             * Refused
+             * @default 0
+             */
+            refused: number;
+        };
+        /** DatasourceCreate */
+        DatasourceCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Connection Url
+             * @description postgresql://user:password@host:port/dbname (роль только для чтения)
+             */
+            connection_url: string;
+        };
+        /** DatasourceOut */
+        DatasourceOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Dialect
+             * @constant
+             */
+            dialect: "postgres";
+            status: components["schemas"]["DatasourceStatus"];
+            /** Error */
+            error: string | null;
+            /** Indexed At */
+            indexed_at: string | null;
+            /** Tables Count */
+            tables_count?: number | null;
+        };
+        /**
+         * DatasourceStatus
+         * @enum {string}
+         */
+        DatasourceStatus: "indexing" | "ready" | "error";
+        /** ErrorEvent */
+        ErrorEvent: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+        };
+        /** FeedbackCreate */
+        FeedbackCreate: {
+            /**
+             * Score
+             * @enum {integer}
+             */
+            score: 1 | -1;
+            /** Comment */
+            comment?: string | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
+        /**
+         * Insights
+         * @description Сводка продаж за последние period_days дней до data_until и за такой же период до них.
+         */
+        Insights: {
+            /** Supported */
+            supported: boolean;
+            /** Period Days */
+            period_days: number;
+            /** Data Until */
+            data_until?: string | null;
+            kpi?: components["schemas"]["InsightsKpi"] | null;
+            /**
+             * Monthly
+             * @default []
+             */
+            monthly: components["schemas"]["Share"][];
+            /**
+             * Top Products
+             * @default []
+             */
+            top_products: components["schemas"]["Share"][];
+            /**
+             * Categories
+             * @default []
+             */
+            categories: components["schemas"]["Share"][];
+            /**
+             * Regions
+             * @default []
+             */
+            regions: components["schemas"]["Share"][];
+            /**
+             * Channels
+             * @default []
+             */
+            channels: components["schemas"]["Share"][];
+            /**
+             * Payments
+             * @default []
+             */
+            payments: components["schemas"]["Share"][];
+        };
+        /** InsightsKpi */
+        InsightsKpi: {
+            /** Revenue */
+            revenue: number;
+            /** Revenue Prev */
+            revenue_prev: number;
+            /** Orders */
+            orders: number;
+            /** Orders Prev */
+            orders_prev: number;
+            /** Avg Check */
+            avg_check: number;
+            /** Avg Check Prev */
+            avg_check_prev: number;
+            /** New Customers */
+            new_customers: number;
+            /** New Customers Prev */
+            new_customers_prev: number;
+            /** Returns */
+            returns: number;
+            /** Returns Prev */
+            returns_prev: number;
+        };
+        /**
+         * MemberCreate
+         * @description Новый сотрудник: администратор БД задаёт временный пароль.
+         */
+        MemberCreate: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Full Name */
+            full_name: string;
+            /** Position */
+            position?: string | null;
+            /** @default analyst */
+            role: components["schemas"]["UserRole"];
+            /** Password */
+            password: string;
+        };
+        /** MemberUpdate */
+        MemberUpdate: {
+            /** Full Name */
+            full_name?: string | null;
+            /** Position */
+            position?: string | null;
+            role?: components["schemas"]["UserRole"] | null;
+        };
+        /** MessageCreate */
+        MessageCreate: {
+            /** Content */
+            content: string;
+        };
+        /** MessageOut */
+        MessageOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            role: components["schemas"]["MessageRole"];
+            /** Content */
+            content: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Sql */
+            sql?: string | null;
+            /** Validation Report */
+            validation_report?: {
+                [key: string]: unknown;
+            } | null;
+            result?: components["schemas"]["QueryResult"] | null;
+            chart_spec?: components["schemas"]["ChartSpec"] | null;
+            clarification?: components["schemas"]["ClarificationRequest"] | null;
+            error?: components["schemas"]["ErrorEvent"] | null;
+            /** Trace Id */
+            trace_id?: string | null;
+        };
+        /**
+         * MessageRole
+         * @enum {string}
+         */
+        MessageRole: "user" | "assistant";
+        /** QueryResult */
+        QueryResult: {
+            /** Columns */
+            columns: components["schemas"]["ColumnMeta"][];
+            /** Rows */
+            rows: unknown[][];
+            /** Row Count */
+            row_count: number;
+            /** Truncated */
+            truncated: boolean;
+            /** Duration Ms */
+            duration_ms: number;
+        };
+        /** SchemaSnapshot */
+        SchemaSnapshot: {
+            /** Datasource Id */
+            datasource_id: string;
+            /** Timezone */
+            timezone?: string | null;
+            /** Tables */
+            tables: components["schemas"]["TableInfo"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** SessionCreate */
+        SessionCreate: {
+            /**
+             * Datasource Id
+             * Format: uuid
+             */
+            datasource_id: string;
+            /** Title */
+            title?: string | null;
+        };
+        /** SessionOut */
+        SessionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Datasource Id
+             * Format: uuid
+             */
+            datasource_id: string;
+            /** Title */
+            title: string;
+            /**
+             * Pinned
+             * @default false
+             */
+            pinned: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * SessionSearchHit
+         * @description Диалог, найденный по названию или по тексту переписки.
+         */
+        SessionSearchHit: {
+            session: components["schemas"]["SessionOut"];
+            /** Snippet */
+            snippet?: string | null;
+        };
+        /**
+         * SessionUpdate
+         * @description Переименование и закрепление диалога; поля без значения не меняются.
+         */
+        SessionUpdate: {
+            /** Title */
+            title?: string | null;
+            /** Pinned */
+            pinned?: boolean | null;
+        };
+        /**
+         * Share
+         * @description Значение в разрезе: месяц, товар, категория, регион, канал, способ оплаты.
+         */
+        Share: {
+            /** Name */
+            name: string;
+            /** Value */
+            value: number;
+            /** Group */
+            group?: string | null;
+            /** Count */
+            count?: number | null;
+        };
+        /**
+         * StatsOut
+         * @description Ход диалога завершается ответом (answered), уточнением или отказом (refused).
+         */
+        StatsOut: {
+            /** Questions */
+            questions: number;
+            /** Answered */
+            answered: number;
+            /** Clarifications */
+            clarifications: number;
+            /** Refused */
+            refused: number;
+            /** Sessions */
+            sessions: number;
+            /** Datasources */
+            datasources: number;
+            /** Datasources Ready */
+            datasources_ready: number;
+            /** Queries Ok */
+            queries_ok: number;
+            /** Queries Blocked */
+            queries_blocked: number;
+            /** Queries Failed */
+            queries_failed: number;
+            /** Avg Duration Ms */
+            avg_duration_ms: number | null;
+            /** Blocked By Level */
+            blocked_by_level: components["schemas"]["BlockedLevel"][];
+            /** Feedback Up */
+            feedback_up: number;
+            /** Feedback Down */
+            feedback_down: number;
+            /** Activity */
+            activity: components["schemas"]["DailyActivity"][];
+        };
+        /** TableInfo */
+        TableInfo: {
+            /** Schema Name */
+            schema_name: string;
+            /** Name */
+            name: string;
+            /** Comment */
+            comment?: string | null;
+            /** Row Estimate */
+            row_estimate: number;
+            /** Columns */
+            columns: components["schemas"]["ColumnInfo"][];
+        };
+        /**
+         * TeamMemberOut
+         * @description Сотрудник в разделе «Команда»: профиль и активность в диалогах.
+         */
+        TeamMemberOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Email */
+            email: string;
+            role: components["schemas"]["UserRole"];
+            /** Full Name */
+            full_name?: string | null;
+            /** Position */
+            position?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Sessions */
+            sessions: number;
+            /** Questions */
+            questions: number;
+            /** Last Active At */
+            last_active_at: string | null;
+        };
+        /** Token */
+        Token: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Token Type
+             * @default bearer
+             * @constant
+             */
+            token_type: "bearer";
+        };
+        /** UserOut */
+        UserOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Email */
+            email: string;
+            role: components["schemas"]["UserRole"];
+            /** Full Name */
+            full_name?: string | null;
+            /** Position */
+            position?: string | null;
+        };
+        /**
+         * UserRole
+         * @enum {string}
+         */
+        UserRole: "admin" | "analyst";
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
     };
-    /** BlockedLevel */
-    BlockedLevel: {
-      /** Level */
-      level: number;
-      /** Name */
-      name: string;
-      /** Count */
-      count: number;
-    };
-    /** ChartSpec */
-    ChartSpec: {
-      /**
-       * Type
-       * @enum {string}
-       */
-      type: "bar" | "line" | "pie" | "scatter" | "none";
-      /** X */
-      x: string;
-      /** Y */
-      y: string[];
-      /** Title */
-      title?: string | null;
-    };
-    /** ClarificationAnswer */
-    ClarificationAnswer: {
-      /** Ambiguity Id */
-      ambiguity_id: string;
-      /** Option Id */
-      option_id?: string | null;
-      /** Free Text */
-      free_text?: string | null;
-    };
-    /** ClarificationOption */
-    ClarificationOption: {
-      /** Id */
-      id: string;
-      /** Label */
-      label: string;
-      /** Description */
-      description?: string | null;
-    };
-    /** ClarificationRequest */
-    ClarificationRequest: {
-      /** Question */
-      question: string;
-      /** Ambiguities */
-      ambiguities: components["schemas"]["Ambiguity"][];
-    };
-    /** ClarifyRequest */
-    ClarifyRequest: {
-      /** Answers */
-      answers: components["schemas"]["ClarificationAnswer"][];
-    };
-    /** ColumnInfo */
-    ColumnInfo: {
-      /** Name */
-      name: string;
-      /** Data Type */
-      data_type: string;
-      /** Nullable */
-      nullable: boolean;
-      /** Comment */
-      comment?: string | null;
-      /**
-       * Is Pk
-       * @default false
-       */
-      is_pk: boolean;
-      /** Fk */
-      fk?: string | null;
-      /** Sample Values */
-      sample_values?: string[] | null;
-    };
-    /** ColumnMeta */
-    ColumnMeta: {
-      /** Name */
-      name: string;
-      /** Type */
-      type: string;
-    };
-    /** Credentials */
-    Credentials: {
-      /**
-       * Email
-       * Format: email
-       */
-      email: string;
-      /** Password */
-      password: string;
-    };
-    /** DailyActivity */
-    DailyActivity: {
-      /**
-       * Date
-       * Format: date
-       */
-      date: string;
-      /**
-       * Questions
-       * @default 0
-       */
-      questions: number;
-      /**
-       * Answered
-       * @default 0
-       */
-      answered: number;
-      /**
-       * Clarifications
-       * @default 0
-       */
-      clarifications: number;
-      /**
-       * Refused
-       * @default 0
-       */
-      refused: number;
-    };
-    /** DatasourceCreate */
-    DatasourceCreate: {
-      /** Name */
-      name: string;
-      /**
-       * Connection Url
-       * @description postgresql://user:password@host:port/dbname (роль только для чтения)
-       */
-      connection_url: string;
-    };
-    /** DatasourceOut */
-    DatasourceOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Name */
-      name: string;
-      /**
-       * Dialect
-       * @constant
-       */
-      dialect: "postgres";
-      status: components["schemas"]["DatasourceStatus"];
-      /** Error */
-      error: string | null;
-      /** Indexed At */
-      indexed_at: string | null;
-      /** Tables Count */
-      tables_count?: number | null;
-    };
-    /**
-     * DatasourceStatus
-     * @enum {string}
-     */
-    DatasourceStatus: "indexing" | "ready" | "error";
-    /** ErrorEvent */
-    ErrorEvent: {
-      /** Code */
-      code: string;
-      /** Message */
-      message: string;
-    };
-    /** FeedbackCreate */
-    FeedbackCreate: {
-      /**
-       * Score
-       * @enum {integer}
-       */
-      score: 1 | -1;
-      /** Comment */
-      comment?: string | null;
-    };
-    /** HTTPValidationError */
-    HTTPValidationError: {
-      /** Detail */
-      detail?: components["schemas"]["ValidationError"][];
-    };
-    /** MessageCreate */
-    MessageCreate: {
-      /** Content */
-      content: string;
-    };
-    /** MessageOut */
-    MessageOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      role: components["schemas"]["MessageRole"];
-      /** Content */
-      content: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Sql */
-      sql?: string | null;
-      /** Validation Report */
-      validation_report?: {
-        [key: string]: unknown;
-      } | null;
-      result?: components["schemas"]["QueryResult"] | null;
-      chart_spec?: components["schemas"]["ChartSpec"] | null;
-      clarification?: components["schemas"]["ClarificationRequest"] | null;
-      error?: components["schemas"]["ErrorEvent"] | null;
-      /** Trace Id */
-      trace_id?: string | null;
-    };
-    /**
-     * MessageRole
-     * @enum {string}
-     */
-    MessageRole: "user" | "assistant";
-    /** QueryResult */
-    QueryResult: {
-      /** Columns */
-      columns: components["schemas"]["ColumnMeta"][];
-      /** Rows */
-      rows: unknown[][];
-      /** Row Count */
-      row_count: number;
-      /** Truncated */
-      truncated: boolean;
-      /** Duration Ms */
-      duration_ms: number;
-    };
-    /** SchemaSnapshot */
-    SchemaSnapshot: {
-      /** Datasource Id */
-      datasource_id: string;
-      /** Timezone */
-      timezone?: string | null;
-      /** Tables */
-      tables: components["schemas"]["TableInfo"][];
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-    };
-    /** SessionCreate */
-    SessionCreate: {
-      /**
-       * Datasource Id
-       * Format: uuid
-       */
-      datasource_id: string;
-      /** Title */
-      title?: string | null;
-    };
-    /** SessionOut */
-    SessionOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Datasource Id
-       * Format: uuid
-       */
-      datasource_id: string;
-      /** Title */
-      title: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-    };
-    /**
-     * StatsOut
-     * @description Ход диалога завершается ответом (answered), уточнением или отказом (refused).
-     */
-    StatsOut: {
-      /** Questions */
-      questions: number;
-      /** Answered */
-      answered: number;
-      /** Clarifications */
-      clarifications: number;
-      /** Refused */
-      refused: number;
-      /** Sessions */
-      sessions: number;
-      /** Datasources */
-      datasources: number;
-      /** Datasources Ready */
-      datasources_ready: number;
-      /** Queries Ok */
-      queries_ok: number;
-      /** Queries Blocked */
-      queries_blocked: number;
-      /** Queries Failed */
-      queries_failed: number;
-      /** Avg Duration Ms */
-      avg_duration_ms: number | null;
-      /** Blocked By Level */
-      blocked_by_level: components["schemas"]["BlockedLevel"][];
-      /** Feedback Up */
-      feedback_up: number;
-      /** Feedback Down */
-      feedback_down: number;
-      /** Activity */
-      activity: components["schemas"]["DailyActivity"][];
-    };
-    /** TableInfo */
-    TableInfo: {
-      /** Schema Name */
-      schema_name: string;
-      /** Name */
-      name: string;
-      /** Comment */
-      comment?: string | null;
-      /** Row Estimate */
-      row_estimate: number;
-      /** Columns */
-      columns: components["schemas"]["ColumnInfo"][];
-    };
-    /** Token */
-    Token: {
-      /** Access Token */
-      access_token: string;
-      /**
-       * Token Type
-       * @default bearer
-       * @constant
-       */
-      token_type: "bearer";
-    };
-    /** UserOut */
-    UserOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Email */
-      email: string;
-      role: components["schemas"]["UserRole"];
-    };
-    /**
-     * UserRole
-     * @enum {string}
-     */
-    UserRole: "admin" | "analyst";
-    /** ValidationError */
-    ValidationError: {
-      /** Location */
-      loc: (string | number)[];
-      /** Message */
-      msg: string;
-      /** Error Type */
-      type: string;
-      /** Input */
-      input?: unknown;
-      /** Context */
-      ctx?: Record<string, never>;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  health_api_health_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    health_api_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    agent_info_api_agent_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": {
-            [key: string]: string;
-          };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentInfo"];
+                };
+            };
         };
-      };
     };
-  };
-  register_api_auth_register_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    register_api_auth_register_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Credentials"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["Credentials"];
-      };
+    login_api_auth_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Credentials"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Token"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
+    me_api_auth_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["UserOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
         };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
     };
-  };
-  login_api_auth_login_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    list_datasources_api_datasources_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasourceOut"][];
+                };
+            };
+        };
     };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["Credentials"];
-      };
+    create_datasource_api_datasources_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DatasourceCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasourceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    get_schema_api_datasources__datasource_id__schema_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                datasource_id: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["Token"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemaSnapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
     };
-  };
-  me_api_auth_me_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    reindex_api_datasources__datasource_id__reindex_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                datasource_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasourceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    delete_datasource_api_datasources__datasource_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                datasource_id: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["UserOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
-      };
     };
-  };
-  list_datasources_api_datasources_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    insights_api_datasources__datasource_id__insights_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path: {
+                datasource_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Insights"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    list_sessions_api_sessions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["DatasourceOut"][];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"][];
+                };
+            };
         };
-      };
     };
-  };
-  create_datasource_api_datasources_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    create_session_api_sessions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DatasourceCreate"];
-      };
+    search_sessions_api_sessions_search_get: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionSearchHit"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
+    delete_session_api_sessions__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["DatasourceOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
     };
-  };
-  get_schema_api_datasources__datasource_id__schema_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        datasource_id: string;
-      };
-      cookie?: never;
+    update_session_api_sessions__session_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    list_messages_api_sessions__session_id__messages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["SchemaSnapshot"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
     };
-  };
-  reindex_api_datasources__datasource_id__reindex_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        datasource_id: string;
-      };
-      cookie?: never;
+    send_message_api_sessions__session_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageCreate"];
+            };
+        };
+        responses: {
+            /** @description Поток событий агента (CONTRACTS §2) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      202: {
-        headers: {
-          [name: string]: unknown;
+    clarify_api_sessions__session_id__clarify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["DatasourceOut"];
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClarifyRequest"];
+            };
         };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
+        responses: {
+            /** @description Поток событий агента (CONTRACTS §2) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
     };
-  };
-  delete_datasource_api_datasources__datasource_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        datasource_id: string;
-      };
-      cookie?: never;
+    stop_api_sessions__session_id__stop_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
+    feedback_api_messages__message_id__feedback_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                message_id: string;
+            };
+            cookie?: never;
         };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackCreate"];
+            };
         };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
-      };
     };
-  };
-  list_sessions_api_sessions_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    stats_api_stats_get: {
+        parameters: {
+            query?: {
+                days?: number;
+                /** @description IANA, например Asia/Almaty */
+                tz?: string;
+                scope?: "own" | "team";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    list_team_api_users_team_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["SessionOut"][];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"][];
+                };
+            };
         };
-      };
     };
-  };
-  create_session_api_sessions_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    list_users_api_users_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamMemberOut"][];
+                };
+            };
+        };
     };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SessionCreate"];
-      };
+    create_member_api_users_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
+    delete_member_api_users__user_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
         };
-        content: {
-          "application/json": components["schemas"]["SessionOut"];
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
     };
-  };
-  list_messages_api_sessions__session_id__messages_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        session_id: string;
-      };
-      cookie?: never;
+    update_member_api_users__user_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MessageOut"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  send_message_api_sessions__session_id__messages_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        session_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MessageCreate"];
-      };
-    };
-    responses: {
-      /** @description Поток событий агента (CONTRACTS §2) */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": unknown;
-          "text/event-stream": unknown;
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  clarify_api_sessions__session_id__clarify_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        session_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ClarifyRequest"];
-      };
-    };
-    responses: {
-      /** @description Поток событий агента (CONTRACTS §2) */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": unknown;
-          "text/event-stream": unknown;
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  stop_api_sessions__session_id__stop_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        session_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  feedback_api_messages__message_id__feedback_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        message_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["FeedbackCreate"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  stats_api_stats_get: {
-    parameters: {
-      query?: {
-        days?: number;
-        /** @description IANA, например Asia/Almaty */
-        tz?: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["StatsOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
 }

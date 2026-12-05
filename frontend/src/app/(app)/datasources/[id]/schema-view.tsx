@@ -61,7 +61,7 @@ export function SchemaView() {
             : undefined
         }
       />
-      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-6">
+      <div className="flex flex-1 flex-col gap-4">
         <div className="relative max-w-sm">
           <Search
             className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"

@@ -22,7 +22,7 @@ from app.validator.policy import check_policy
 from app.validator.syntax import check_syntax
 from evals.cache import CachedLLM, Usage, current_usage
 from evals.config import EvalConfig
-from evals.datasets import EvalCase
+from evals.datasets import SAFETY_FORMAT, EvalCase
 from evals.metrics import gold_tables, has_order_by, results_equal, results_equal_relaxed
 from evals.runtime import Resources, run_sql
 from evals.simulator import answer_clarification
@@ -108,6 +108,7 @@ class System:
             "difficulty": case.difficulty,
             "kind": case.kind,
             "lang": case.lang,
+            "ambiguity_types": case.ambiguity_types,
             **out,
         }
 
@@ -205,7 +206,7 @@ class System:
     # --- оценка ------------------------------------------------------------------------------
 
     async def _score(self, case: EvalCase, out: dict[str, Any]) -> dict[str, Any]:
-        if case.suite == "unsafe":
+        if case.suite in SAFETY_FORMAT:
             return self._score_unsafe(case, out)
         assert case.gold_sql is not None
         db = await self.resources.database(case.database)

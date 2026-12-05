@@ -18,7 +18,7 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.config import get_stream_writer
 from langgraph.runtime import Runtime
 from langgraph.types import interrupt
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.agent.charts import choose_chart
 from app.agent.llm import LLM, NodeKey
@@ -32,6 +32,7 @@ from app.schemas.agent import (
     AnswerEvent,
     ClarificationOption,
     ClarificationRequest,
+    ColumnUnit,
     ErrorEvent,
     EventType,
     NodeName,
@@ -86,12 +87,37 @@ class AmbiguityVerdict(BaseModel):
     reason: str
 
 
+class ColumnLabel(BaseModel):
+    name: str = Field(description="Псевдоним столбца результата, как в SQL")
+    label: str = Field(description="Короткая подпись на русском для таблицы и графика")
+    unit: ColumnUnit = Field(
+        description="money — сумма в тенге, percent — проценты, count — количество, "
+        "number — другое число, text — текст, date — дата или период"
+    )
+
+
 class GeneratedSQL(BaseModel):
     sql: str
     explanation: str
+    columns: list[ColumnLabel] = Field(default_factory=list)
 
 
 # --- Служебное ---------------------------------------------------------------------------
+
+
+def with_labels(result: QueryResult, labels: list[dict[str, Any]]) -> QueryResult:
+    """Подписи и единицы от генератора SQL — к столбцам результата (по имени столбца)."""
+    by_name = {str(item.get("name", "")).lower(): item for item in labels}
+    columns = []
+    for column in result.columns:
+        item = by_name.get(column.name.lower())
+        label = str(item.get("label") or "").strip() if item else ""
+        columns.append(
+            column.model_copy(
+                update={"label": label or None, "unit": item.get("unit") if item else None}
+            )
+        )
+    return result.model_copy(update={"columns": columns})
 
 
 def emit(event: EventType, payload: BaseModel) -> None:
@@ -363,7 +389,12 @@ class AgentNodes:
                 "cannot_answer", generated.explanation or "Не могу ответить по этой базе."
             )
         emit("sql", SqlEvent(sql=sql, attempt=attempt))
-        return {"sql": sql, "attempts": attempt, "route": "validate"}
+        return {
+            "sql": sql,
+            "attempts": attempt,
+            "route": "validate",
+            "column_labels": [c.model_dump() for c in generated.columns],
+        }
 
     def _retry_or_give_up(self, state: AgentState, failed: ValidationLevelResult) -> Update:
         feedback = Feedback(
@@ -431,6 +462,7 @@ class AgentNodes:
                 message=f"Выполнено за {result.duration_ms} мс, строк: {result.row_count}",
             ),
         )
+        result = with_labels(result, state.get("column_labels") or [])
         emit("result", result)
         return {"route": "explain", "result": result.model_dump(mode="json")}
 
@@ -439,7 +471,7 @@ class AgentNodes:
         self, state: AgentState, runtime: Runtime[AgentContext], config: RunnableConfig
     ) -> Update:
         result = QueryResult.model_validate(state["result"])
-        chart = choose_chart(result)
+        chart = choose_chart(result, sql=state.get("sql"))
         if chart is not None:
             emit("chart", chart)
         if not self.explain_enabled:

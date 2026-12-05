@@ -7,7 +7,7 @@ CREATE TABLE regions (
     name        text NOT NULL UNIQUE,
     region_type text NOT NULL CHECK (region_type IN ('city', 'oblast'))
 );
-COMMENT ON TABLE regions IS 'Регионы Казахстана: области и города республиканского значения / Regions of Kazakhstan: oblasts and cities of republican significance';
+COMMENT ON TABLE regions IS 'Регионы Казахстана: области и города республиканского значения. Регион заказа или клиента по умолчанию — регион города клиента (orders → customers → cities → regions), он есть и у онлайн-заказов; регион менеджера (managers.region_id) — только если спрашивают о менеджерах или магазинах / Regions of Kazakhstan. The default region of an order or customer is the region of the customer city; the manager region is used only for questions about managers or stores';
 COMMENT ON COLUMN regions.id IS 'Идентификатор региона / Region ID';
 COMMENT ON COLUMN regions.name IS 'Название региона, например «Алматы» (город) или «Алматинская область» / Region name';
 COMMENT ON COLUMN regions.region_type IS 'Тип региона: city — город республиканского значения, oblast — область / Region type';
@@ -49,7 +49,7 @@ CREATE TABLE managers (
 COMMENT ON TABLE managers IS 'Менеджеры по продажам в офлайн-магазинах / Store sales managers';
 COMMENT ON COLUMN managers.id IS 'Идентификатор менеджера / Manager ID';
 COMMENT ON COLUMN managers.full_name IS 'ФИО менеджера / Manager full name';
-COMMENT ON COLUMN managers.region_id IS 'Регион, за который отвечает менеджер / Manager region';
+COMMENT ON COLUMN managers.region_id IS 'Регион, за который отвечает менеджер; для выручки и заказов «по регионам» не используется — там регион клиента / Manager region, not used for revenue or orders by region';
 COMMENT ON COLUMN managers.hired_at IS 'Дата приёма на работу / Hire date';
 COMMENT ON COLUMN managers.fired_at IS 'Дата увольнения; NULL — работает сейчас / Termination date, NULL if currently employed';
 
@@ -135,7 +135,7 @@ CREATE TABLE returns (
 COMMENT ON TABLE returns IS 'Возвраты по доставленным заказам / Returns of delivered orders';
 COMMENT ON COLUMN returns.id IS 'Идентификатор возврата / Return ID';
 COMMENT ON COLUMN returns.order_id IS 'Заказ, по которому оформлен возврат / Returned order';
-COMMENT ON COLUMN returns.returned_at IS 'Дата и время возврата / Return timestamp';
+COMMENT ON COLUMN returns.returned_at IS 'Дата и время оформления возврата; может приходиться на другой период, чем дата заказа (orders.created_at) / Return timestamp, may fall into a different period than the order date';
 COMMENT ON COLUMN returns.amount IS 'Сумма возврата в тенге / Refund amount, KZT';
 COMMENT ON COLUMN returns.reason IS 'Причина: defect — брак, not_as_described — не соответствует описанию, changed_mind — передумал, late_delivery — опоздание доставки / Return reason';
 

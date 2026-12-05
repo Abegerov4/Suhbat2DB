@@ -54,9 +54,37 @@ class LLM(Protocol):
     def model_name(self, node: NodeKey) -> str: ...
 
 
+# Claude Opus 4.7+ и поколение 5: temperature убран из API, принудительный вызов
+# инструмента запрещён, рассуждение включено всегда и расходует max_tokens
+NEW_CLAUDE = (
+    "claude-opus-4-7",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "claude-haiku-5",
+    "claude-fable",
+    "claude-mythos",
+)
+# запас под рассуждение: лимит узла рассчитан только на ответ
+THINKING_MAX_TOKENS = 16_000
+
+
+def is_new_claude(model: str) -> bool:
+    return model.startswith(NEW_CLAUDE)
+
+
 def supports_temperature(model: str) -> bool:
     # рассуждающие модели OpenAI (o-серия, gpt-5*) принимают только значение по умолчанию
-    return not model.startswith(("o1", "o3", "o4", "gpt-5"))
+    return not model.startswith(("o1", "o3", "o4", "gpt-5")) and not is_new_claude(model)
+
+
+def text_of(content: str | list[Any]) -> str:
+    """Текст ответа без блоков рассуждения: у новых Claude content — список блоков."""
+    if isinstance(content, str):
+        return content
+    return "".join(
+        b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text"
+    )
 
 
 class LangChainLLM:
@@ -122,7 +150,9 @@ class LangChainLLM:
         return ChatAnthropic(
             model=model,
             temperature=temperature,
-            max_tokens=cfg.max_tokens,
+            max_tokens=max(cfg.max_tokens, THINKING_MAX_TOKENS)
+            if is_new_claude(model)
+            else cfg.max_tokens,
             timeout=self.settings.llm_timeout_s,
             max_retries=2,
             api_key=self.settings.anthropic_api_key,
@@ -140,7 +170,14 @@ class LangChainLLM:
         config: RunnableConfig | None = None,
     ) -> T:
         runnable = self._with_fallbacks(
-            [self._chat(p, node).with_structured_output(schema) for p in self.providers]
+            [
+                # у новых Claude принудительный вызов инструмента даёт 400:
+                # структура задаётся через output_config.format
+                self._chat(p, node).with_structured_output(schema, method="json_schema")
+                if p == "anthropic" and is_new_claude(self._model_id(p, node))
+                else self._chat(p, node).with_structured_output(schema)
+                for p in self.providers
+            ]
         )
         result = await runnable.ainvoke(messages, config=_named(config, node))
         assert isinstance(result, schema)
@@ -151,7 +188,7 @@ class LangChainLLM:
     ) -> AsyncIterator[str]:
         runnable = self._with_fallbacks([self._chat(p, node) for p in self.providers])
         async for chunk in runnable.astream(messages, config=_named(config, node)):
-            text = chunk.content if isinstance(chunk.content, str) else ""
+            text = text_of(chunk.content)
             if text:
                 yield text
 

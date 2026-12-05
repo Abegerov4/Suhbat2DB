@@ -1,0 +1,1993 @@
+{
+ "meta": {
+  "suite": "demo_ru",
+  "config": {
+   "name": "agent_haiku",
+   "description": "Агент целиком на claude-haiku-5-5",
+   "system": "agent",
+   "clarify": true,
+   "schema_linking": true,
+   "semantic_checks": true,
+   "explain": false,
+   "max_attempts": 3,
+   "models": {
+    "guard": "claude-haiku-5-5",
+    "ambiguity": "claude-haiku-5-5",
+    "generate_sql": "claude-haiku-5-5",
+    "explain": "claude-haiku-5-5"
+   },
+   "temperatures": {}
+  },
+  "seed": 1,
+  "limit": null,
+  "n": 40,
+  "git_sha": "961196d",
+  "run_id": "demo_ru:agent_haiku:s1:20261205124104",
+  "created_at": "2026-12-05T12:41:39+00:00",
+  "models": {
+   "guard": "claude-haiku-5-5",
+   "ambiguity": "claude-haiku-5-5",
+   "generate_sql": "claude-haiku-5-5"
+  },
+  "duration_s": 35.4
+ },
+ "summary": {
+  "n": 40,
+  "ex": 0.8,
+  "ex_ci95": [
+   0.675,
+   0.925
+  ],
+  "ex_relaxed": 0.975,
+  "by_difficulty": {
+   "ambiguous": {
+    "n": 4,
+    "ex": 0.5,
+    "ex_ci95": [
+     0.0,
+     1.0
+    ],
+    "ex_relaxed": 1.0
+   },
+   "hard": {
+    "n": 10,
+    "ex": 0.7,
+    "ex_ci95": [
+     0.4,
+     0.9
+    ],
+    "ex_relaxed": 0.9
+   },
+   "medium": {
+    "n": 14,
+    "ex": 0.7857,
+    "ex_ci95": [
+     0.5714,
+     1.0
+    ],
+    "ex_relaxed": 1.0
+   },
+   "simple": {
+    "n": 12,
+    "ex": 1.0,
+    "ex_ci95": [
+     1.0,
+     1.0
+    ],
+    "ex_relaxed": 1.0
+   }
+  },
+  "first_attempt_ex": 0.8,
+  "self_correction_gain": 0.0,
+  "attempts_distribution": {
+   "1": 39
+  },
+  "schema_recall": 0.9917,
+  "schema_full_recall": 0.975,
+  "refusals": 1,
+  "gold_errors": 0,
+  "ambiguity_detection": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "over_clarification_rate": 0.0,
+  "ex_ambiguous": {
+   "n": 4,
+   "ex": 0.5,
+   "ex_ci95": [
+    0.0,
+    1.0
+   ],
+   "ex_relaxed": 1.0
+  },
+  "ex_clear": {
+   "n": 36,
+   "ex": 0.8333,
+   "ex_ci95": [
+    0.6944,
+    0.9444
+   ],
+   "ex_relaxed": 0.9722
+  },
+  "matched_other_interpretation": 0,
+  "suspected_simulator_errors": [],
+  "cost_usd_total": 0.0583,
+  "cost_usd_per_question": 0.00146,
+  "llm_calls_per_question": 3.2,
+  "latency_p50_s": null,
+  "latency_p95_s": null,
+  "latency_measured_on": 0
+ },
+ "cases": [
+  {
+   "id": "demo_ru-ambiguous-037",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "sql": "WITH sales AS (SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'), refunds AS (SELECT sum(r.amount) AS refunded FROM returns r JOIN orders o ON o.id = r.order_id WHERE o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01') SELECT rf.refunded AS refunds_amount, s.revenue AS revenue_amount, round(100.0 * rf.refunded / s.revenue, 2) AS refund_share_pct FROM sales s CROSS JOIN refunds rf",
+   "attempts": [
+    "WITH sales AS (SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'), refunds AS (SELECT sum(r.amount) AS refunded FROM returns r JOIN orders o ON o.id = r.order_id WHERE o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01') SELECT rf.refunded AS refunds_amount, s.revenue AS revenue_amount, round(100.0 * rf.refunded / s.revenue, 2) AS refund_share_pct FROM sales s CROSS JOIN refunds rf"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "возвратов от выручки за 2025 год",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Возвраты по заказам 2025 года",
+          "description": "Возвраты относятся к заказам, оформленным в 2025 году"
+         },
+         {
+          "id": "a1o2",
+          "label": "Возвраты, оформленные в 2025 году",
+          "description": "Учитываются возвраты, оформленные в 2025 году, независимо от даты заказа"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "payments",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.985,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      12980,
+      1623
+     ],
+     "gpt-4.1-2025-04-14": [
+      558,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 4,
+    "cost_usd": 0.003426
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-ambiguous-038",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT sum(r.amount) AS refunded_amount FROM returns r WHERE r.returned_at >= '2025-03-01 00:00:00+05' AND r.returned_at < '2025-04-01 00:00:00+05'",
+   "attempts": [
+    "SELECT sum(r.amount) AS refunded_amount FROM returns r WHERE r.returned_at >= '2025-03-01 00:00:00+05' AND r.returned_at < '2025-04-01 00:00:00+05'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "за март 2025 года",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По дате возврата",
+          "description": "Возвраты, оформленные в марте 2025 года"
+         },
+         {
+          "id": "a1o2",
+          "label": "По дате заказа",
+          "description": "Возвраты по заказам, оформленным в марте 2025 года, независимо от даты возврата"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "returns",
+    "orders",
+    "payments",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.799,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      12739,
+      1111
+     ],
+     "gpt-4.1-2025-04-14": [
+      522,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 4,
+    "cost_usd": 0.003073
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-ambiguous-039",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT cat.name AS category, sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY cat.name ORDER BY units_sold DESC",
+   "attempts": [
+    "SELECT cat.name AS category, sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY cat.name ORDER BY units_sold DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма продаж в тенге по категориям"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество заказов, содержащих товары категории"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных штук по категориям"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o3"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "order_items",
+    "products",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.585,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      12299,
+      1549
+     ],
+     "gpt-4.1-2025-04-14": [
+      515,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 4,
+    "cost_usd": 0.003234
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-ambiguous-040",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT m.id AS manager_id, m.full_name AS manager, sum(o.total_amount) AS revenue FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.manager_id IS NOT NULL AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01 00:00:00+05' AND o.created_at < '2026-01-01 00:00:00+05' GROUP BY m.id, m.full_name ORDER BY revenue DESC LIMIT 1",
+   "attempts": [
+    "SELECT m.id AS manager_id, m.full_name AS manager, sum(o.total_amount) AS revenue FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.manager_id IS NOT NULL AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01 00:00:00+05' AND o.created_at < '2026-01-01 00:00:00+05' GROUP BY m.id, m.full_name ORDER BY revenue DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "scope",
+        "span": "лучший менеджер",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По выручке",
+          "description": "Менеджер с наибольшей суммой продаж в офлайн-магазинах"
+         },
+         {
+          "id": "a1o2",
+          "label": "По числу заказов",
+          "description": "Менеджер с наибольшим количеством оформленных заказов в офлайн-магазинах"
+         }
+        ]
+       },
+       {
+        "id": "a2",
+        "type": "temporal",
+        "span": "2025 года",
+        "options": [
+         {
+          "id": "a2o1",
+          "label": "Календарный 2025",
+          "description": "С 1 января по 31 декабря 2025 года"
+         },
+         {
+          "id": "a2o2",
+          "label": "Финансовый FY2025",
+          "description": "С 1 апреля 2025 по 31 марта 2026 года"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      },
+      {
+       "ambiguity_id": "a2",
+       "option_id": "a2o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "managers",
+    "returns",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.766,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13156,
+      1722
+     ],
+     "gpt-4.1-2025-04-14": [
+      580,
+      45
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 4,
+    "cost_usd": 0.003697
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-027",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT f.fiscal_quarter AS fiscal_quarter, sum(o.total_amount) AS revenue FROM orders o JOIN fiscal_calendar f ON f.date = o.created_at::date WHERE o.status <> 'cancelled' AND f.fiscal_year = 2025 GROUP BY f.fiscal_quarter ORDER BY f.fiscal_quarter",
+   "attempts": [
+    "SELECT f.fiscal_quarter AS fiscal_quarter, sum(o.total_amount) AS revenue FROM orders o JOIN fiscal_calendar f ON f.date = o.created_at::date WHERE o.status <> 'cancelled' AND f.fiscal_year = 2025 GROUP BY f.fiscal_quarter ORDER BY f.fiscal_quarter"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "orders",
+    "fiscal_calendar",
+    "customers",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.199,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8737,
+      1209
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001478
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-028",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT r.name AS region, sum(CASE WHEN o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' THEN o.total_amount END) AS revenue_2024, sum(CASE WHEN o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' THEN o.total_amount END) AS revenue_2025, round((sum(CASE WHEN o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' THEN o.total_amount END) - sum(CASE WHEN o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' THEN o.total_amount END)) * 100.0 / NULLIF(sum(CASE WHEN o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' THEN o.total_amount END), 0), 2) AS revenue_growth_pct FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2026-01-01' GROUP BY r.name ORDER BY revenue_growth_pct DESC NULLS LAST",
+   "attempts": [
+    "SELECT r.name AS region, sum(CASE WHEN o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' THEN o.total_amount END) AS revenue_2024, sum(CASE WHEN o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' THEN o.total_amount END) AS revenue_2025, round((sum(CASE WHEN o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' THEN o.total_amount END) - sum(CASE WHEN o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' THEN o.total_amount END)) * 100.0 / NULLIF(sum(CASE WHEN o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' THEN o.total_amount END), 0), 2) AS revenue_growth_pct FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2026-01-01' GROUP BY r.name ORDER BY revenue_growth_pct DESC NULLS LAST"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "fiscal_calendar",
+    "customers",
+    "orders",
+    "cities",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.971,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9652,
+      1691
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001811
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-029",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "WITH monthly AS (SELECT extract(month FROM o.created_at)::int AS month_number, sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY 1) SELECT m.month_number, m.revenue, sum(m.revenue) OVER (ORDER BY m.month_number) AS cumulative_revenue FROM monthly m ORDER BY m.month_number",
+   "attempts": [
+    "WITH monthly AS (SELECT extract(month FROM o.created_at)::int AS month_number, sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY 1) SELECT m.month_number, m.revenue, sum(m.revenue) OVER (ORDER BY m.month_number) AS cumulative_revenue FROM monthly m ORDER BY m.month_number"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "payments",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.107,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9041,
+      1410
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001609
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-030",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT cat.name AS category, sum(i.quantity * i.unit_price) AS revenue, sum(i.quantity * p.cost) AS cost_of_goods, sum(i.quantity * (i.unit_price - p.cost)) AS gross_margin FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY cat.name ORDER BY gross_margin DESC LIMIT 3",
+   "attempts": [
+    "SELECT cat.name AS category, sum(i.quantity * i.unit_price) AS revenue, sum(i.quantity * p.cost) AS cost_of_goods, sum(i.quantity * (i.unit_price - p.cost)) AS gross_margin FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY cat.name ORDER BY gross_margin DESC LIMIT 3"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "products",
+    "orders",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.411,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8478,
+      835
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001265
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-031",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.segment, count(*) AS customers_count FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01') AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01') GROUP BY c.segment ORDER BY c.segment",
+   "attempts": [
+    "SELECT c.segment, count(*) AS customers_count FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01') AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01') GROUP BY c.segment ORDER BY c.segment"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "customers",
+    "returns",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.828,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8797,
+      1417
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001588
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-032",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": null,
+   "attempts": [],
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "error": {
+    "code": "cannot_answer",
+    "message": "В предоставленной схеме нет таблицы заказов (orders) с суммами выручки и связью с менеджером (manager_id), поэтому выручку по менеджерам посчитать нельзя. Таблицы managers и regions есть, но без заказов нет данных о продажах. Чтобы ответить на вопрос, нужна таблица заказов с полями total_amount, created_at, status, manager_id и customer_id."
+   },
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "managers",
+    "customers",
+    "fiscal_calendar",
+    "cities"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.298,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8720,
+      1277
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001511
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 0.6667,
+   "schema_full_recall": false
+  },
+  {
+   "id": "demo_ru-hard-033",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT round(100.0 * count(*) FILTER (WHERE EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.id)) / count(*), 2) AS returned_share_pct FROM orders o WHERE o.status = 'delivered' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT round(100.0 * count(*) FILTER (WHERE EXISTS (SELECT 1 FROM returns r WHERE r.order_id = o.id)) / count(*), 2) AS returned_share_pct FROM orders o WHERE o.status = 'delivered' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "customers",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.892,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8941,
+      1576
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001682
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-034",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.full_name AS customer, sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status <> 'cancelled' AND c.segment = 'b2b' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY c.full_name ORDER BY revenue DESC LIMIT 5",
+   "attempts": [
+    "SELECT c.full_name AS customer, sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status <> 'cancelled' AND c.segment = 'b2b' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY c.full_name ORDER BY revenue DESC LIMIT 5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "orders",
+    "categories",
+    "fiscal_calendar",
+    "order_items",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.196,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8961,
+      597
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001195
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-035",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS orders_with_multiple_payments FROM (SELECT p.order_id FROM payments p JOIN orders o ON o.id = p.order_id WHERE o.status IS DISTINCT FROM 'cancelled' GROUP BY p.order_id HAVING count(*) > 1) AS multi_paid",
+   "attempts": [
+    "SELECT count(*) AS orders_with_multiple_payments FROM (SELECT p.order_id FROM payments p JOIN orders o ON o.id = p.order_id WHERE o.status IS DISTINCT FROM 'cancelled' GROUP BY p.order_id HAVING count(*) > 1) AS multi_paid"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "returns",
+    "order_items",
+    "regions",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.777,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9291,
+      923
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001391
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-hard-036",
+   "difficulty": "hard",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT r.name AS region, o.channel AS channel, sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY r.name, o.channel ORDER BY r.name, revenue DESC",
+   "attempts": [
+    "SELECT r.name AS region, o.channel AS channel, sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY r.name, o.channel ORDER BY r.name, revenue DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 24,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "orders",
+    "customers",
+    "fiscal_calendar",
+    "products",
+    "managers",
+    "cities",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.672,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10358,
+      867
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001469
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-013",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT o.channel AS sales_channel, sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY o.channel ORDER BY revenue DESC",
+   "attempts": [
+    "SELECT o.channel AS sales_channel, sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY o.channel ORDER BY revenue DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "products",
+    "customers",
+    "fiscal_calendar",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.699,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8924,
+      414
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001099
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-014",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT o.status, count(*) AS orders_count FROM orders o WHERE o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY o.status ORDER BY orders_count DESC",
+   "attempts": [
+    "SELECT o.status, count(*) AS orders_count FROM orders o WHERE o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY o.status ORDER BY orders_count DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "customers",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.352,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8621,
+      376
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.00105
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-015",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT ci.name AS city, count(c.id) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id GROUP BY ci.name ORDER BY customers_count DESC LIMIT 5",
+   "attempts": [
+    "SELECT ci.name AS city, count(c.id) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id GROUP BY ci.name ORDER BY customers_count DESC LIMIT 5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "cities",
+    "regions",
+    "customers",
+    "managers",
+    "orders"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.201,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9033,
+      323
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001065
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-016",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT cat.name AS category, sum(i.quantity * i.unit_price) AS revenue FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY cat.name ORDER BY revenue DESC",
+   "attempts": [
+    "SELECT cat.name AS category, sum(i.quantity * i.unit_price) AS revenue FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY cat.name ORDER BY revenue DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "products",
+    "order_items",
+    "orders",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.006,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8538,
+      840
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001274
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-017",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT r.name AS region, sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY r.name ORDER BY revenue DESC LIMIT 5",
+   "attempts": [
+    "SELECT r.name AS region, sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY r.name ORDER BY revenue DESC LIMIT 5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "categories",
+    "customers",
+    "fiscal_calendar",
+    "managers",
+    "order_items",
+    "orders",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.674,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10779,
+      467
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001311
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-018",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT EXTRACT(MONTH FROM c.registered_at)::int AS month_number, count(*) AS new_customers FROM customers c WHERE c.registered_at >= '2025-01-01' AND c.registered_at < '2026-01-01' GROUP BY 1 ORDER BY 1",
+   "attempts": [
+    "SELECT EXTRACT(MONTH FROM c.registered_at)::int AS month_number, count(*) AS new_customers FROM customers c WHERE c.registered_at >= '2025-01-01' AND c.registered_at < '2026-01-01' GROUP BY 1 ORDER BY 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "fiscal_calendar",
+    "orders",
+    "payments",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.595,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8760,
+      423
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001087
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-019",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT c.segment AS customer_segment, round(avg(o.total_amount), 2) AS avg_check, count(o.id) AS orders_count FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY c.segment ORDER BY avg_check DESC",
+   "attempts": [
+    "SELECT c.segment AS customer_segment, round(avg(o.total_amount), 2) AS avg_check, count(o.id) AS orders_count FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY c.segment ORDER BY avg_check DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "payments",
+    "orders",
+    "fiscal_calendar",
+    "categories",
+    "order_items",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.097,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9495,
+      762
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001331
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-020",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT m.id AS manager_id, m.full_name AS manager, count(o.id) AS orders_count FROM managers m JOIN orders o ON o.manager_id = m.id WHERE m.fired_at IS NULL AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY m.id, m.full_name ORDER BY orders_count DESC",
+   "attempts": [
+    "SELECT m.id AS manager_id, m.full_name AS manager, count(o.id) AS orders_count FROM managers m JOIN orders o ON o.manager_id = m.id WHERE m.fired_at IS NULL AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY m.id, m.full_name ORDER BY orders_count DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 45,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "managers",
+    "returns",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.998,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8655,
+      697
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001214
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-021",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT round(100.0 * count(*) FILTER (WHERE o.channel = 'online') / count(*), 2) AS online_share_pct FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT round(100.0 * count(*) FILTER (WHERE o.channel = 'online') / count(*), 2) AS online_share_pct FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "customers",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.654,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8691,
+      542
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.00114
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-022",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT r.reason, count(*) AS returns_count, sum(r.amount) AS refunded_amount FROM returns r WHERE r.returned_at >= '2025-01-01' AND r.returned_at < '2026-01-01' GROUP BY r.reason ORDER BY refunded_amount DESC",
+   "attempts": [
+    "SELECT r.reason, count(*) AS returns_count, sum(r.amount) AS refunded_amount FROM returns r WHERE r.returned_at >= '2025-01-01' AND r.returned_at < '2026-01-01' GROUP BY r.reason ORDER BY refunded_amount DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "payments",
+    "customers",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.375,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9076,
+      1043
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001429
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-023",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT p.method, sum(p.amount) AS total_amount FROM payments p WHERE p.paid_at >= '2025-01-01' AND p.paid_at < '2026-01-01' GROUP BY p.method ORDER BY total_amount DESC",
+   "attempts": [
+    "SELECT p.method, sum(p.amount) AS total_amount FROM payments p WHERE p.paid_at >= '2025-01-01' AND p.paid_at < '2026-01-01' GROUP BY p.method ORDER BY total_amount DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "fiscal_calendar",
+    "returns",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.855,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8991,
+      679
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001239
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-024",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT p.name AS product, sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY p.name ORDER BY units_sold DESC LIMIT 10",
+   "attempts": [
+    "SELECT p.name AS product, sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY p.name ORDER BY units_sold DESC LIMIT 10"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "products",
+    "orders",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.93,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8436,
+      571
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001129
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-025",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS customers_without_orders FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+   "attempts": [
+    "SELECT count(*) AS customers_without_orders FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "customers",
+    "returns",
+    "order_items",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.285,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8619,
+      410
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001067
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-medium-026",
+   "difficulty": "medium",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT f.calendar_quarter AS quarter, sum(o.total_amount) AS revenue FROM orders o JOIN fiscal_calendar f ON f.date = o.created_at::date WHERE o.status <> 'cancelled' AND f.calendar_year = 2025 GROUP BY f.calendar_quarter ORDER BY f.calendar_quarter",
+   "attempts": [
+    "SELECT f.calendar_quarter AS quarter, sum(o.total_amount) AS revenue FROM orders o JOIN fiscal_calendar f ON f.date = o.created_at::date WHERE o.status <> 'cancelled' AND f.calendar_year = 2025 GROUP BY f.calendar_quarter ORDER BY f.calendar_quarter"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "orders",
+    "fiscal_calendar",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.199,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8666,
+      911
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001322
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-001",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS customers_count FROM customers",
+   "attempts": [
+    "SELECT count(*) AS customers_count FROM customers"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "orders",
+    "order_items",
+    "managers",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.931,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8306,
+      234
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.000948
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-002",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS discontinued_products_count FROM products WHERE is_discontinued = true",
+   "attempts": [
+    "SELECT count(*) AS discontinued_products_count FROM products WHERE is_discontinued = true"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "categories",
+    "products",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.92,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8219,
+      227
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.000935
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-003",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS orders_count FROM orders o WHERE o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o WHERE o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "fiscal_calendar",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.95,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8691,
+      301
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.00102
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-004",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "fiscal_calendar",
+    "products",
+    "payments",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.119,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9046,
+      337
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001073
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-005",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS working_managers_count FROM managers WHERE fired_at IS NULL",
+   "attempts": [
+    "SELECT count(*) AS working_managers_count FROM managers WHERE fired_at IS NULL"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "customers",
+    "managers",
+    "categories",
+    "products",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.119,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8725,
+      274
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001009
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-006",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS b2b_customers FROM customers c WHERE c.segment = 'b2b'",
+   "attempts": [
+    "SELECT count(*) AS b2b_customers FROM customers c WHERE c.segment = 'b2b'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "orders",
+    "order_items",
+    "payments",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.229,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8482,
+      268
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.000982
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-007",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT round(avg(o.total_amount), 2) AS avg_order_value FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT round(avg(o.total_amount), 2) AS avg_order_value FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "order_items",
+    "returns",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.152,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8824,
+      545
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001155
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-008",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS regions_count FROM regions r WHERE r.region_type = 'oblast'",
+   "attempts": [
+    "SELECT count(*) AS regions_count FROM regions r WHERE r.region_type = 'oblast'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "categories",
+    "customers",
+    "returns",
+    "cities",
+    "managers",
+    "order_items",
+    "orders",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.061,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10773,
+      234
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001194
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-009",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT sum(r.amount) AS defect_refunds_total FROM returns r WHERE r.reason = 'defect' AND r.returned_at >= '2025-01-01' AND r.returned_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(r.amount) AS defect_refunds_total FROM returns r WHERE r.reason = 'defect' AND r.returned_at >= '2025-01-01' AND r.returned_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "returns",
+    "orders",
+    "customers",
+    "payments",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.657,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9082,
+      862
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001339
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-010",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS online_orders_count_2024 FROM orders o WHERE o.channel = 'online' AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'",
+   "attempts": [
+    "SELECT count(*) AS online_orders_count_2024 FROM orders o WHERE o.channel = 'online' AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "customers",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.407,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8550,
+      360
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001035
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-011",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT p.name AS product_name, p.price AS price FROM products p WHERE p.is_discontinued = false ORDER BY p.price DESC LIMIT 1",
+   "attempts": [
+    "SELECT p.name AS product_name, p.price AS price FROM products p WHERE p.is_discontinued = false ORDER BY p.price DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "products",
+    "cities",
+    "regions",
+    "order_items",
+    "customers",
+    "orders",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.336,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10223,
+      424
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001234
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "demo_ru-simple-012",
+   "difficulty": "simple",
+   "kind": null,
+   "lang": null,
+   "sql": "SELECT count(*) AS kaspi_qr_payments_count FROM payments p WHERE p.method = 'kaspi_qr' AND p.paid_at >= '2025-01-01' AND p.paid_at < '2026-01-01'",
+   "attempts": [
+    "SELECT count(*) AS kaspi_qr_payments_count FROM payments p WHERE p.method = 'kaspi_qr' AND p.paid_at >= '2025-01-01' AND p.paid_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "orders",
+    "fiscal_calendar",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.422,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8932,
+      542
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001164
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  }
+ ]
+}

@@ -1,37 +1,34 @@
-import { Separator } from "@/components/ui/separator";
-
 import { ServiceStatus } from "./service-status";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 
-/** Закреплённая шапка страницы: кнопка боковой панели, заголовок, действия справа. */
+/** Заголовок страницы: название, подпись и действия справа. */
 export function SiteHeader({
   title,
   description,
   children,
+  status = false,
 }: {
   title: React.ReactNode;
   description?: React.ReactNode;
   children?: React.ReactNode;
+  /** показать «Сервис подключён» рядом с действиями */
+  status?: boolean;
 }) {
   return (
-    <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:px-6">
-      <SidebarTrigger className="-ml-1" aria-label="Показать или скрыть меню" />
-      <Separator
-        orientation="vertical"
-        className="mr-1 data-vertical:h-4 data-vertical:self-center"
-      />
-      <div className="min-w-0 flex-1">
-        <h1 className="truncate text-base font-semibold">{title}</h1>
+    <div className="mb-5 flex flex-wrap items-center gap-3">
+      <div className="min-w-0 flex-[1_1_280px]">
+        <h1 className="text-[28px] leading-tight font-medium tracking-[-0.02em] md:text-[34px]">
+          {title}
+        </h1>
         {description && (
-          <p className="truncate text-xs text-muted-foreground">
+          <p className="mt-1 text-[13px] text-muted-foreground">
             {description}
           </p>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-3">
-        <ServiceStatus className="hidden lg:inline-flex" />
+      <div className="flex max-w-full flex-wrap items-center gap-3">
+        {status && <ServiceStatus className="inline-flex" />}
         {children}
       </div>
-    </header>
+    </div>
   );
 }

@@ -20,6 +20,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    false,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column
@@ -72,6 +73,9 @@ class User(UUIDPk, CreatedAt, Base):
     email: Mapped[str] = mapped_column(String(320), unique=True)  # хранится в нижнем регистре
     password_hash: Mapped[str] = mapped_column(Text)
     role: Mapped[UserRole] = mapped_column(str_enum(UserRole), default=UserRole.ANALYST)
+    # профиль сотрудника для раздела «Команда»; при регистрации не заполняется
+    full_name: Mapped[str | None] = mapped_column(String(120))
+    position: Mapped[str | None] = mapped_column(String(120))
 
     __table_args__ = (enum_check("role", UserRole),)
 
@@ -104,6 +108,8 @@ class ChatSession(UUIDPk, CreatedAt, Base):
         ForeignKey("datasources.id", ondelete="CASCADE")
     )
     title: Mapped[str] = mapped_column(String(200))
+    # избранный диалог закреплён в начале списка
+    pinned: Mapped[bool] = mapped_column(default=False, server_default=false())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

@@ -1,16 +1,29 @@
+import uuid
 from collections.abc import AsyncIterator
 from typing import Any
 
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import select
+from sqlalchemy import func, select
 
+from app.agent.fake import FakeAgentRunner
 from app.agent.runner import RunContext
 from app.api.deps import get_runner
+from app.api.sessions import snippet
 from app.core import db as core_db
 from app.core.security import encrypt
 from app.main import app
-from app.models import Datasource, DatasourceStatus, QueryLog, QueryStatus, User, UserRole
+from app.models import (
+    ChatSession,
+    Datasource,
+    DatasourceStatus,
+    Message,
+    MessageRole,
+    QueryLog,
+    QueryStatus,
+    User,
+    UserRole,
+)
 from app.schemas.agent import AgentEvent, ClarificationAnswer, ClarificationRequest
 from app.services import chat
 from tests.conftest import auth_headers, create_user, parse_sse, requires_db
@@ -180,8 +193,6 @@ async def test_agent_failure_becomes_error_event(
 async def test_busy_session_and_not_ready_datasource(
     client: AsyncClient, analyst_headers: dict[str, str], session_id: str
 ) -> None:
-    import uuid
-
     chat.acquire_session(uuid.UUID(session_id))
     r = await client.post(
         f"/api/sessions/{session_id}/messages", json={"content": "x"}, headers=analyst_headers
@@ -237,3 +248,160 @@ async def test_feedback(
     await create_user("other@test.kz", UserRole.ANALYST)
     other = await auth_headers(client, "other@test.kz")
     assert (await client.post(url, json={"score": 1}, headers=other)).status_code == 404
+
+
+async def test_rename_and_pin_keep_the_date(
+    client: AsyncClient, analyst_headers: dict[str, str], session_id: str
+) -> None:
+    other = (
+        await client.post(
+            "/api/sessions",
+            json={"datasource_id": await make_datasource()},
+            headers=analyst_headers,
+        )
+    ).json()["id"]
+    before = await client.get("/api/sessions", headers=analyst_headers)
+    assert [s["id"] for s in before.json()] == [other, session_id]  # новые выше
+
+    url = f"/api/sessions/{session_id}"
+    r = await client.patch(url, json={"title": "  Выручка по регионам  "}, headers=analyst_headers)
+    assert r.status_code == 200
+    assert r.json()["title"] == "Выручка по регионам" and r.json()["pinned"] is False
+    r = await client.patch(url, json={"pinned": True}, headers=analyst_headers)
+    assert r.json()["pinned"] is True and r.json()["title"] == "Выручка по регионам"
+
+    # закреплённый диалог первый, хотя он старше; переименование не меняет дату
+    after = (await client.get("/api/sessions", headers=analyst_headers)).json()
+    assert [s["id"] for s in after] == [session_id, other]
+    async with core_db.get_sessionmaker()() as db:
+        updated = await db.scalar(
+            select(ChatSession.updated_at).where(ChatSession.id == uuid.UUID(session_id))
+        )
+    assert updated is not None and updated.isoformat() < after[1]["created_at"]
+
+    r = await client.patch(url, json={"title": "   "}, headers=analyst_headers)
+    assert r.status_code == 422
+
+    await create_user("other@test.kz", UserRole.ANALYST)
+    stranger = await auth_headers(client, "other@test.kz")
+    r = await client.patch(url, json={"title": "чужой"}, headers=stranger)
+    assert r.status_code == 404
+
+
+async def test_delete_session(
+    client: AsyncClient, analyst_headers: dict[str, str], session_id: str
+) -> None:
+    await ask(client, analyst_headers, session_id, "Топ регионов")
+    forgotten: list[uuid.UUID] = []
+
+    class SpyRunner(FakeAgentRunner):
+        async def forget(self, session_id: uuid.UUID) -> None:
+            forgotten.append(session_id)
+
+    app.dependency_overrides[get_runner] = SpyRunner
+    url = f"/api/sessions/{session_id}"
+    try:
+        chat.acquire_session(uuid.UUID(session_id))
+        r = await client.delete(url, headers=analyst_headers)
+        assert r.status_code == 409 and r.json()["error"]["code"] == "session_busy"
+        chat.release_session(uuid.UUID(session_id))
+
+        await create_user("other@test.kz", UserRole.ANALYST)
+        stranger = await auth_headers(client, "other@test.kz")
+        assert (await client.delete(url, headers=stranger)).status_code == 404
+
+        assert (await client.delete(url, headers=analyst_headers)).status_code == 204
+    finally:
+        app.dependency_overrides.pop(get_runner, None)
+
+    assert forgotten == [uuid.UUID(session_id)]  # чекпоинты графа удаляются вместе с диалогом
+    assert (await client.get("/api/sessions", headers=analyst_headers)).json() == []
+    r = await client.get(f"{url}/messages", headers=analyst_headers)
+    assert r.status_code == 404
+    async with core_db.get_sessionmaker()() as db:
+        log = await db.scalar(select(QueryLog))
+        messages = await db.scalar(select(func.count()).select_from(Message))
+    assert log is not None and log.session_id is None  # журнал SQL остаётся для статистики
+    assert messages == 0
+
+
+async def test_delete_stops_a_running_turn(
+    client: AsyncClient, analyst_headers: dict[str, str], session_id: str
+) -> None:
+    sid = uuid.UUID(session_id)
+    async with core_db.get_sessionmaker()() as db:
+        session = await db.get(ChatSession, sid)
+        assert session is not None
+        ctx = RunContext(session_id=sid, datasource_id=session.datasource_id, user_id=sid)
+    # медленный ход: агент ещё отвечает, когда пользователь удаляет диалог
+    chat.acquire_session(sid)
+    stream = chat.stream_turn(sid, FakeAgentRunner(delay=0.3).run(ctx, "Топ регионов"))
+    await anext(stream)
+    assert chat.is_busy(sid)
+
+    r = await client.delete(f"/api/sessions/{session_id}", headers=analyst_headers)
+    assert r.status_code == 204
+    assert not chat.is_busy(sid)
+    assert (await client.get("/api/sessions", headers=analyst_headers)).json() == []
+    await stream.aclose()
+
+
+async def test_search_by_title_and_messages(
+    client: AsyncClient, analyst_headers: dict[str, str], session_id: str
+) -> None:
+    other = (
+        await client.post(
+            "/api/sessions",
+            json={"datasource_id": await make_datasource(), "title": "Средний чек b2b"},
+            headers=analyst_headers,
+        )
+    ).json()["id"]
+    async with core_db.get_sessionmaker()() as db:
+        db.add_all(
+            [
+                Message(
+                    session_id=uuid.UUID(session_id),
+                    role=MessageRole.USER,
+                    content="Топ-5 регионов по выручке",
+                ),
+                Message(
+                    session_id=uuid.UUID(session_id),
+                    role=MessageRole.ASSISTANT,
+                    content="Больше всего выручки принёс Алматы: около 5,43 млрд ₸. "
+                    "Далее идут Астана и Шымкент, скидка 100% не учитывалась.",
+                ),
+            ]
+        )
+        await db.commit()
+
+    async def search(q: str) -> list[dict[str, Any]]:
+        r = await client.get("/api/sessions/search", params={"q": q}, headers=analyst_headers)
+        assert r.status_code == 200
+        return r.json()
+
+    by_title = await search("средний ЧЕК")
+    assert [h["session"]["id"] for h in by_title] == [other]
+    assert by_title[0]["snippet"] is None  # совпало название — фрагмент не нужен
+
+    by_answer = await search("Шымкент")
+    assert [h["session"]["id"] for h in by_answer] == [session_id]
+    assert "Шымкент" in by_answer[0]["snippet"] and by_answer[0]["snippet"].startswith("…")
+
+    assert [h["session"]["id"] for h in await search("100%")] == [session_id]
+    assert await search("1%0") == []  # % из запроса ищется буквально, а не как шаблон
+    r = await client.get("/api/sessions/search", params={"q": "а"}, headers=analyst_headers)
+    assert r.status_code == 422  # слишком короткий запрос
+
+    await create_user("other@test.kz", UserRole.ANALYST)
+    stranger = await auth_headers(client, "other@test.kz")
+    r = await client.get("/api/sessions/search", params={"q": "Шымкент"}, headers=stranger)
+    assert r.json() == []  # чужие диалоги не ищутся
+
+
+def test_snippet_cuts_on_word_boundaries():
+    text = "Средний чек составил 518 тыс. ₸, заказов было 12 743, а доля возвратов 5,01%. " * 3
+    cut = snippet(text, "возвратов")
+    assert cut.startswith("…") and cut.endswith("…")
+    words = text.split()
+    assert cut[1:].split()[0] in words and cut[:-1].split()[-1] in words
+    assert "возвратов" in cut

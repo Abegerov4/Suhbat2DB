@@ -21,12 +21,15 @@ export function ServiceStatus({ className }: { className?: string }) {
   return (
     <span
       role="status"
-      className={cn("items-center gap-1.5 text-xs text-foreground", className)}
+      className={cn(
+        "h-8 items-center gap-2 rounded-[10px] bg-card px-3 text-xs font-medium",
+        className,
+      )}
     >
       <span
         aria-hidden
         className={cn(
-          "size-2 rounded-full",
+          "size-1.5 rounded-full",
           ok ? "bg-status-good" : "bg-status-critical",
         )}
       />

@@ -1,44 +1,320 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import {
+  ArrowLeft,
+  CircleHelp,
   Database,
-  LayoutDashboard,
-  MessageSquare,
-  MessageSquarePlus,
-  ShieldCheck,
+  House,
+  LogOut,
+  Menu,
+  Monitor,
+  Moon,
+  MoreHorizontal,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search,
+  Settings,
+  Sparkles,
+  SquarePen,
+  Sun,
+  Users,
+  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useTheme } from "next-themes";
+import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
 
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSkeleton,
-  SidebarRail,
-  useSidebar,
-} from "@/components/ui/sidebar";
-import { useSessions } from "@/lib/queries";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Kbd } from "@/components/ui/kbd";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import type { Session } from "@/lib/api/types";
+import { noSubscribe } from "@/lib/draft";
+import { useMe, useSessions, useTeam } from "@/lib/queries";
+import { initials, ROLE_LABEL } from "@/lib/roles";
+import { DUR, EASE_OUT, STAGGER } from "@/lib/motion-tokens";
+import { toggleThemeWithWipe } from "@/lib/theme-wipe";
+import { cn } from "@/lib/utils";
 
+import { HelpDialog } from "./help-dialog";
 import { Logo } from "./logo";
-import { NavUser } from "./nav-user";
+import { SearchDialog } from "./search-dialog";
+import { SessionItem } from "./session-item";
 
-const NAV = [
-  { href: "/", label: "Обзор", icon: LayoutDashboard },
-  { href: "/chat", label: "Новый диалог", icon: MessageSquarePlus },
-  { href: "/datasources", label: "Источники данных", icon: Database },
+const SECTIONS: {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  match: (p: string) => boolean;
+}[] = [
+  { href: "/", label: "Главная", icon: House, match: (p) => p === "/" },
+  {
+    href: "/chat",
+    label: "AI-ассистент",
+    icon: Sparkles,
+    match: (p) => p.startsWith("/chat"),
+  },
+  {
+    href: "/datasources",
+    label: "Источники данных",
+    icon: Database,
+    match: (p) => p.startsWith("/datasources"),
+  },
+  {
+    href: "/team",
+    label: "Команда",
+    icon: Users,
+    match: (p) => p.startsWith("/team"),
+  },
 ];
 
-/** Подсветка активного пункта зависит от URL, поэтому меню рендерится внутри Suspense. */
-function CurrentPath({
+/** На страницах ассистента панель показывает историю чатов вместо разделов. */
+const isAssistant = (p: string | null) => Boolean(p?.startsWith("/chat"));
+
+const THEMES: { value: string; label: string; icon: LucideIcon }[] = [
+  { value: "light", label: "Светлая", icon: Sun },
+  { value: "dark", label: "Тёмная", icon: Moon },
+  { value: "system", label: "Как в системе", icon: Monitor },
+];
+
+const COLLAPSED_KEY = "suhbat2db.sidebar-collapsed";
+const readCollapsed = () => {
+  try {
+    return localStorage.getItem(COLLAPSED_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+/** Плашка активного пункта: при смене раздела плавно переезжает к новому. */
+function ActivePill() {
+  return (
+    <motion.span
+      layoutId="nav-active"
+      aria-hidden
+      className="absolute inset-0 -z-10 rounded-[10px] bg-muted"
+      transition={{ duration: DUR.enter, ease: EASE_OUT }}
+    />
+  );
+}
+
+const NAV_ITEM = {
+  hidden: { opacity: 0, y: 4 },
+  shown: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: DUR.enter, ease: EASE_OUT },
+  },
+};
+
+const itemClass =
+  "flex h-9 w-full items-center gap-3 rounded-[10px] px-3 text-[13px] font-medium text-foreground/85 transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring";
+
+/** Боковая панель на компьютере: разделы, история диалогов, команда и настройки. */
+export function AppSidebar() {
+  const stored = useSyncExternalStore(noSubscribe, readCollapsed, () => false);
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const collapsed = toggled ?? stored;
+  const [search, setSearch] = useState(false);
+  const [help, setHelp] = useState(false);
+
+  useSearchShortcut(setSearch);
+
+  function toggle() {
+    const next = !collapsed;
+    setToggled(next);
+    try {
+      localStorage.setItem(COLLAPSED_KEY, next ? "1" : "0");
+    } catch {}
+  }
+
+  return (
+    <>
+      <aside
+        aria-label="Навигация"
+        className={cn(
+          "sticky top-7 hidden h-[calc(100svh-56px)] shrink-0 flex-col rounded-2xl bg-card p-3 md:flex",
+          collapsed ? "w-16" : "w-60",
+        )}
+      >
+        <SidebarBody
+          collapsed={collapsed}
+          onToggle={toggle}
+          onSearch={() => setSearch(true)}
+          onHelp={() => setHelp(true)}
+        />
+      </aside>
+      <SearchDialog open={search} onOpenChange={setSearch} />
+      <HelpDialog open={help} onOpenChange={setHelp} />
+    </>
+  );
+}
+
+/** Телефон: строка с логотипом, панель открывается слева. */
+export function MobileBar() {
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState(false);
+  const [help, setHelp] = useState(false);
+  return (
+    <div className="mb-4 flex items-center justify-between md:hidden">
+      <BrandLink />
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Открыть меню"
+        className="flex size-10 items-center justify-center rounded-[10px] bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <Menu className="size-4.5" strokeWidth={1.5} aria-hidden />
+      </button>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent side="left" className="w-72 gap-0 p-3">
+          <SheetHeader className="sr-only">
+            <SheetTitle>Меню</SheetTitle>
+            <SheetDescription>Разделы, история и команда</SheetDescription>
+          </SheetHeader>
+          <SidebarBody
+            onNavigate={() => setOpen(false)}
+            onSearch={() => {
+              setOpen(false);
+              setSearch(true);
+            }}
+            onHelp={() => {
+              setOpen(false);
+              setHelp(true);
+            }}
+          />
+        </SheetContent>
+      </Sheet>
+      <SearchDialog open={search} onOpenChange={setSearch} />
+      <HelpDialog open={help} onOpenChange={setHelp} />
+    </div>
+  );
+}
+
+function useSearchShortcut(setSearch: (f: (open: boolean) => boolean) => void) {
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearch((open) => !open);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [setSearch]);
+}
+
+function BrandLink({ collapsed = false }: { collapsed?: boolean }) {
+  return (
+    <Link
+      href="/"
+      className="flex min-w-0 items-center gap-2.5 rounded-lg px-1 text-[15px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-lg ring-1 ring-border">
+        <Logo className="size-5" />
+      </span>
+      {!collapsed && "Suhbat2DB"}
+    </Link>
+  );
+}
+
+function SidebarBody({
+  collapsed = false,
+  onToggle,
+  onNavigate,
+  onSearch,
+  onHelp,
+}: {
+  collapsed?: boolean;
+  onToggle?: () => void;
+  onNavigate?: () => void;
+  onSearch: () => void;
+  onHelp: () => void;
+}) {
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div
+        className={cn(
+          "mb-5 flex items-center gap-2 pt-1",
+          collapsed ? "flex-col" : "justify-between",
+        )}
+      >
+        <BrandLink collapsed={collapsed} />
+        {onToggle && (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-label={collapsed ? "Развернуть панель" : "Свернуть панель"}
+            className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="size-4" strokeWidth={1.5} aria-hidden />
+            ) : (
+              <PanelLeftClose
+                className="size-4"
+                strokeWidth={1.5}
+                aria-hidden
+              />
+            )}
+          </button>
+        )}
+      </div>
+
+      <Suspense
+        fallback={
+          <Nav pathname={null} collapsed={collapsed} onSearch={onSearch} />
+        }
+      >
+        <PathAware>
+          {(pathname) => (
+            <Nav
+              pathname={pathname}
+              collapsed={collapsed}
+              onNavigate={onNavigate}
+              onSearch={onSearch}
+            />
+          )}
+        </PathAware>
+      </Suspense>
+
+      <div className="mt-3 flex flex-col gap-0.5">
+        <button
+          type="button"
+          onClick={onHelp}
+          className={itemClass}
+          title={collapsed ? "Справка" : undefined}
+        >
+          <CircleHelp
+            className="size-4 shrink-0"
+            strokeWidth={1.5}
+            aria-hidden
+          />
+          {collapsed ? <span className="sr-only">Справка</span> : "Справка"}
+        </button>
+        <SettingsMenu collapsed={collapsed} />
+      </div>
+    </div>
+  );
+}
+
+function PathAware({
   children,
 }: {
   children: (pathname: string | null) => React.ReactNode;
@@ -46,147 +322,378 @@ function CurrentPath({
   return children(usePathname());
 }
 
-export function AppSidebar() {
-  const { setOpenMobile } = useSidebar();
-  const close = () => setOpenMobile(false);
-  const menus = (pathname: string | null) => (
+function NavItem({
+  icon: Icon,
+  label,
+  collapsed,
+  href,
+  onClick,
+  active,
+  extra,
+}: {
+  icon: LucideIcon;
+  label: string;
+  collapsed: boolean;
+  href?: string;
+  onClick?: () => void;
+  active?: boolean;
+  extra?: React.ReactNode;
+}) {
+  const body = (
     <>
-      <NavMain pathname={pathname} onNavigate={close} />
-      <NavSessions pathname={pathname} onNavigate={close} />
+      <Icon className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
+      {collapsed ? <span className="sr-only">{label}</span> : label}
+      {!collapsed && extra}
+      {active && <ActivePill />}
     </>
   );
-
+  const className = cn(
+    itemClass,
+    "relative isolate",
+    active && "text-foreground",
+  );
+  const title = collapsed ? label : undefined;
   return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
-              <Link href="/" onClick={close}>
-                <Logo />
-                <span className="grid flex-1 text-left leading-tight">
-                  <span className="truncate font-semibold">Suhbat2DB</span>
-                  <span className="truncate text-xs text-muted-foreground">
-                    Диалоговый анализ данных
-                  </span>
-                </span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-
-      <SidebarContent>
-        <Suspense fallback={menus(null)}>
-          <CurrentPath>{menus}</CurrentPath>
-        </Suspense>
-      </SidebarContent>
-
-      <SidebarFooter>
-        <ReadOnlyCard />
-        <NavUser />
-      </SidebarFooter>
-      <SidebarRail />
-    </Sidebar>
+    <motion.div variants={NAV_ITEM}>
+      {href ? (
+        <Link
+          href={href}
+          onClick={onClick}
+          aria-current={active ? "page" : undefined}
+          className={className}
+          title={title}
+        >
+          {body}
+        </Link>
+      ) : (
+        <button
+          type="button"
+          onClick={onClick}
+          className={className}
+          title={title}
+        >
+          {body}
+        </button>
+      )}
+    </motion.div>
   );
 }
 
-/** Напоминание о модели безопасности; в свёрнутой панели скрыто. */
-function ReadOnlyCard() {
-  return (
-    <div className="rounded-lg border bg-background/60 p-3 text-xs group-data-[collapsible=icon]:hidden">
-      <p className="flex items-center gap-1.5 font-medium">
-        <ShieldCheck className="size-3.5 text-brand-text" aria-hidden />
-        Только чтение
-      </p>
-      <p className="mt-1 text-muted-foreground">
-        Агент выполняет только SELECT в транзакции READ ONLY.
-      </p>
-      <p className="mt-1.5 flex items-center gap-1.5 text-brand-text">
-        <span aria-hidden className="size-1.5 rounded-full bg-primary" />5
-        уровней проверки SQL
-      </p>
-    </div>
-  );
-}
-
-function NavMain({
+function Nav({
   pathname,
+  collapsed,
   onNavigate,
+  onSearch,
 }: {
   pathname: string | null;
-  onNavigate: () => void;
+  collapsed: boolean;
+  onNavigate?: () => void;
+  onSearch: () => void;
 }) {
+  const assistant = isAssistant(pathname);
+  const search = (
+    <NavItem
+      icon={Search}
+      label="Поиск"
+      collapsed={collapsed}
+      onClick={onSearch}
+      extra={<Kbd className="ml-auto">⌘K</Kbd>}
+    />
+  );
   return (
-    <SidebarGroup>
-      <SidebarGroupLabel>Навигация</SidebarGroupLabel>
-      <SidebarGroupContent>
-        <SidebarMenu>
-          {NAV.map((item) => {
-            const active =
-              item.href === "/" || item.href === "/chat"
-                ? pathname === item.href
-                : Boolean(pathname?.startsWith(item.href));
-            return (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={active}
-                  tooltip={item.label}
-                >
-                  <Link href={item.href} onClick={onNavigate}>
-                    <item.icon aria-hidden />
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            );
-          })}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+    <>
+      <nav aria-label="Разделы">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={assistant ? "assistant" : "sections"}
+            className="flex flex-col gap-0.5"
+            initial="hidden"
+            animate="shown"
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            variants={{
+              hidden: {},
+              shown: { transition: { staggerChildren: STAGGER.nav } },
+            }}
+          >
+            {assistant ? (
+              <>
+                <NavItem
+                  icon={ArrowLeft}
+                  label="Назад"
+                  href="/"
+                  collapsed={collapsed}
+                  onClick={onNavigate}
+                />
+                <NavItem
+                  icon={SquarePen}
+                  label="Новый чат"
+                  href="/chat"
+                  collapsed={collapsed}
+                  onClick={onNavigate}
+                  active={pathname === "/chat"}
+                />
+                {search}
+              </>
+            ) : (
+              <>
+                {search}
+                <motion.div
+                  variants={NAV_ITEM}
+                  aria-hidden
+                  className="my-2 h-px bg-border"
+                />
+                <Sections
+                  pathname={pathname}
+                  collapsed={collapsed}
+                  onNavigate={onNavigate}
+                />
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </nav>
+      <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
+        {assistant && !collapsed && (
+          <History pathname={pathname} onNavigate={onNavigate} />
+        )}
+      </div>
+      {!assistant && !collapsed && <TeamCard onNavigate={onNavigate} />}
+    </>
   );
 }
 
-function NavSessions({
+function Sections({
+  pathname,
+  collapsed,
+  onNavigate,
+}: {
+  pathname: string | null;
+  collapsed: boolean;
+  onNavigate?: () => void;
+}) {
+  return SECTIONS.map((s) => {
+    const active = pathname !== null && s.match(pathname);
+    return (
+      <motion.div key={s.href} variants={NAV_ITEM}>
+        <Link
+          href={s.href}
+          onClick={onNavigate}
+          aria-current={active ? "page" : undefined}
+          title={collapsed ? s.label : undefined}
+          className={cn(
+            itemClass,
+            "relative isolate",
+            active && "text-foreground",
+          )}
+        >
+          <s.icon className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
+          {collapsed ? <span className="sr-only">{s.label}</span> : s.label}
+          {active && <ActivePill />}
+        </Link>
+      </motion.div>
+    );
+  });
+}
+
+type Group = "Избранное" | "Сегодня" | "Вчера" | "Последние 7 дней" | "Ранее";
+
+function dayGroup(iso: string): Group {
+  const d = new Date(iso).getTime();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const day = 86_400_000;
+  if (d >= today.getTime()) return "Сегодня";
+  if (d >= today.getTime() - day) return "Вчера";
+  if (d >= today.getTime() - 7 * day) return "Последние 7 дней";
+  return "Ранее";
+}
+
+/** История диалогов: сначала избранное, дальше по дням, как в ленте ассистента. */
+function History({
   pathname,
   onNavigate,
 }: {
   pathname: string | null;
-  onNavigate: () => void;
+  onNavigate?: () => void;
 }) {
   const sessions = useSessions();
+  const list = sessions.data?.slice(0, 30) ?? [];
+  if (!list.length) return null;
+  // избранное всегда наверху, даже если закреплённых больше 30 дней
+  const groups = new Map<Group, Session[]>();
+  const pinned = sessions.data?.filter((s) => s.pinned) ?? [];
+  if (pinned.length) groups.set("Избранное", pinned);
+  for (const s of list) {
+    if (s.pinned) continue;
+    const g = dayGroup(s.created_at);
+    groups.set(g, [...(groups.get(g) ?? []), s]);
+  }
   return (
-    <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Диалоги</SidebarGroupLabel>
-      <SidebarGroupContent>
-        <SidebarMenu>
-          {sessions.isPending &&
-            Array.from({ length: 4 }, (_, i) => (
-              <SidebarMenuItem key={i}>
-                <SidebarMenuSkeleton />
-              </SidebarMenuItem>
+    <motion.section
+      aria-label="История диалогов"
+      className="flex flex-col gap-3"
+      initial="hidden"
+      animate="shown"
+      variants={{
+        hidden: {},
+        shown: { transition: { staggerChildren: STAGGER.cards } },
+      }}
+    >
+      {[...groups].map(([title, items]) => (
+        <motion.div key={title} variants={NAV_ITEM}>
+          <p className="mb-1 px-3 text-xs text-muted-foreground">{title}</p>
+          <ul className="flex flex-col gap-0.5">
+            {items.map((s) => (
+              <SessionItem
+                key={s.id}
+                session={s}
+                active={pathname === `/chat/${s.id}`}
+                onNavigate={onNavigate}
+              />
             ))}
-          {sessions.data?.length === 0 && (
-            <li className="px-2 py-1.5 text-xs text-muted-foreground">
-              Пока нет диалогов
-            </li>
-          )}
-          {sessions.data?.slice(0, 30).map((session) => {
-            const href = `/chat/${session.id}`;
-            return (
-              <SidebarMenuItem key={session.id}>
-                <SidebarMenuButton asChild isActive={pathname === href}>
-                  <Link href={href} onClick={onNavigate} title={session.title}>
-                    <MessageSquare aria-hidden />
-                    <span>{session.title}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            );
-          })}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+          </ul>
+        </motion.div>
+      ))}
+    </motion.section>
+  );
+}
+
+/** Команда видна всем; у администратора БД — меню управления составом. */
+function TeamCard({ onNavigate }: { onNavigate?: () => void }) {
+  const team = useTeam();
+  const me = useMe();
+  const isAdmin = me.data?.role === "admin";
+  const members = team.data ?? [];
+  if (!members.length) return null;
+
+  return (
+    <section
+      aria-labelledby="sidebar-team"
+      className="mb-2 rounded-xl p-3 ring-1 ring-border"
+    >
+      <div className="mb-2 flex items-center justify-between">
+        <h2 id="sidebar-team" className="text-[13px] font-semibold">
+          Команда
+        </h2>
+        {isAdmin && (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="Настроить команду"
+              className="flex size-6 items-center justify-center rounded-md text-muted-foreground ring-1 ring-border transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <MoreHorizontal className="size-3.5" aria-hidden />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="right" align="start" className="w-56">
+              <DropdownMenuItem asChild>
+                <Link href="/team?manage=1" onClick={onNavigate}>
+                  <Users aria-hidden />
+                  Управлять командой
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/team?manage=1&add=1" onClick={onNavigate}>
+                  <SquarePen aria-hidden />
+                  Добавить сотрудника
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      </div>
+      <ul className="flex flex-col gap-2">
+        {members.slice(0, 4).map((m) => (
+          <li key={m.id} className="flex min-w-0 items-center gap-2">
+            <span
+              aria-hidden
+              className={cn(
+                "flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-semibold",
+                m.role === "admin" && "bg-primary text-primary-foreground",
+              )}
+            >
+              {initials(m)}
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-xs font-medium">
+                {m.full_name ?? m.email}
+              </span>
+              <span className="block truncate text-[11px] text-muted-foreground">
+                {m.position ?? ROLE_LABEL[m.role]}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/team"
+        onClick={onNavigate}
+        className="mt-2 block rounded text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        Вся команда · {members.length}
+      </Link>
+    </section>
+  );
+}
+
+function SettingsMenu({ collapsed }: { collapsed: boolean }) {
+  const me = useMe();
+  const { theme, setTheme } = useTheme();
+  const client = useQueryClient();
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    client.clear();
+    // полная загрузка, а не router.refresh(): сбрасывает кэш запросов и маршрутов,
+    // сохранённых в <Activity>, — данные прошлого пользователя не остаются в памяти
+    window.location.replace("/login");
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        className={itemClass}
+        title={collapsed ? "Настройки" : undefined}
+      >
+        <Settings className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
+        {collapsed ? <span className="sr-only">Настройки</span> : "Настройки"}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent side="right" align="end" className="w-64">
+        {me.data && (
+          <DropdownMenuLabel className="font-normal">
+            <span className="block truncate text-sm font-semibold">
+              {me.data.full_name ?? me.data.email}
+            </span>
+            {me.data.full_name && (
+              <span className="block truncate text-xs text-muted-foreground">
+                {me.data.email}
+              </span>
+            )}
+            <span className="mt-1 block text-xs text-muted-foreground">
+              {/* должность точнее роли; роль — если должность не указана */}
+              {me.data.position ?? ROLE_LABEL[me.data.role]}
+            </span>
+          </DropdownMenuLabel>
+        )}
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-xs text-muted-foreground">
+          Тема оформления
+        </DropdownMenuLabel>
+        <DropdownMenuRadioGroup
+          value={theme}
+          onValueChange={(v) => toggleThemeWithWipe(v, setTheme)}
+        >
+          {THEMES.map((t) => (
+            <DropdownMenuRadioItem key={t.value} value={t.value}>
+              <t.icon aria-hidden />
+              {t.label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => void logout()}>
+          <LogOut aria-hidden />
+          Выйти
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

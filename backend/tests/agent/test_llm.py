@@ -2,14 +2,21 @@ import pytest
 from pydantic import SecretStr
 
 from app.agent.factory import create_agent, has_llm_key, make_embedder
-from app.agent.llm import LangChainLLM, supports_temperature
+from app.agent.llm import LangChainLLM, supports_temperature, text_of
 from app.agent.prompts import Prompt, PromptRegistry
 from app.agent.retrieval.embeddings import HashEmbedder, OpenAIEmbedder
 from app.core.config import Settings, get_settings
 
+# Значения по умолчанию из кода: `make test-backend` подгружает .env разработчика,
+# и LLM_PRIMARY_PROVIDER, модели или AGENT_MODE оттуда не должны менять ожидания тестов.
+# Из окружения берутся только обязательные поля без умолчаний (БД, Qdrant, секреты).
+DEFAULTS = {
+    name: field.default for name, field in Settings.model_fields.items() if not field.is_required()
+}
+
 
 def settings(**update: object) -> Settings:
-    return get_settings().model_copy(update=update)
+    return get_settings().model_copy(update=DEFAULTS | update)
 
 
 def test_providers_and_models() -> None:
@@ -24,7 +31,7 @@ def test_providers_and_models() -> None:
         settings(openai_api_key=SecretStr("sk-a"), anthropic_api_key=SecretStr("sk-b"))
     )
     assert both.providers == ["openai", "anthropic"]
-    assert both._model_id("anthropic", "explain") == "claude-haiku-4-5"
+    assert both._model_id("anthropic", "explain") == "claude-haiku-5-5"
     assert both._chat("anthropic", "explain") is not None
 
 
@@ -79,3 +86,19 @@ def test_prompts_local_and_langfuse(monkeypatch: pytest.MonkeyPatch) -> None:
     prompt: Prompt = registry.get("guard")
     assert prompt.compile(today="x") == "Версия из Langfuse x"
     assert "langfuse_prompt" in prompt.metadata()
+
+
+def test_current_claude_models() -> None:
+    llm = LangChainLLM(settings(openai_api_key=None, anthropic_api_key=SecretStr("sk-ant-test")))
+    chat = llm._chat("anthropic", "guard")
+    # temperature убран из API новых Claude, а рассуждению нужен запас токенов
+    assert chat.temperature is None  # type: ignore[attr-defined]
+    assert chat.max_tokens >= 16_000  # type: ignore[attr-defined]
+    assert not supports_temperature("claude-opus-5-5")
+    assert supports_temperature("claude-haiku-4-5")
+
+
+def test_text_of_skips_thinking_blocks() -> None:
+    assert text_of("готово") == "готово"
+    blocks = [{"type": "thinking", "thinking": ""}, {"type": "text", "text": "Алматы"}]
+    assert text_of(blocks) == "Алматы"

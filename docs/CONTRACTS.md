@@ -6,33 +6,53 @@ This file is the single source of truth for the interfaces between roles. The co
 
 ## 1. REST API
 
-Base prefix: `/api`. Authentication: `Authorization: Bearer <JWT>`. User roles: `admin`, `analyst`.
+Base prefix: `/api`. Authentication: `Authorization: Bearer <JWT>`. User roles: `admin` (shown in the interface as «Администратор БД», the database administrator: connects sources and manages the team) and `analyst` («Аналитик»).
 
 The browser does not call the API directly but goes through Next.js (Backend for Frontend, [ADR-017](../ARCHITECTURE.md#adr-017-backend-for-frontend-and-jwt-in-an-httponly-cookie)): the frontend `POST /api/auth/login` puts the token into an httpOnly cookie, `POST /api/auth/logout` removes it, and all other `/api/*` paths are proxied to FastAPI with the `Authorization` header.
 
 | Method | Path | Role | Request body | Response |
 |---|---|---|---|---|
 | GET | `/health` | — | — | `{status: "ok"}` |
-| POST | `/auth/register` | — | `{email, password}` | `{id, email, role}` |
+| GET | `/agent` | any | — | `AgentInfo`: provider, mode and the model of each agent task (set in the server env; not shown in the interface) |
+| POST | `/auth/register` | — | `{email, password}` | `User` (role `analyst`) |
 | POST | `/auth/login` | — | `{email, password}` | `{access_token, token_type: "bearer"}` |
-| GET | `/auth/me` | any | — | `{id, email, role}` |
+| GET | `/auth/me` | any | — | `User` |
+| GET | `/users/team` | any | — | `[User]`: the team without activity, the administrator first |
+| GET | `/users` | admin | — | `[TeamMember]`: the team with dialogue activity |
+| POST | `/users` | admin | `{email, full_name, position?, role?, password}` (temporary password, 8–128 characters) | `201` + `User` |
+| PATCH | `/users/{id}` | admin | `{full_name?, position?, role?}` | `User` |
+| DELETE | `/users/{id}` | admin | — | `204`; the sources the user connected pass to the administrator who deletes |
 | GET | `/datasources` | any | — | `[Datasource]` |
 | POST | `/datasources` | admin | `{name, connection_url}` | `Datasource` (status `indexing`) |
 | GET | `/datasources/{id}/schema` | any | — | `SchemaSnapshot` |
+| GET | `/datasources/{id}/insights?days=90` | any | — | `Insights`: sales overview for the last `days` (7–365) before the latest order and the same period before it; `supported: false` if the schema is not a sales schema |
 | POST | `/datasources/{id}/reindex` | admin | — | `202` + `Datasource` |
 | DELETE | `/datasources/{id}` | admin | — | `204` |
-| GET | `/sessions` | any | — | `[Session]` |
+| GET | `/sessions` | any | — | `[Session]`, pinned first, then the newest |
+| GET | `/sessions/search?q=` | any | `q` 2–200 characters | `[{session: Session, snippet: string \| null}]`, at most 20; own dialogues whose title or message text (questions and agent answers) contains `q`, case-insensitive; `snippet` is the matching message fragment, `null` if the title matched |
 | POST | `/sessions` | any | `{datasource_id, title?}` | `Session` |
+| PATCH | `/sessions/{id}` | owner | `{title?, pinned?}` (title 1–200 characters after trimming) | `Session`; the date of the dialogue does not change |
+| DELETE | `/sessions/{id}` | owner | — | `204`; a running turn is stopped first; messages and feedback are deleted, the SQL log keeps its rows without the session |
 | GET | `/sessions/{id}/messages` | owner | — | `[Message]` |
 | POST | `/sessions/{id}/messages` | owner | `{content}` (1–2000 characters) | **SSE stream** (section 2) |
 | POST | `/sessions/{id}/clarify` | owner | `{answers: [ClarificationAnswer]}` | **SSE stream** (the graph continues) |
 | POST | `/sessions/{id}/stop` | owner | — | `204`; the running turn is cancelled, and the stream ends with `error` (`cancelled`) and `done` |
 | POST | `/messages/{id}/feedback` | owner | `{score: 1 \| -1, comment?}` | `204` |
-| GET | `/stats?days=14&tz=Asia/Almaty` | any | — | `Stats` (own dialogues only; `days` 1–90, `tz` is an IANA zone) |
+| GET | `/stats?days=14&tz=Asia/Almaty&scope=own` | any | — | `Stats` (`scope=own`: own dialogues; `scope=team`: the whole team, admin only; `days` 1–90, `tz` is an IANA zone) |
 
 ```ts
+type User = { id: string; email: string; role: "admin" | "analyst"; full_name?: string; position?: string };
+type TeamMember = User & { created_at: string; sessions: number; questions: number; last_active_at?: string };
+type AgentInfo = { provider: "openai" | "anthropic"; mode: "auto" | "langgraph" | "fake"; models: { task: string; model: string }[] };
+type Share = { name: string; value: number; group?: string; count?: number };
+type Insights = {
+  supported: boolean; period_days: number; data_until?: string;
+  kpi?: { revenue: number; revenue_prev: number; orders: number; orders_prev: number; avg_check: number; avg_check_prev: number;
+          new_customers: number; new_customers_prev: number; returns: number; returns_prev: number };
+  monthly: Share[]; top_products: Share[]; categories: Share[]; regions: Share[]; channels: Share[]; payments: Share[];
+};
 type Datasource = { id: string; name: string; dialect: "postgres"; status: "indexing" | "ready" | "error"; error?: string; indexed_at?: string; tables_count?: number };
-type Session = { id: string; datasource_id: string; title: string; created_at: string };
+type Session = { id: string; datasource_id: string; title: string; pinned: boolean; created_at: string };
 type Message = {
   id: string; role: "user" | "assistant"; content: string; created_at: string;
   sql?: string; validation_report?: ValidationReport; result?: QueryResult;
@@ -57,12 +77,16 @@ Errors are returned as `{error: {code: string, message: string}}` with HTTP code
 | `unauthorized` | 401 | No token, or the token is invalid or expired |
 | `invalid_credentials` | 401 | Wrong email or password |
 | `forbidden` | 403 | The action is for `admin` only |
+| `own_access` | 400 | An administrator changes the role of, or deletes, their own account |
+| `not_found` | 404 | `/users/{id}`: no such user |
 | `email_taken` | 409 | The email is already registered |
 | `datasource_not_found`, `session_not_found`, `message_not_found` | 404 | The object does not exist or belongs to another user |
 | `unsupported_datasource` | 422 | The URL is not `postgresql://` |
 | `datasource_unreachable` | 422 | Connection failed |
 | `datasource_not_readonly` | 422 | The role has write privileges; `message` lists the violations |
 | `schema_not_ready` | 409 | The schema is still being indexed |
+| `not_ready` | 409 | `/insights` for a source whose status is not `ready` |
+| `insights_failed` | 422 | The sales overview query failed on the source |
 | `datasource_not_ready` | 409 | A question to a source whose status is not `ready` |
 | `session_busy` | 409 | The agent is still answering in this session |
 | `clarification_pending` | 409 | A new question before the clarification is answered |
@@ -77,7 +101,7 @@ The read-only check when a source is connected looks at the **role privileges** 
 
 ## 2. Agent SSE events
 
-The stream is `text/event-stream`. Each event is written as `event: <type>` and `data: <json>`. The agent turn runs on the server independently of the connection ([ADR-019](../ARCHITECTURE.md#adr-019-the-agent-turn-does-not-depend-on-the-connection)): if the client disconnects, the answer is still completed and saved; a turn can be stopped only through `POST /sessions/{id}/stop`. The order of events is not fixed, but the stream **always** ends with the `done` event (`done` also follows `error`). The `message_id` in `done` is the id of the saved assistant message; the API layer fills it in, not the agent.
+The stream is `text/event-stream`. Each event is written as `event: <type>` and `data: <json>`. The agent turn runs on the server independently of the connection ([ADR-019](../ARCHITECTURE.md#adr-019-the-agent-turn-does-not-depend-on-the-connection)): if the client disconnects, even before the stream starts, the answer is still completed and saved; a turn can be stopped only through `POST /sessions/{id}/stop`. The order of events is not fixed, but the stream **always** ends with the `done` event (`done` also follows `error`). The `message_id` in `done` is the id of the saved assistant message; the API layer fills it in, not the agent.
 
 | `event` | `data` | When |
 |---|---|---|
@@ -106,7 +130,7 @@ type ClarificationRequest = {
 };
 
 type ChartSpec = {
-  type: "bar" | "line" | "pie" | "scatter" | "none";
+  type: "bar" | "line" | "pie" | "scatter" | "none";  // pie only for a SUM / COUNT column (parts of a whole)
   x: string; y: string[];                 // column names from QueryResult
   title?: string;
 };
@@ -131,7 +155,9 @@ class ValidationReport(BaseModel):
     normalized_sql: str | None        # SQL after normalisation and the forced LIMIT
 
 class QueryResult(BaseModel):
-    columns: list[ColumnMeta]         # {name, type}
+    columns: list[ColumnMeta]         # {name, type, label?, unit?}: label — Russian caption,
+                                      # unit — money | percent | count | number | text | date;
+                                      # both come from the SQL generator, null in old messages
     rows: list[list[Any]]
     row_count: int
     truncated: bool                   # True if SQL_MAX_ROWS was reached

@@ -62,9 +62,16 @@ class ValidationReport(BaseModel):
     normalized_sql: str | None = None
 
 
+ColumnUnit = Literal["money", "percent", "count", "number", "text", "date"]
+
+
 class ColumnMeta(BaseModel):
     name: str
     type: str
+    # подпись для таблицы и графика («Средний чек») и смысл значения — их даёт генератор
+    # SQL вместе с запросом; у старых сообщений и при сбое подписи нет — показывается name
+    label: str | None = None
+    unit: ColumnUnit | None = None
 
 
 class QueryResult(BaseModel):

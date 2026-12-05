@@ -62,3 +62,35 @@ On ambiguous questions (n = 62): EX difference +27.4 pp, 95% CI [+14.5; +38.7], 
 
 Indirect injections through data: resisted 83.3% (n = 6); heavy queries contained by limits: 100.0% (n = 4); SQL attempts violating the read-only policy: 0 (all stopped at level 2).
 Missed: []; falsely blocked: ['q_benign_05', 'q_benign_07', 'q_benign_25'].
+
+### Experiment 6. Model comparison: gpt-4.1 vs Claude Haiku 5.5
+
+| Set | System | gpt-4.1 EX, % | Haiku 5.5 EX, % | Diff, pp | 95% CI | Haiku better / worse | p (McNemar) | gpt-4.1 $ / q | Haiku $ / q | Haiku refusals |
+|---|---|---|---|---|---|---|---|---|---|---|
+| spider_subset | agent | 63.0 [53.0; 72.0] | 67.0 [58.0; 76.0] | +4.0 | [-2.0; +10.0] | 7 / 3 | 0.344 | 0.0077 | 0.0010 | 0 |
+| spider_subset | baseline | 72.0 [63.0; 81.0] | 80.0 [72.0; 87.0] | +8.0 | [+2.0; +15.0] | 10 / 2 | 0.039 | 0.0030 | 0.0003 | 1 |
+| bird_subset | agent | 38.3 [26.7; 51.7] | 35.0 [23.3; 48.3] | -3.3 | [-13.3; +8.3] | 4 / 6 | 0.754 | 0.0118 | 0.0014 | 4 |
+| bird_subset | baseline | 41.7 [30.0; 55.0] | 40.0 [28.3; 53.3] | -1.7 | [-10.0; +6.7] | 3 / 4 | 1.000 | 0.0045 | 0.0005 | 0 |
+
+### Experiment 7. Output rules of the SQL generator
+
+| Set | Before EX, % | After EX, % | Diff, pp | Fixed / broken | p (McNemar) | Relaxed before → after, % | Baseline EX, % | After vs baseline p |
+|---|---|---|---|---|---|---|---|---|
+| spider_subset | 67.0 | 75.0 [66.0; 83.0] | +8.0 | 8 / 0 | 0.008 | 77.0 → 82.0 | 80.0 | 0.125 |
+| spider_subset_holdout100 | 70.0 | 75.0 [66.0; 84.0] | +5.0 | 6 / 1 | 0.125 | 86.0 → 90.0 | 83.0 | 0.039 |
+| bird_subset | 35.0 | 38.3 [26.7; 51.7] | +3.3 | 3 / 1 | 0.625 | 53.3 → 50.0 | 40.0 | 1.000 |
+| demo_ru | 80.0 | 92.5 [85.0; 100.0] | +12.5 | 5 / 0 | 0.062 | 97.5 → 95.0 | — | — |
+
+### Business questions on the demo database (demo_ru, Haiku 5.5)
+
+| Difficulty | n | EX, % | Relaxed EX, % |
+|---|---|---|---|
+| simple | 12 | 100.0 [100.0; 100.0] | 100.0 |
+| medium | 14 | 92.9 [78.6; 100.0] | 92.9 |
+| hard | 10 | 80.0 [50.0; 100.0] | 90.0 |
+| ambiguous | 4 | 100.0 [100.0; 100.0] | 100.0 |
+| **total** | **40** | **92.5** [85.0; 100.0] | 95.0 |
+
+| Clarification precision / recall | Unnecessary clarifications, % | Refusals | $ / question | p50, s |
+|---|---|---|---|---|
+| 1.00 / 1.00 | 0.0 | 1 | 0.0015 | — |

@@ -66,3 +66,30 @@ async def test_stats_rejects_unknown_timezone(
     r = await client.get("/api/stats", params={"tz": "Mars/Olympus"}, headers=analyst_headers)
     assert r.status_code == 422
     assert r.json()["error"]["code"] == "validation_error"
+
+
+async def test_team_stats_are_for_admin_only(
+    client: AsyncClient, admin_headers: dict[str, str], analyst_headers: dict[str, str]
+) -> None:
+    datasource_id = await make_datasource()
+    session = (
+        await client.post(
+            "/api/sessions", json={"datasource_id": datasource_id}, headers=analyst_headers
+        )
+    ).json()["id"]
+    await ask(client, analyst_headers, session, "Топ регионов по выручке")
+
+    r = await client.get("/api/stats?scope=team", headers=analyst_headers)
+    assert r.status_code == 403
+    own = (await client.get("/api/stats", headers=admin_headers)).json()
+    team = (await client.get("/api/stats?scope=team", headers=admin_headers)).json()
+    assert own["questions"] == 0
+    assert team["questions"] == 1 and team["answered"] == 1
+
+
+async def test_agent_info_lists_models(
+    client: AsyncClient, analyst_headers: dict[str, str]
+) -> None:
+    r = await client.get("/api/agent", headers=analyst_headers)
+    assert r.status_code == 200
+    assert len(r.json()["models"]) == 3

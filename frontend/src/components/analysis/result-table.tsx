@@ -26,10 +26,11 @@ import {
   COLUMNS,
   countOf,
   ROWS,
-  formatCell,
+  columnTitle,
   formatDuration,
   formatNumber,
-  isNumericType,
+  formatValue,
+  isNumericColumn,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -56,7 +57,7 @@ export function ResultTable({
 
   const rows = useMemo(() => {
     if (!sort) return result.rows;
-    const numeric = isNumericType(result.columns[sort.column].type);
+    const numeric = isNumericColumn(result.columns[sort.column]);
     const sorted = [...result.rows].sort((a, b) =>
       compare(a[sort.column], b[sort.column], numeric),
     );
@@ -124,7 +125,7 @@ export function ResultTable({
           <TableHeader className="sticky top-0 z-10 bg-background">
             <TableRow>
               {result.columns.map((c, i) => {
-                const numeric = isNumericType(c.type);
+                const numeric = isNumericColumn(c);
                 const active = sort?.column === i;
                 const Icon = !active
                   ? ArrowUpDown
@@ -150,9 +151,9 @@ export function ResultTable({
                         "inline-flex items-center gap-1 rounded-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
                         numeric && "flex-row-reverse",
                       )}
-                      title={c.type}
+                      title={c.label ? `${c.name} · ${c.type}` : c.type}
                     >
-                      {c.name}
+                      {columnTitle(c)}
                       <Icon
                         className={cn(
                           "size-3",
@@ -170,17 +171,17 @@ export function ResultTable({
             {visible.map((row, r) => (
               <TableRow key={current * PAGE_SIZE + r}>
                 {row.map((value, i) => {
-                  const type = result.columns[i].type;
+                  const column = result.columns[i];
                   return (
                     <TableCell
                       key={i}
                       className={cn(
                         "max-w-72 truncate",
-                        isNumericType(type) && "tabular text-right",
+                        isNumericColumn(column) && "tabular text-right",
                         value === null && "text-muted-foreground",
                       )}
                     >
-                      {formatCell(value, type)}
+                      {formatValue(value, column)}
                     </TableCell>
                   );
                 })}
