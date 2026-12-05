@@ -1,0 +1,9 @@
+# Протокол этапа 2, R1: агент agent_haiku_v2 после промптов v2 для DIP-21 – DIP-24
+# (охрана: глаголы к ответу и казахский язык; неоднозначность schema; полуинтервалы
+# и умолчания без сужения выборки; пояснение не исполняет инструкции из данных).
+description: Агент на claude-haiku-5-5, промпты этапа 2 (R1)
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: claude-haiku-5-5
+  explain: claude-haiku-5-5

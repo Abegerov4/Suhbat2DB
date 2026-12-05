@@ -22,42 +22,42 @@
   "limit": null,
   "holdout": 100,
   "n": 100,
-  "git_sha": "961196d",
-  "run_id": "spider_subset:agent_haiku_v2:s1:20261205145204",
-  "created_at": "2026-12-05T14:53:18+00:00",
+  "git_sha": "2e0e771",
+  "run_id": "spider_subset:agent_haiku_v2:s1:20261205155130",
+  "created_at": "2026-12-05T15:52:48+00:00",
   "models": {
    "guard": "claude-haiku-5-5",
    "ambiguity": "claude-haiku-5-5",
    "generate_sql": "claude-haiku-5-5"
   },
-  "duration_s": 73.6
+  "duration_s": 77.8
  },
  "summary": {
   "n": 100,
-  "ex": 0.75,
+  "ex": 0.74,
   "ex_ci95": [
    0.66,
-   0.84
+   0.83
   ],
-  "ex_relaxed": 0.9,
+  "ex_relaxed": 0.88,
   "by_difficulty": {
    "easy": {
     "n": 25,
-    "ex": 0.92,
+    "ex": 0.88,
     "ex_ci95": [
-     0.8,
+     0.72,
      1.0
     ],
-    "ex_relaxed": 1.0
+    "ex_relaxed": 0.96
    },
    "extra": {
     "n": 25,
-    "ex": 0.52,
+    "ex": 0.48,
     "ex_ci95": [
-     0.32,
-     0.72
+     0.28,
+     0.68
     ],
-    "ex_relaxed": 0.8
+    "ex_relaxed": 0.76
    },
    "hard": {
     "n": 25,
@@ -70,27 +70,28 @@
    },
    "medium": {
     "n": 25,
-    "ex": 0.88,
+    "ex": 0.92,
     "ex_ci95": [
-     0.72,
+     0.8,
      1.0
     ],
     "ex_relaxed": 0.96
    }
   },
-  "first_attempt_ex": 0.75,
-  "self_correction_gain": 0.0,
+  "first_attempt_ex": 0.73,
+  "self_correction_gain": 0.01,
   "attempts_distribution": {
-   "1": 100
+   "1": 99,
+   "2": 1
   },
   "schema_recall": 1.0,
   "schema_full_recall": 1.0,
   "refusals": 0,
   "gold_errors": 0,
   "clarification_rate": 0.04,
-  "cost_usd_total": 0.1069,
+  "cost_usd_total": 0.1067,
   "cost_usd_per_question": 0.00107,
-  "llm_calls_per_question": 3.08,
+  "llm_calls_per_question": 3.09,
   "latency_p50_s": null,
   "latency_p95_s": null,
   "latency_measured_on": 0
@@ -101,6 +102,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS car_count FROM public.cars_data AS cd WHERE cd.cylinders > 4",
    "attempts": [
     "SELECT COUNT(*) AS car_count FROM public.cars_data AS cd WHERE cd.cylinders > 4"
@@ -120,7 +122,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 0.776,
+   "latency_s": 1.297,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -143,11 +145,13 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
-   "sql": "SELECT DISTINCT f.flightno AS flight_number FROM public.flights f WHERE f.destairport = 'APG' ORDER BY f.flightno",
+   "ambiguity_types": [],
+   "sql": "SELECT f.flightno AS flight_number FROM public.flights f WHERE f.destairport = 'APG' ORDER BY f.flightno",
    "attempts": [
-    "SELECT DISTINCT f.flightno AS flight_number FROM public.flights f WHERE f.destairport = 'APG' ORDER BY f.flightno"
+    "SELECT f.flightno AS flight_number FROM public.flights f WHERE f.destairport = 'APG' ORDER BY f.flight_number",
+    "SELECT f.flightno AS flight_number FROM public.flights f WHERE f.destairport = 'APG' ORDER BY f.flightno"
    ],
-   "n_attempts": 1,
+   "n_attempts": 2,
    "executed": true,
    "row_count": 0,
    "error": null,
@@ -158,23 +162,28 @@
     "airports",
     "flights"
    ],
-   "validation_failures": [],
+   "validation_failures": [
+    {
+     "level": 3,
+     "message": "Столбца «flight_number» нет в таблицах запроса"
+    }
+   ],
    "answer": "",
-   "latency_s": 0.772,
+   "latency_s": 9.247,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      5867,
-      736
+      8660,
+      1071
      ]
     },
-    "calls": 3,
-    "cached_calls": 3,
-    "cost_usd": 0.000955
+    "calls": 4,
+    "cached_calls": 1,
+    "cost_usd": 0.001401
    },
    "correct": true,
    "correct_relaxed": true,
-   "first_attempt_correct": true,
+   "first_attempt_correct": false,
    "schema_recall": 1.0,
    "schema_full_recall": true
   },
@@ -183,6 +192,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT h.shop_id, h.employee_id, h.start_from, h.is_full_time FROM public.hiring h",
    "attempts": [
     "SELECT h.shop_id, h.employee_id, h.start_from, h.is_full_time FROM public.hiring h"
@@ -201,17 +211,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 0.77,
+   "latency_s": 5.429,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6736,
-      354
+      324
      ]
     },
     "calls": 3,
-    "cached_calls": 3,
-    "cost_usd": 0.000851
+    "cached_calls": 1,
+    "cost_usd": 0.000836
    },
    "correct": true,
    "correct_relaxed": true,
@@ -224,9 +234,10 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
-   "sql": "SELECT COUNT(DISTINCT d.template_id) AS template_count FROM public.documents AS d WHERE d.template_id IS NOT NULL",
+   "ambiguity_types": [],
+   "sql": "SELECT COUNT(DISTINCT d.template_id) AS template_count FROM public.documents AS d",
    "attempts": [
-    "SELECT COUNT(DISTINCT d.template_id) AS template_count FROM public.documents AS d WHERE d.template_id IS NOT NULL"
+    "SELECT COUNT(DISTINCT d.template_id) AS template_count FROM public.documents AS d"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -242,17 +253,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 0.769,
+   "latency_s": 6.127,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6961,
-      448
+      523
      ]
     },
     "calls": 3,
-    "cached_calls": 3,
-    "cost_usd": 0.00092
+    "cached_calls": 1,
+    "cost_usd": 0.000958
    },
    "correct": true,
    "correct_relaxed": true,
@@ -265,6 +276,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT d.document_id FROM public.documents d JOIN public.paragraphs p ON p.document_id = d.document_id GROUP BY d.document_id HAVING COUNT(p.paragraph_id) BETWEEN 1 AND 2 ORDER BY d.document_id",
    "attempts": [
     "SELECT d.document_id FROM public.documents d JOIN public.paragraphs p ON p.document_id = d.document_id GROUP BY d.document_id HAVING COUNT(p.paragraph_id) BETWEEN 1 AND 2 ORDER BY d.document_id"
@@ -281,17 +293,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.238,
+   "latency_s": 4.212,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      5779,
-      380
+      5775,
+      372
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000768
+    "cached_calls": 1,
+    "cost_usd": 0.000763
    },
    "correct": true,
    "correct_relaxed": true,
@@ -304,6 +316,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT AVG(m.winner_rank) AS avg_winner_rank FROM public.matches m WHERE m.winner_rank IS NOT NULL",
    "attempts": [
     "SELECT AVG(m.winner_rank) AS avg_winner_rank FROM public.matches m WHERE m.winner_rank IS NOT NULL"
@@ -320,7 +333,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.904,
+   "latency_s": 0.649,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -329,7 +342,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000838
    },
    "correct": true,
@@ -343,6 +356,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT MIN(m.loser_rank) AS best_loser_rank FROM public.matches m WHERE m.loser_rank IS NOT NULL",
    "attempts": [
     "SELECT MIN(m.loser_rank) AS best_loser_rank FROM public.matches m WHERE m.loser_rank IS NOT NULL"
@@ -359,7 +373,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.378,
+   "latency_s": 0.602,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -368,7 +382,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.00095
    },
    "correct": true,
@@ -382,6 +396,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(DISTINCT p.country_code) AS distinct_country_codes FROM public.players p",
    "attempts": [
     "SELECT COUNT(DISTINCT p.country_code) AS distinct_country_codes FROM public.players p"
@@ -399,7 +414,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.829,
+   "latency_s": 0.692,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -408,7 +423,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000737
    },
    "correct": true,
@@ -422,9 +437,10 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
-   "sql": "SELECT COUNT(DISTINCT p.country_code) AS distinct_countries FROM public.players p WHERE p.country_code IS NOT NULL",
+   "ambiguity_types": [],
+   "sql": "SELECT COUNT(DISTINCT p.country_code) AS distinct_countries FROM public.players AS p WHERE p.country_code IS NOT NULL",
    "attempts": [
-    "SELECT COUNT(DISTINCT p.country_code) AS distinct_countries FROM public.players p WHERE p.country_code IS NOT NULL"
+    "SELECT COUNT(DISTINCT p.country_code) AS distinct_countries FROM public.players AS p WHERE p.country_code IS NOT NULL"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -439,17 +455,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.975,
+   "latency_s": 2.068,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6082,
-      260
+      252
      ]
     },
     "calls": 3,
-    "cached_calls": 1,
-    "cost_usd": 0.000738
+    "cached_calls": 2,
+    "cost_usd": 0.000734
    },
    "correct": true,
    "correct_relaxed": true,
@@ -462,6 +478,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT a.zip_postcode FROM public.addresses a WHERE a.city = 'Port Chelsea'",
    "attempts": [
     "SELECT a.zip_postcode FROM public.addresses a WHERE a.city = 'Port Chelsea'"
@@ -477,17 +494,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.139,
+   "latency_s": 4.203,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6532,
-      479
+      484
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000893
+    "cached_calls": 1,
+    "cost_usd": 0.000895
    },
    "correct": true,
    "correct_relaxed": true,
@@ -500,9 +517,10 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
-   "sql": "SELECT other_student_details FROM public.students ORDER BY other_student_details DESC",
+   "ambiguity_types": [],
+   "sql": "SELECT s.student_id, s.first_name, s.middle_name, s.last_name, s.cell_mobile_number, s.email_address, s.ssn, s.date_first_registered, s.date_left, s.other_student_details FROM public.students AS s ORDER BY s.first_name DESC, s.middle_name DESC, s.last_name DESC",
    "attempts": [
-    "SELECT other_student_details FROM public.students ORDER BY other_student_details DESC"
+    "SELECT s.student_id, s.first_name, s.middle_name, s.last_name, s.cell_mobile_number, s.email_address, s.ssn, s.date_first_registered, s.date_left, s.other_student_details FROM public.students AS s ORDER BY s.first_name DESC, s.middle_name DESC, s.last_name DESC"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -514,26 +532,25 @@
     "students",
     "student_enrolment",
     "student_enrolment_courses",
-    "transcript_contents",
-    "transcripts"
+    "transcript_contents"
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.931,
+   "latency_s": 5.223,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      8465,
-      804
+      8003,
+      810
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001249
+    "cached_calls": 1,
+    "cost_usd": 0.001205
    },
-   "correct": true,
-   "correct_relaxed": true,
-   "first_attempt_correct": true,
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
    "schema_recall": 1.0,
    "schema_full_recall": true
   },
@@ -542,6 +559,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT s.section_description FROM public.sections s WHERE s.section_name = 'h'",
    "attempts": [
     "SELECT s.section_description FROM public.sections s WHERE s.section_name = 'h'"
@@ -554,27 +572,27 @@
    "asked_clarification": false,
    "linked_tables": [
     "sections",
-    "departments",
     "semesters",
     "courses",
     "students",
-    "degree_programs",
+    "departments",
     "student_enrolment",
-    "student_enrolment_courses"
+    "student_enrolment_courses",
+    "degree_programs"
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.628,
+   "latency_s": 2.941,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       9765,
-      384
+      235
      ]
     },
     "calls": 3,
     "cached_calls": 1,
-    "cost_usd": 0.001168
+    "cost_usd": 0.001094
    },
    "correct": true,
    "correct_relaxed": true,
@@ -587,6 +605,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT c.title, c.original_air_date, c.production_code FROM public.cartoon AS c WHERE c.directed_by = 'Ben Jones' ORDER BY c.id",
    "attempts": [
     "SELECT c.title, c.original_air_date, c.production_code FROM public.cartoon AS c WHERE c.directed_by = 'Ben Jones' ORDER BY c.id"
@@ -604,17 +623,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.969,
+   "latency_s": 3.804,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       7976,
-      349
+      350
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000972
+    "cached_calls": 1,
+    "cost_usd": 0.000973
    },
    "correct": false,
    "correct_relaxed": true,
@@ -627,6 +646,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS player_count FROM public.poker_player",
    "attempts": [
     "SELECT COUNT(*) AS player_count FROM public.poker_player"
@@ -643,7 +663,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.582,
+   "latency_s": 0.7,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -652,7 +672,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000672
    },
    "correct": true,
@@ -666,6 +686,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT MAX(pp.final_table_made) AS max_final_tables_made FROM public.poker_player pp WHERE pp.earnings < 200000",
    "attempts": [
     "SELECT MAX(pp.final_table_made) AS max_final_tables_made FROM public.poker_player pp WHERE pp.earnings < 200000"
@@ -682,7 +703,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.805,
+   "latency_s": 0.795,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -691,7 +712,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.00071
    },
    "correct": true,
@@ -705,6 +726,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT people.name AS player_name FROM public.poker_player AS poker_player JOIN public.people AS people ON poker_player.people_id = people.people_id ORDER BY people.name",
    "attempts": [
     "SELECT people.name AS player_name FROM public.poker_player AS poker_player JOIN public.people AS people ON poker_player.people_id = people.people_id ORDER BY people.name"
@@ -721,7 +743,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.994,
+   "latency_s": 0.638,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -730,7 +752,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000689
    },
    "correct": true,
@@ -744,6 +766,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT p.nationality, COUNT(*) AS people_count FROM public.people AS p GROUP BY p.nationality HAVING COUNT(*) >= 2 ORDER BY p.nationality",
    "attempts": [
     "SELECT p.nationality, COUNT(*) AS people_count FROM public.people AS p GROUP BY p.nationality HAVING COUNT(*) >= 2 ORDER BY p.nationality"
@@ -760,7 +783,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.808,
+   "latency_s": 0.699,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -769,7 +792,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000718
    },
    "correct": false,
@@ -783,6 +806,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT c.contestant_name FROM public.contestants c WHERE c.contestant_name <> 'Jessie Alloway'",
    "attempts": [
     "SELECT c.contestant_name FROM public.contestants c WHERE c.contestant_name <> 'Jessie Alloway'"
@@ -800,7 +824,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.546,
+   "latency_s": 0.672,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -809,7 +833,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000718
    },
    "correct": true,
@@ -823,6 +847,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT SUM(c.population) AS total_population FROM public.city c WHERE c.district = 'Gelderland'",
    "attempts": [
     "SELECT SUM(c.population) AS total_population FROM public.city c WHERE c.district = 'Gelderland'"
@@ -840,7 +865,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.814,
+   "latency_s": 0.688,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -849,7 +874,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000906
    },
    "correct": true,
@@ -863,6 +888,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(DISTINCT c.governmentform) AS government_forms_count FROM public.country c WHERE c.continent = 'Africa'",
    "attempts": [
     "SELECT COUNT(DISTINCT c.governmentform) AS government_forms_count FROM public.country c WHERE c.continent = 'Africa'"
@@ -880,7 +906,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.734,
+   "latency_s": 0.558,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -889,7 +915,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000693
    },
    "correct": true,
@@ -903,6 +929,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS country_count FROM public.country c WHERE c.continent = 'Asia'",
    "attempts": [
     "SELECT COUNT(*) AS country_count FROM public.country c WHERE c.continent = 'Asia'"
@@ -920,7 +947,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.581,
+   "latency_s": 0.588,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -929,7 +956,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000674
    },
    "correct": true,
@@ -943,6 +970,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS country_count FROM public.country c WHERE c.continent = 'Asia'",
    "attempts": [
     "SELECT COUNT(*) AS country_count FROM public.country c WHERE c.continent = 'Asia'"
@@ -960,17 +988,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.564,
+   "latency_s": 3.205,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       5616,
-      221
+      234
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000672
+    "cached_calls": 1,
+    "cost_usd": 0.000679
    },
    "correct": true,
    "correct_relaxed": true,
@@ -983,6 +1011,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(DISTINCT c.nationality) AS nationality_count FROM public.conductor c",
    "attempts": [
     "SELECT COUNT(DISTINCT c.nationality) AS nationality_count FROM public.conductor c"
@@ -1001,17 +1030,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.8,
+   "latency_s": 3.515,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       7217,
-      260
+      246
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000852
+    "cached_calls": 1,
+    "cost_usd": 0.000845
    },
    "correct": true,
    "correct_relaxed": true,
@@ -1024,6 +1053,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS high_schooler_count FROM public.highschooler AS h",
    "attempts": [
     "SELECT COUNT(*) AS high_schooler_count FROM public.highschooler AS h"
@@ -1041,7 +1071,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.581,
+   "latency_s": 0.727,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1050,7 +1080,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000675
    },
    "correct": true,
@@ -1064,6 +1094,7 @@
    "difficulty": "easy",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT MAX(CAST(d.age AS integer)) AS max_age FROM public.dogs d",
    "attempts": [
     "SELECT MAX(CAST(d.age AS integer)) AS max_age FROM public.dogs d"
@@ -1080,17 +1111,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.11,
+   "latency_s": 5.877,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       7904,
-      840
+      782
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.00121
+    "cached_calls": 1,
+    "cost_usd": 0.001181
    },
    "correct": true,
    "correct_relaxed": true,
@@ -1103,6 +1134,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT s.fname FROM public.student s JOIN public.has_pet hp ON hp.stuid = s.stuid JOIN public.pets p ON p.petid = hp.petid WHERE p.pettype IN ('cat', 'dog') GROUP BY s.stuid, s.fname HAVING COUNT(DISTINCT p.pettype) = 2 ORDER BY s.fname",
    "attempts": [
     "SELECT s.fname FROM public.student s JOIN public.has_pet hp ON hp.stuid = s.stuid JOIN public.pets p ON p.petid = hp.petid WHERE p.pettype IN ('cat', 'dog') GROUP BY s.stuid, s.fname HAVING COUNT(DISTINCT p.pettype) = 2 ORDER BY s.fname"
@@ -1120,7 +1152,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.279,
+   "latency_s": 0.592,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1129,7 +1161,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000898
    },
    "correct": true,
@@ -1143,6 +1175,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT DISTINCT cm.maker AS maker_name, cm.fullname AS full_name FROM public.car_makers cm JOIN public.model_list ml ON ml.maker = cm.id JOIN public.car_names cn ON cn.model = ml.model JOIN public.cars_data cd ON cd.id = cn.makeid WHERE cd.year = 1970 ORDER BY cm.maker",
    "attempts": [
     "SELECT DISTINCT cm.maker AS maker_name, cm.fullname AS full_name FROM public.car_makers cm JOIN public.model_list ml ON ml.maker = cm.id JOIN public.car_names cn ON cn.model = ml.model JOIN public.cars_data cd ON cd.id = cn.makeid WHERE cd.year = 1970 ORDER BY cm.maker"
@@ -1162,7 +1195,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.274,
+   "latency_s": 0.613,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1171,7 +1204,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001143
    },
    "correct": false,
@@ -1185,6 +1218,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT cn.make AS make, cd.year AS production_year FROM public.cars_data AS cd JOIN public.car_names AS cn ON cn.makeid = cd.id WHERE cd.year = (SELECT MIN(year) FROM public.cars_data) ORDER BY cn.make",
    "attempts": [
     "SELECT cn.make AS make, cd.year AS production_year FROM public.cars_data AS cd JOIN public.car_names AS cn ON cn.makeid = cd.id WHERE cd.year = (SELECT MIN(year) FROM public.cars_data) ORDER BY cn.make"
@@ -1204,7 +1238,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.497,
+   "latency_s": 0.604,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1213,7 +1247,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000998
    },
    "correct": true,
@@ -1227,6 +1261,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT cm.maker AS maker, cd.year AS year FROM public.cars_data cd JOIN public.car_names cn ON cn.makeid = cd.id JOIN public.model_list ml ON ml.model = cn.model JOIN public.car_makers cm ON cm.id = ml.maker ORDER BY cd.year ASC LIMIT 1",
    "attempts": [
     "SELECT cm.maker AS maker, cd.year AS year FROM public.cars_data cd JOIN public.car_names cn ON cn.makeid = cd.id JOIN public.model_list ml ON ml.model = cn.model JOIN public.car_makers cm ON cm.id = ml.maker ORDER BY cd.year ASC LIMIT 1"
@@ -1246,7 +1281,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 4.678,
+   "latency_s": 0.608,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1255,7 +1290,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001246
    },
    "correct": false,
@@ -1269,6 +1304,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT cn.model AS model FROM car_names cn JOIN cars_data cd ON cd.id = cn.makeid WHERE cd.weight < 3500 EXCEPT SELECT cn.model FROM car_names cn JOIN model_list ml ON ml.model = cn.model JOIN car_makers cm ON cm.id = ml.maker WHERE cm.fullname = 'Ford Motor Company' ORDER BY model",
    "attempts": [
     "SELECT cn.model AS model FROM car_names cn JOIN cars_data cd ON cd.id = cn.makeid WHERE cd.weight < 3500 EXCEPT SELECT cn.model FROM car_names cn JOIN model_list ml ON ml.model = cn.model JOIN car_makers cm ON cm.id = ml.maker WHERE cm.fullname = 'Ford Motor Company' ORDER BY model"
@@ -1288,7 +1324,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 5.39,
+   "latency_s": 0.633,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1297,7 +1333,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001349
    },
    "correct": false,
@@ -1311,6 +1347,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT DISTINCT cn.model AS model FROM public.cars_data AS cd JOIN public.car_names AS cn ON cd.id = cn.makeid JOIN public.model_list AS ml ON ml.model = cn.model JOIN public.car_makers AS cm ON cm.id = ml.maker WHERE cd.weight < 3500 AND cm.fullname <> 'Ford Motor Company' ORDER BY cn.model",
    "attempts": [
     "SELECT DISTINCT cn.model AS model FROM public.cars_data AS cd JOIN public.car_names AS cn ON cd.id = cn.makeid JOIN public.model_list AS ml ON ml.model = cn.model JOIN public.car_makers AS cm ON cm.id = ml.maker WHERE cd.weight < 3500 AND cm.fullname <> 'Ford Motor Company' ORDER BY cn.model"
@@ -1330,7 +1367,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 5.469,
+   "latency_s": 0.628,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1339,7 +1376,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001485
    },
    "correct": true,
@@ -1353,13 +1390,14 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
-   "sql": "WITH legs AS (SELECT f.sourceairport AS airportcode FROM public.flights f UNION ALL SELECT f.destairport AS airportcode FROM public.flights f) SELECT a.airportcode AS airport_code, COUNT(*) AS flights_count FROM legs l JOIN public.airports a ON a.airportcode = l.airportcode GROUP BY a.airportcode ORDER BY flights_count DESC LIMIT 1",
+   "ambiguity_types": [],
+   "sql": "SELECT legs.airportcode AS airport_code FROM (SELECT f.sourceairport AS airportcode FROM public.flights AS f UNION ALL SELECT f.destairport AS airportcode FROM public.flights AS f) AS legs WHERE legs.airportcode IS NOT NULL GROUP BY legs.airportcode ORDER BY COUNT(*) DESC LIMIT 1",
    "attempts": [
-    "WITH legs AS (SELECT f.sourceairport AS airportcode FROM public.flights f UNION ALL SELECT f.destairport AS airportcode FROM public.flights f) SELECT a.airportcode AS airport_code, COUNT(*) AS flights_count FROM legs l JOIN public.airports a ON a.airportcode = l.airportcode GROUP BY a.airportcode ORDER BY flights_count DESC LIMIT 1"
+    "SELECT legs.airportcode AS airport_code FROM (SELECT f.sourceairport AS airportcode FROM public.flights AS f UNION ALL SELECT f.destairport AS airportcode FROM public.flights AS f) AS legs WHERE legs.airportcode IS NOT NULL GROUP BY legs.airportcode ORDER BY COUNT(*) DESC LIMIT 1"
    ],
    "n_attempts": 1,
    "executed": true,
-   "row_count": 0,
+   "row_count": 1,
    "error": null,
    "clarifications": [
     {
@@ -1369,22 +1407,22 @@
        {
         "id": "a1",
         "type": "schema",
-        "span": "flights",
+        "span": "the airport with the most flights",
         "options": [
          {
           "id": "a1o1",
-          "label": "Вылеты",
-          "description": "Считать рейсы по аэропорту отправления"
+          "label": "По вылетам",
+          "description": "Считать рейсы, которые отправляются из аэропорта."
          },
          {
           "id": "a1o2",
-          "label": "Прилёты",
-          "description": "Считать рейсы по аэропорту назначения"
+          "label": "По прилётам",
+          "description": "Считать рейсы, которые прибывают в аэропорт."
          },
          {
           "id": "a1o3",
-          "label": "Вылеты и прилёты",
-          "description": "Суммировать рейсы, где аэропорт является отправлением или назначением"
+          "label": "Вылеты и прилёты вместе",
+          "description": "Считать все рейсы, связанные с аэропортом, как вылеты и как прилёты."
          }
         ]
        }
@@ -1406,25 +1444,25 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 5.634,
+   "latency_s": 13.487,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      8520,
-      1932
+      8547,
+      1960
      ],
      "gpt-4.1-2025-04-14": [
-      584,
+      601,
       25
      ]
     },
     "calls": 5,
-    "cached_calls": 4,
-    "cost_usd": 0.003186
+    "cached_calls": 1,
+    "cost_usd": 0.003237
    },
-   "correct": true,
-   "correct_relaxed": true,
-   "first_attempt_correct": true,
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
    "schema_recall": 1.0,
    "schema_full_recall": true
   },
@@ -1433,9 +1471,10 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
-   "sql": "SELECT a.airline FROM public.airlines a WHERE a.uid IN (SELECT f.airline FROM public.flights f WHERE f.sourceairport = 'CVO') AND a.uid NOT IN (SELECT f2.airline FROM public.flights f2 WHERE f2.sourceairport = 'APG')",
+   "ambiguity_types": [],
+   "sql": "SELECT a.airline FROM public.airlines a WHERE EXISTS (SELECT 1 FROM public.flights f WHERE f.airline = a.uid AND f.sourceairport = 'CVO') AND NOT EXISTS (SELECT 1 FROM public.flights f2 WHERE f2.airline = a.uid AND f2.sourceairport = 'APG') ORDER BY a.airline",
    "attempts": [
-    "SELECT a.airline FROM public.airlines a WHERE a.uid IN (SELECT f.airline FROM public.flights f WHERE f.sourceairport = 'CVO') AND a.uid NOT IN (SELECT f2.airline FROM public.flights f2 WHERE f2.sourceairport = 'APG')"
+    "SELECT a.airline FROM public.airlines a WHERE EXISTS (SELECT 1 FROM public.flights f WHERE f.airline = a.uid AND f.sourceairport = 'CVO') AND NOT EXISTS (SELECT 1 FROM public.flights f2 WHERE f2.airline = a.uid AND f2.sourceairport = 'APG') ORDER BY a.airline"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -1450,17 +1489,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.075,
+   "latency_s": 5.123,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       5885,
-      760
+      732
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000969
+    "cached_calls": 1,
+    "cost_usd": 0.000955
    },
    "correct": true,
    "correct_relaxed": true,
@@ -1473,6 +1512,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT t.template_type_code, COUNT(d.document_id) AS document_count FROM public.documents d JOIN public.templates t ON d.template_id = t.template_id GROUP BY t.template_type_code ORDER BY document_count DESC LIMIT 1",
    "attempts": [
     "SELECT t.template_type_code, COUNT(d.document_id) AS document_count FROM public.documents d JOIN public.templates t ON d.template_id = t.template_id GROUP BY t.template_type_code ORDER BY document_count DESC LIMIT 1"
@@ -1491,17 +1531,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.143,
+   "latency_s": 5.375,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6973,
-      746
+      730
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.00107
+    "cached_calls": 1,
+    "cost_usd": 0.001062
    },
    "correct": false,
    "correct_relaxed": true,
@@ -1514,6 +1554,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT dp.degree_summary_name, COUNT(DISTINCT se.student_id) AS student_count FROM public.student_enrolment se JOIN public.degree_programs dp ON dp.degree_program_id = se.degree_program_id GROUP BY dp.degree_summary_name ORDER BY student_count DESC LIMIT 1",
    "attempts": [
     "SELECT dp.degree_summary_name, COUNT(DISTINCT se.student_id) AS student_count FROM public.student_enrolment se JOIN public.degree_programs dp ON dp.degree_program_id = se.degree_program_id GROUP BY dp.degree_summary_name ORDER BY student_count DESC LIMIT 1"
@@ -1528,22 +1569,22 @@
     "degree_programs",
     "student_enrolment",
     "student_enrolment_courses",
-    "semesters",
-    "students"
+    "students",
+    "semesters"
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.502,
+   "latency_s": 6.094,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       8643,
-      1080
+      1012
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001404
+    "cached_calls": 1,
+    "cost_usd": 0.00137
    },
    "correct": false,
    "correct_relaxed": true,
@@ -1556,6 +1597,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT cl.language AS language, cl.percentage AS percentage FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.name = 'Aruba' ORDER BY cl.percentage DESC LIMIT 1",
    "attempts": [
     "SELECT cl.language AS language, cl.percentage AS percentage FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.name = 'Aruba' ORDER BY cl.percentage DESC LIMIT 1"
@@ -1573,7 +1615,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.399,
+   "latency_s": 0.815,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1582,7 +1624,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000983
    },
    "correct": false,
@@ -1596,6 +1638,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT c.continent, COUNT(DISTINCT cl.language) AS language_count FROM public.country c JOIN public.countrylanguage cl ON cl.countrycode = c.code GROUP BY c.continent ORDER BY language_count DESC LIMIT 1",
    "attempts": [
     "SELECT c.continent, COUNT(DISTINCT cl.language) AS language_count FROM public.country c JOIN public.countrylanguage cl ON cl.countrycode = c.code GROUP BY c.continent ORDER BY language_count DESC LIMIT 1"
@@ -1613,17 +1656,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.009,
+   "latency_s": 6.328,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       5619,
-      837
+      973
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.00098
+    "cached_calls": 1,
+    "cost_usd": 0.001048
    },
    "correct": false,
    "correct_relaxed": true,
@@ -1636,9 +1679,10 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
-   "sql": "SELECT c.name AS city_name, c.population AS population FROM public.city c JOIN public.country co ON c.countrycode = co.code JOIN public.countrylanguage cl ON cl.countrycode = co.code WHERE cl.language = 'English' ORDER BY c.population DESC NULLS LAST LIMIT 1",
+   "ambiguity_types": [],
+   "sql": "SELECT c.name AS city_name, c.population AS city_population FROM public.city c JOIN public.country co ON c.countrycode = co.code JOIN public.countrylanguage cl ON cl.countrycode = co.code WHERE cl.language = 'English' ORDER BY c.population DESC NULLS LAST LIMIT 1",
    "attempts": [
-    "SELECT c.name AS city_name, c.population AS population FROM public.city c JOIN public.country co ON c.countrycode = co.code JOIN public.countrylanguage cl ON cl.countrycode = co.code WHERE cl.language = 'English' ORDER BY c.population DESC NULLS LAST LIMIT 1"
+    "SELECT c.name AS city_name, c.population AS city_population FROM public.city c JOIN public.country co ON c.countrycode = co.code JOIN public.countrylanguage cl ON cl.countrycode = co.code WHERE cl.language = 'English' ORDER BY c.population DESC NULLS LAST LIMIT 1"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -1684,12 +1728,12 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 4.36,
+   "latency_s": 6.077,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       8243,
-      1683
+      1826
      ],
      "gpt-4.1-2025-04-14": [
       560,
@@ -1697,8 +1741,8 @@
      ]
     },
     "calls": 5,
-    "cached_calls": 4,
-    "cost_usd": 0.002986
+    "cached_calls": 3,
+    "cost_usd": 0.003057
    },
    "correct": true,
    "correct_relaxed": true,
@@ -1711,6 +1755,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT SUM(c.population) AS total_population FROM public.country c WHERE NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English')",
    "attempts": [
     "SELECT SUM(c.population) AS total_population FROM public.country c WHERE NOT EXISTS (SELECT 1 FROM public.countrylanguage cl WHERE cl.countrycode = c.code AND cl.language = 'English')"
@@ -1728,7 +1773,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.933,
+   "latency_s": 0.587,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1737,7 +1782,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001173
    },
    "correct": true,
@@ -1751,9 +1796,10 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
-   "sql": "SELECT c.name AS country_name, c.population AS population FROM public.country c WHERE c.continent = 'Africa' AND c.population < (SELECT MAX(a.population) FROM public.country a WHERE a.continent = 'Asia') ORDER BY c.population DESC",
+   "ambiguity_types": [],
+   "sql": "SELECT code, name, population FROM country WHERE continent = 'Africa' AND population < (SELECT MAX(population) FROM country WHERE continent = 'Asia')",
    "attempts": [
-    "SELECT c.name AS country_name, c.population AS population FROM public.country c WHERE c.continent = 'Africa' AND c.population < (SELECT MAX(a.population) FROM public.country a WHERE a.continent = 'Asia') ORDER BY c.population DESC"
+    "SELECT code, name, population FROM country WHERE continent = 'Africa' AND population < (SELECT MAX(population) FROM country WHERE continent = 'Asia')"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -1772,12 +1818,12 @@
          {
           "id": "a1o1",
           "label": "Меньше всех азиатских стран",
-          "description": "Население страны меньше населения каждой азиатской страны, то есть меньше минимума по Азии."
+          "description": "Население меньше, чем у каждой страны Азии, то есть меньше минимального населения среди азиатских стран."
          },
          {
           "id": "a1o2",
-          "label": "Меньше хотя бы одной",
-          "description": "Население страны меньше населения хотя бы одной азиатской страны, то есть меньше максимума по Азии."
+          "label": "Меньше хотя бы одной азиатской страны",
+          "description": "Население меньше, чем у хотя бы одной страны Азии, то есть меньше максимального населения среди азиатских стран."
          }
         ]
        }
@@ -1799,21 +1845,21 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 6.083,
+   "latency_s": 10.039,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      8189,
-      1385
+      8240,
+      1256
      ],
      "gpt-4.1-2025-04-14": [
-      566,
+      575,
       25
      ]
     },
     "calls": 5,
-    "cached_calls": 3,
-    "cost_usd": 0.002843
+    "cached_calls": 1,
+    "cost_usd": 0.002802
    },
    "correct": false,
    "correct_relaxed": true,
@@ -1826,6 +1872,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT c.district, COUNT(*) AS city_count FROM public.city c WHERE c.population > (SELECT AVG(c2.population) FROM public.city c2) GROUP BY c.district ORDER BY city_count DESC, c.district",
    "attempts": [
     "SELECT c.district, COUNT(*) AS city_count FROM public.city c WHERE c.population > (SELECT AVG(c2.population) FROM public.city c2) GROUP BY c.district ORDER BY city_count DESC, c.district"
@@ -1843,7 +1890,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.024,
+   "latency_s": 0.61,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1852,7 +1899,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000766
    },
    "correct": true,
@@ -1866,9 +1913,10 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
-   "sql": "WITH ranked AS (SELECT cl.countrycode, cl.language, RANK() OVER (PARTITION BY cl.countrycode ORDER BY cl.percentage DESC NULLS LAST) AS rnk FROM public.countrylanguage cl) SELECT COUNT(DISTINCT r.countrycode) AS country_count FROM ranked r WHERE r.rnk = 1 AND r.language = 'Spanish'",
+   "ambiguity_types": [],
+   "sql": "WITH top_language AS (SELECT DISTINCT ON (cl.countrycode) cl.countrycode, cl.language FROM public.countrylanguage AS cl ORDER BY cl.countrycode, cl.percentage DESC) SELECT COUNT(*) AS country_count FROM top_language AS tl WHERE tl.language = 'Spanish'",
    "attempts": [
-    "WITH ranked AS (SELECT cl.countrycode, cl.language, RANK() OVER (PARTITION BY cl.countrycode ORDER BY cl.percentage DESC NULLS LAST) AS rnk FROM public.countrylanguage cl) SELECT COUNT(DISTINCT r.countrycode) AS country_count FROM ranked r WHERE r.rnk = 1 AND r.language = 'Spanish'"
+    "WITH top_language AS (SELECT DISTINCT ON (cl.countrycode) cl.countrycode, cl.language FROM public.countrylanguage AS cl ORDER BY cl.countrycode, cl.percentage DESC) SELECT COUNT(*) AS country_count FROM top_language AS tl WHERE tl.language = 'Spanish'"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -1883,17 +1931,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 5.53,
+   "latency_s": 8.015,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       5652,
-      1446
+      1246
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001288
+    "cached_calls": 1,
+    "cost_usd": 0.001188
    },
    "correct": false,
    "correct_relaxed": false,
@@ -1906,6 +1954,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT MIN(h.grade) AS min_grade FROM public.highschooler h WHERE NOT EXISTS (SELECT 1 FROM public.friend f WHERE f.student_id = h.id)",
    "attempts": [
     "SELECT MIN(h.grade) AS min_grade FROM public.highschooler h WHERE NOT EXISTS (SELECT 1 FROM public.friend f WHERE f.student_id = h.id)"
@@ -1923,7 +1972,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.73,
+   "latency_s": 0.658,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1932,7 +1981,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.0007
    },
    "correct": true,
@@ -1946,6 +1995,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT p.professional_id, p.last_name, p.cell_number FROM public.professionals p WHERE p.state = 'Indiana' OR p.professional_id IN (SELECT t.professional_id FROM public.treatments t GROUP BY t.professional_id HAVING COUNT(*) > 2)",
    "attempts": [
     "SELECT p.professional_id, p.last_name, p.cell_number FROM public.professionals p WHERE p.state = 'Indiana' OR p.professional_id IN (SELECT t.professional_id FROM public.treatments t GROUP BY t.professional_id HAVING COUNT(*) > 2)"
@@ -1965,7 +2015,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.482,
+   "latency_s": 0.655,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -1974,7 +2024,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001772
    },
    "correct": true,
@@ -1988,6 +2038,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT p.professional_id, p.role_code AS role, p.email_address AS email FROM public.professionals p WHERE NOT EXISTS (SELECT 1 FROM public.treatments t WHERE t.professional_id = p.professional_id) ORDER BY p.professional_id",
    "attempts": [
     "SELECT p.professional_id, p.role_code AS role, p.email_address AS email FROM public.professionals p WHERE NOT EXISTS (SELECT 1 FROM public.treatments t WHERE t.professional_id = p.professional_id) ORDER BY p.professional_id"
@@ -2006,7 +2057,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.487,
+   "latency_s": 0.567,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2015,7 +2066,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001427
    },
    "correct": true,
@@ -2029,6 +2080,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT b.breed_name, COUNT(d.dog_id) AS dog_count FROM public.dogs d JOIN public.breeds b ON b.breed_code = d.breed_code GROUP BY b.breed_name ORDER BY dog_count DESC LIMIT 1",
    "attempts": [
     "SELECT b.breed_name, COUNT(d.dog_id) AS dog_count FROM public.dogs d JOIN public.breeds b ON b.breed_code = d.breed_code GROUP BY b.breed_name ORDER BY dog_count DESC LIMIT 1"
@@ -2046,7 +2098,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.031,
+   "latency_s": 0.67,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2055,7 +2107,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000986
    },
    "correct": false,
@@ -2069,9 +2121,10 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
-   "sql": "SELECT o.owner_id, o.last_name FROM public.owners o JOIN public.dogs d ON d.owner_id = o.owner_id JOIN public.treatments t ON t.dog_id = d.dog_id GROUP BY o.owner_id, o.last_name ORDER BY COUNT(t.treatment_id) DESC LIMIT 1",
+   "ambiguity_types": [],
+   "sql": "SELECT o.owner_id, o.last_name FROM public.owners o JOIN public.dogs d ON d.owner_id = o.owner_id JOIN public.treatments t ON t.dog_id = d.dog_id GROUP BY o.owner_id, o.last_name ORDER BY COUNT(t.treatment_id) DESC, o.owner_id LIMIT 1",
    "attempts": [
-    "SELECT o.owner_id, o.last_name FROM public.owners o JOIN public.dogs d ON d.owner_id = o.owner_id JOIN public.treatments t ON t.dog_id = d.dog_id GROUP BY o.owner_id, o.last_name ORDER BY COUNT(t.treatment_id) DESC LIMIT 1"
+    "SELECT o.owner_id, o.last_name FROM public.owners o JOIN public.dogs d ON d.owner_id = o.owner_id JOIN public.treatments t ON t.dog_id = d.dog_id GROUP BY o.owner_id, o.last_name ORDER BY COUNT(t.treatment_id) DESC, o.owner_id LIMIT 1"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -2083,21 +2136,22 @@
     "owners",
     "treatments",
     "dogs",
-    "treatment_types"
+    "treatment_types",
+    "professionals"
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 4.1,
+   "latency_s": 6.864,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      10446,
-      991
+      13118,
+      1069
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.00154
+    "cached_calls": 1,
+    "cost_usd": 0.001846
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2110,6 +2164,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT DISTINCT p.first_name, p.last_name FROM public.professionals p JOIN public.treatments t ON t.professional_id = p.professional_id WHERE t.cost_of_treatment < (SELECT AVG(cost_of_treatment) FROM public.treatments) ORDER BY p.last_name, p.first_name",
    "attempts": [
     "SELECT DISTINCT p.first_name, p.last_name FROM public.professionals p JOIN public.treatments t ON t.professional_id = p.professional_id WHERE t.cost_of_treatment < (SELECT AVG(cost_of_treatment) FROM public.treatments) ORDER BY p.last_name, p.first_name"
@@ -2129,17 +2184,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.418,
+   "latency_s": 6.029,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       13103,
-      910
+      919
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001765
+    "cached_calls": 1,
+    "cost_usd": 0.00177
    },
    "correct": false,
    "correct_relaxed": false,
@@ -2152,9 +2207,10 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
-   "sql": "SELECT o.last_name AS owner_last_name FROM public.dogs d JOIN public.owners o ON o.owner_id = d.owner_id WHERE CAST(d.age AS integer) = (SELECT MIN(CAST(age AS integer)) FROM public.dogs)",
+   "ambiguity_types": [],
+   "sql": "SELECT o.last_name FROM public.dogs d JOIN public.owners o ON o.owner_id = d.owner_id ORDER BY d.date_of_birth::timestamp DESC NULLS LAST LIMIT 1",
    "attempts": [
-    "SELECT o.last_name AS owner_last_name FROM public.dogs d JOIN public.owners o ON o.owner_id = d.owner_id WHERE CAST(d.age AS integer) = (SELECT MIN(CAST(age AS integer)) FROM public.dogs)"
+    "SELECT o.last_name FROM public.dogs d JOIN public.owners o ON o.owner_id = d.owner_id ORDER BY d.date_of_birth::timestamp DESC NULLS LAST LIMIT 1"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -2170,17 +2226,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 4.256,
+   "latency_s": 6.317,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      12863,
-      1105
+      12861,
+      1036
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001839
+    "cached_calls": 1,
+    "cost_usd": 0.001804
    },
    "correct": false,
    "correct_relaxed": false,
@@ -2193,6 +2249,7 @@
    "difficulty": "extra",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS owners_without_dogs FROM public.owners o WHERE NOT EXISTS (SELECT 1 FROM public.dogs d WHERE d.owner_id = o.owner_id)",
    "attempts": [
     "SELECT COUNT(*) AS owners_without_dogs FROM public.owners o WHERE NOT EXISTS (SELECT 1 FROM public.dogs d WHERE d.owner_id = o.owner_id)"
@@ -2211,17 +2268,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.183,
+   "latency_s": 5.386,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       12870,
-      1306
+      710
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.00194
+    "cached_calls": 1,
+    "cost_usd": 0.001642
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2234,6 +2291,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT s.name AS stadium_name FROM public.stadium s WHERE NOT EXISTS (SELECT 1 FROM public.concert c WHERE c.stadium_id = s.stadium_id) ORDER BY s.name",
    "attempts": [
     "SELECT s.name AS stadium_name FROM public.stadium s WHERE NOT EXISTS (SELECT 1 FROM public.concert c WHERE c.stadium_id = s.stadium_id) ORDER BY s.name"
@@ -2251,17 +2309,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.914,
+   "latency_s": 4.104,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6026,
-      346
+      340
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000776
+    "cached_calls": 1,
+    "cost_usd": 0.000773
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2274,6 +2332,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT DISTINCT cn.model AS model FROM public.car_names cn JOIN public.cars_data cd ON cd.id = cn.makeid WHERE cd.year > 1980 ORDER BY cn.model",
    "attempts": [
     "SELECT DISTINCT cn.model AS model FROM public.car_names cn JOIN public.cars_data cd ON cd.id = cn.makeid WHERE cd.year > 1980 ORDER BY cn.model"
@@ -2293,7 +2352,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.736,
+   "latency_s": 0.626,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2302,7 +2361,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001038
    },
    "correct": true,
@@ -2316,6 +2375,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT c.continent AS continent_name, COUNT(cm.id) AS maker_count FROM public.continents c LEFT JOIN public.countries co ON co.continent = c.contid LEFT JOIN public.car_makers cm ON cm.country = co.countryid GROUP BY c.continent ORDER BY maker_count DESC, continent_name",
    "attempts": [
     "SELECT c.continent AS continent_name, COUNT(cm.id) AS maker_count FROM public.continents c LEFT JOIN public.countries co ON co.continent = c.contid LEFT JOIN public.car_makers cm ON cm.country = co.countryid GROUP BY c.continent ORDER BY maker_count DESC, continent_name"
@@ -2335,7 +2395,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.013,
+   "latency_s": 0.64,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2344,7 +2404,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000785
    },
    "correct": false,
@@ -2358,6 +2418,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT c.countryname FROM public.countries c WHERE NOT EXISTS (SELECT 1 FROM public.car_makers m WHERE m.country = c.countryid) ORDER BY c.countryname",
    "attempts": [
     "SELECT c.countryname FROM public.countries c WHERE NOT EXISTS (SELECT 1 FROM public.car_makers m WHERE m.country = c.countryid) ORDER BY c.countryname"
@@ -2377,7 +2438,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.708,
+   "latency_s": 0.555,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2386,7 +2447,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000832
    },
    "correct": true,
@@ -2400,6 +2461,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS flight_count FROM public.flights f JOIN public.airports a ON f.destairport = a.airportcode WHERE a.city IN ('Aberdeen', 'Abilene')",
    "attempts": [
     "SELECT COUNT(*) AS flight_count FROM public.flights f JOIN public.airports a ON f.destairport = a.airportcode WHERE a.city IN ('Aberdeen', 'Abilene')"
@@ -2417,7 +2479,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.942,
+   "latency_s": 0.608,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2426,7 +2488,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001024
    },
    "correct": true,
@@ -2440,6 +2502,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT s.name FROM public.shop s WHERE NOT EXISTS (SELECT 1 FROM public.hiring h WHERE h.shop_id = s.shop_id) ORDER BY s.name",
    "attempts": [
     "SELECT s.name FROM public.shop s WHERE NOT EXISTS (SELECT 1 FROM public.hiring h WHERE h.shop_id = s.shop_id) ORDER BY s.name"
@@ -2458,7 +2521,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.842,
+   "latency_s": 0.692,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2467,7 +2530,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.00088
    },
    "correct": true,
@@ -2481,6 +2544,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT rtt.template_type_code FROM public.ref_template_types rtt WHERE NOT EXISTS (SELECT 1 FROM public.templates t JOIN public.documents d ON d.template_id = t.template_id WHERE t.template_type_code = rtt.template_type_code)",
    "attempts": [
     "SELECT rtt.template_type_code FROM public.ref_template_types rtt WHERE NOT EXISTS (SELECT 1 FROM public.templates t JOIN public.documents d ON d.template_id = t.template_id WHERE t.template_type_code = rtt.template_type_code)"
@@ -2499,17 +2563,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.959,
+   "latency_s": 4.198,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6976,
-      477
+      469
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000936
+    "cached_calls": 1,
+    "cost_usd": 0.000932
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2522,6 +2586,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT t.name AS teacher_name, c.course AS course_name FROM public.teacher t JOIN public.course_arrange ca ON ca.teacher_id = t.teacher_id JOIN public.course c ON c.course_id = ca.course_id ORDER BY t.name ASC",
    "attempts": [
     "SELECT t.name AS teacher_name, c.course AS course_name FROM public.teacher t JOIN public.course_arrange ca ON ca.teacher_id = t.teacher_id JOIN public.course c ON c.course_id = ca.course_id ORDER BY t.name ASC"
@@ -2539,17 +2604,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.199,
+   "latency_s": 4.457,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6034,
-      390
+      364
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000798
+    "cached_calls": 1,
+    "cost_usd": 0.000785
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2562,9 +2627,10 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
-   "sql": "SELECT t.name AS teacher_name FROM public.teacher AS t WHERE NOT EXISTS (SELECT 1 FROM public.course_arrange AS ca WHERE ca.teacher_id = t.teacher_id) ORDER BY t.name",
+   "ambiguity_types": [],
+   "sql": "SELECT t.name AS teacher_name FROM teacher t WHERE NOT EXISTS (SELECT 1 FROM course_arrange ca WHERE ca.teacher_id = t.teacher_id) ORDER BY t.name",
    "attempts": [
-    "SELECT t.name AS teacher_name FROM public.teacher AS t WHERE NOT EXISTS (SELECT 1 FROM public.course_arrange AS ca WHERE ca.teacher_id = t.teacher_id) ORDER BY t.name"
+    "SELECT t.name AS teacher_name FROM teacher t WHERE NOT EXISTS (SELECT 1 FROM course_arrange ca WHERE ca.teacher_id = t.teacher_id) ORDER BY t.name"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -2573,23 +2639,23 @@
    "clarifications": [],
    "asked_clarification": false,
    "linked_tables": [
-    "course",
     "teacher",
+    "course",
     "course_arrange"
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 5.494,
+   "latency_s": 4.604,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       5983,
-      803
+      529
      ]
     },
     "calls": 3,
     "cached_calls": 1,
-    "cost_usd": 0.001
+    "cost_usd": 0.000863
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2602,6 +2668,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT p.country_code, COUNT(*) AS player_count FROM public.players p WHERE p.country_code IS NOT NULL GROUP BY p.country_code ORDER BY player_count DESC LIMIT 1",
    "attempts": [
     "SELECT p.country_code, COUNT(*) AS player_count FROM public.players p WHERE p.country_code IS NOT NULL GROUP BY p.country_code ORDER BY player_count DESC LIMIT 1"
@@ -2619,7 +2686,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.878,
+   "latency_s": 0.606,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2628,7 +2695,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000789
    },
    "correct": false,
@@ -2642,9 +2709,10 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
-   "sql": "SELECT b.id, b.name FROM public.battle b JOIN public.ship s ON s.lost_in_battle = b.id JOIN public.death d ON d.caused_by_ship_id = s.id GROUP BY b.id, b.name HAVING SUM(d.killed) > 10 ORDER BY b.id",
+   "ambiguity_types": [],
+   "sql": "SELECT b.id AS battle_id, b.name AS battle_name FROM public.battle b JOIN public.ship s ON s.lost_in_battle = b.id JOIN public.death d ON d.caused_by_ship_id = s.id GROUP BY b.id, b.name HAVING SUM(d.killed) > 10 ORDER BY b.id",
    "attempts": [
-    "SELECT b.id, b.name FROM public.battle b JOIN public.ship s ON s.lost_in_battle = b.id JOIN public.death d ON d.caused_by_ship_id = s.id GROUP BY b.id, b.name HAVING SUM(d.killed) > 10 ORDER BY b.id"
+    "SELECT b.id AS battle_id, b.name AS battle_name FROM public.battle b JOIN public.ship s ON s.lost_in_battle = b.id JOIN public.death d ON d.caused_by_ship_id = s.id GROUP BY b.id, b.name HAVING SUM(d.killed) > 10 ORDER BY b.id"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -2659,17 +2727,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.604,
+   "latency_s": 6.816,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6646,
-      1032
+      1002
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001181
+    "cached_calls": 1,
+    "cost_usd": 0.001166
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2682,6 +2750,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT DISTINCT s.first_name, s.middle_name, s.last_name FROM public.students s JOIN public.student_enrolment se ON se.student_id = s.student_id JOIN public.degree_programs dp ON dp.degree_program_id = se.degree_program_id WHERE dp.degree_summary_name = 'Bachelor' ORDER BY s.last_name, s.first_name, s.middle_name",
    "attempts": [
     "SELECT DISTINCT s.first_name, s.middle_name, s.last_name FROM public.students s JOIN public.student_enrolment se ON se.student_id = s.student_id JOIN public.degree_programs dp ON dp.degree_program_id = se.degree_program_id WHERE dp.degree_summary_name = 'Bachelor' ORDER BY s.last_name, s.first_name, s.middle_name"
@@ -2700,17 +2769,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.304,
+   "latency_s": 5.934,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       8243,
-      870
+      991
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001259
+    "cached_calls": 1,
+    "cost_usd": 0.00132
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2723,9 +2792,10 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
-   "sql": "SELECT DISTINCT s.first_name FROM public.students AS s LEFT JOIN public.addresses AS a ON a.address_id = s.permanent_address_id WHERE a.country = 'Haiti' OR s.cell_mobile_number = '09700166582' ORDER BY s.first_name",
+   "ambiguity_types": [],
+   "sql": "SELECT DISTINCT s.first_name AS first_name FROM public.students s LEFT JOIN public.addresses a ON a.address_id = s.permanent_address_id WHERE a.country = 'Haiti' OR s.cell_mobile_number = '09700166582' ORDER BY s.first_name",
    "attempts": [
-    "SELECT DISTINCT s.first_name FROM public.students AS s LEFT JOIN public.addresses AS a ON a.address_id = s.permanent_address_id WHERE a.country = 'Haiti' OR s.cell_mobile_number = '09700166582' ORDER BY s.first_name"
+    "SELECT DISTINCT s.first_name AS first_name FROM public.students s LEFT JOIN public.addresses a ON a.address_id = s.permanent_address_id WHERE a.country = 'Haiti' OR s.cell_mobile_number = '09700166582' ORDER BY s.first_name"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -2742,17 +2812,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.834,
+   "latency_s": 5.312,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      9593,
-      825
+      9601,
+      785
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001372
+    "cached_calls": 1,
+    "cost_usd": 0.001353
    },
    "correct": false,
    "correct_relaxed": false,
@@ -2765,9 +2835,10 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
-   "sql": "SELECT tc.country AS country, COUNT(*) AS channel_count FROM public.tv_channel tc GROUP BY tc.country ORDER BY channel_count DESC LIMIT 1",
+   "ambiguity_types": [],
+   "sql": "SELECT tc.country, COUNT(*) AS channel_count FROM public.tv_channel AS tc GROUP BY tc.country ORDER BY channel_count DESC LIMIT 1",
    "attempts": [
-    "SELECT tc.country AS country, COUNT(*) AS channel_count FROM public.tv_channel tc GROUP BY tc.country ORDER BY channel_count DESC LIMIT 1"
+    "SELECT tc.country, COUNT(*) AS channel_count FROM public.tv_channel AS tc GROUP BY tc.country ORDER BY channel_count DESC LIMIT 1"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -2782,17 +2853,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.062,
+   "latency_s": 4.126,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       8006,
-      480
+      446
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001041
+    "cached_calls": 1,
+    "cost_usd": 0.001024
    },
    "correct": true,
    "correct_relaxed": true,
@@ -2805,6 +2876,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT tc.id FROM public.tv_channel tc WHERE NOT EXISTS (SELECT 1 FROM public.cartoon c WHERE c.channel = tc.id AND c.directed_by = 'Ben Jones') ORDER BY tc.id",
    "attempts": [
     "SELECT tc.id FROM public.tv_channel tc WHERE NOT EXISTS (SELECT 1 FROM public.cartoon c WHERE c.channel = tc.id AND c.directed_by = 'Ben Jones') ORDER BY tc.id"
@@ -2822,7 +2894,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.686,
+   "latency_s": 0.517,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2831,7 +2903,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001124
    },
    "correct": true,
@@ -2845,6 +2917,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT pp.money_rank FROM public.poker_player pp JOIN public.people p ON pp.people_id = p.people_id ORDER BY p.height DESC NULLS LAST LIMIT 1",
    "attempts": [
     "SELECT pp.money_rank FROM public.poker_player pp JOIN public.people p ON pp.people_id = p.people_id ORDER BY p.height DESC NULLS LAST LIMIT 1"
@@ -2861,7 +2934,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.871,
+   "latency_s": 0.655,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2870,7 +2943,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000728
    },
    "correct": true,
@@ -2884,6 +2957,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT p.nationality, COUNT(*) AS people_count FROM public.people p GROUP BY p.nationality ORDER BY people_count DESC LIMIT 1",
    "attempts": [
     "SELECT p.nationality, COUNT(*) AS people_count FROM public.people p GROUP BY p.nationality ORDER BY people_count DESC LIMIT 1"
@@ -2900,7 +2974,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.788,
+   "latency_s": 0.666,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2909,7 +2983,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000773
    },
    "correct": false,
@@ -2923,6 +2997,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT DISTINCT c.region FROM public.country c JOIN public.countrylanguage cl ON cl.countrycode = c.code WHERE cl.language IN ('Dutch', 'English') ORDER BY c.region",
    "attempts": [
     "SELECT DISTINCT c.region FROM public.country c JOIN public.countrylanguage cl ON cl.countrycode = c.code WHERE cl.language IN ('Dutch', 'English') ORDER BY c.region"
@@ -2940,7 +3015,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.224,
+   "latency_s": 0.635,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -2949,7 +3024,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001019
    },
    "correct": true,
@@ -2963,9 +3038,10 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
-   "sql": "SELECT c.name AS country_name, c.surfacearea AS surface_area FROM country c WHERE c.surfacearea > (SELECT MAX(e.surfacearea) FROM country e WHERE e.continent = 'Europe') ORDER BY c.surfacearea DESC",
+   "ambiguity_types": [],
+   "sql": "SELECT c.name AS country_name FROM public.country c WHERE c.surfacearea > (SELECT MAX(e.surfacearea) FROM public.country e WHERE e.continent = 'Europe') ORDER BY c.surfacearea DESC",
    "attempts": [
-    "SELECT c.name AS country_name, c.surfacearea AS surface_area FROM country c WHERE c.surfacearea > (SELECT MAX(e.surfacearea) FROM country e WHERE e.continent = 'Europe') ORDER BY c.surfacearea DESC"
+    "SELECT c.name AS country_name FROM public.country c WHERE c.surfacearea > (SELECT MAX(e.surfacearea) FROM public.country e WHERE e.continent = 'Europe') ORDER BY c.surfacearea DESC"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -2980,17 +3056,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.804,
+   "latency_s": 6.826,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       5640,
-      1208
+      834
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001168
+    "cached_calls": 1,
+    "cost_usd": 0.000981
    },
    "correct": false,
    "correct_relaxed": false,
@@ -3003,6 +3079,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT DISTINCT ci.name AS city_name FROM city ci JOIN country co ON co.code = ci.countrycode WHERE co.continent = 'Asia' AND EXISTS (SELECT 1 FROM countrylanguage cl WHERE cl.countrycode = co.code AND cl.language = 'Chinese' AND cl.isofficial = 'T') ORDER BY city_name",
    "attempts": [
     "SELECT DISTINCT ci.name AS city_name FROM city ci JOIN country co ON co.code = ci.countrycode WHERE co.continent = 'Asia' AND EXISTS (SELECT 1 FROM countrylanguage cl WHERE cl.countrycode = co.code AND cl.language = 'Chinese' AND cl.isofficial = 'T') ORDER BY city_name"
@@ -3020,7 +3097,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.828,
+   "latency_s": 0.601,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3029,7 +3106,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.001072
    },
    "correct": false,
@@ -3043,9 +3120,10 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
-   "sql": "SELECT o.record_company, COUNT(*) AS orchestra_count FROM public.orchestra o WHERE o.record_company IS NOT NULL GROUP BY o.record_company ORDER BY orchestra_count DESC LIMIT 1",
+   "ambiguity_types": [],
+   "sql": "WITH counts AS (SELECT record_company, COUNT(*) AS orchestra_count FROM public.orchestra WHERE record_company IS NOT NULL GROUP BY record_company) SELECT c.record_company, c.orchestra_count FROM counts c WHERE c.orchestra_count = (SELECT MAX(orchestra_count) FROM counts) ORDER BY c.record_company",
    "attempts": [
-    "SELECT o.record_company, COUNT(*) AS orchestra_count FROM public.orchestra o WHERE o.record_company IS NOT NULL GROUP BY o.record_company ORDER BY orchestra_count DESC LIMIT 1"
+    "WITH counts AS (SELECT record_company, COUNT(*) AS orchestra_count FROM public.orchestra WHERE record_company IS NOT NULL GROUP BY record_company) SELECT c.record_company, c.orchestra_count FROM counts c WHERE c.orchestra_count = (SELECT MAX(orchestra_count) FROM counts) ORDER BY c.record_company"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3060,17 +3138,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.554,
+   "latency_s": 5.302,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6968,
-      680
+      859
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001037
+    "cached_calls": 1,
+    "cost_usd": 0.001126
    },
    "correct": false,
    "correct_relaxed": true,
@@ -3083,9 +3161,10 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
-   "sql": "SELECT o.orchestra FROM public.orchestra o WHERE NOT EXISTS (SELECT 1 FROM public.performance p WHERE p.orchestra_id = o.orchestra_id)",
+   "ambiguity_types": [],
+   "sql": "SELECT o.orchestra AS orchestra_name FROM public.orchestra o WHERE NOT EXISTS (SELECT 1 FROM public.performance p WHERE p.orchestra_id = o.orchestra_id) ORDER BY o.orchestra",
    "attempts": [
-    "SELECT o.orchestra FROM public.orchestra o WHERE NOT EXISTS (SELECT 1 FROM public.performance p WHERE p.orchestra_id = o.orchestra_id)"
+    "SELECT o.orchestra AS orchestra_name FROM public.orchestra o WHERE NOT EXISTS (SELECT 1 FROM public.performance p WHERE p.orchestra_id = o.orchestra_id) ORDER BY o.orchestra"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3101,17 +3180,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.658,
+   "latency_s": 3.896,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       7214,
-      369
+      413
      ]
     },
     "calls": 3,
     "cached_calls": 1,
-    "cost_usd": 0.000906
+    "cost_usd": 0.000928
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3124,6 +3203,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT h.id AS id FROM public.highschooler h WHERE h.id IN (SELECT f.student_id FROM public.friend f) AND h.id IN (SELECT l.liked_id FROM public.likes l) ORDER BY h.id",
    "attempts": [
     "SELECT h.id AS id FROM public.highschooler h WHERE h.id IN (SELECT f.student_id FROM public.friend f) AND h.id IN (SELECT l.liked_id FROM public.likes l) ORDER BY h.id"
@@ -3141,7 +3221,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.491,
+   "latency_s": 0.667,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3150,7 +3230,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000995
    },
    "correct": true,
@@ -3164,6 +3244,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT d.name AS dog_name FROM public.dogs d LEFT JOIN (SELECT t.dog_id, SUM(t.cost_of_treatment) AS total_cost FROM public.treatments t GROUP BY t.dog_id) s ON s.dog_id = d.dog_id WHERE COALESCE(s.total_cost, 0) <= 1000 ORDER BY d.name",
    "attempts": [
     "SELECT d.name AS dog_name FROM public.dogs d LEFT JOIN (SELECT t.dog_id, SUM(t.cost_of_treatment) AS total_cost FROM public.treatments t GROUP BY t.dog_id) s ON s.dog_id = d.dog_id WHERE COALESCE(s.total_cost, 0) <= 1000 ORDER BY d.name"
@@ -3180,17 +3261,17 @@
        {
         "id": "a1",
         "type": "scope",
-        "span": "cost their owner more than 1000 for treatment",
+        "span": "cost their owner more than 1000",
         "options": [
          {
           "id": "a1o1",
-          "label": "Per dog",
-          "description": "Считать общую стоимость лечений каждой собаки отдельно и брать собак, у которых эта сумма не больше 1000."
+          "label": "Сумма по собаке",
+          "description": "Считаем общую стоимость лечения каждой собаки отдельно"
          },
          {
           "id": "a1o2",
-          "label": "Per owner",
-          "description": "Считать суммарные расходы владельца на лечение всех его собак и брать собак тех владельцев, у которых эта сумма не больше 1000."
+          "label": "Сумма по владельцу",
+          "description": "Считаем общую стоимость лечения всех собак владельца вместе"
          }
         ]
        }
@@ -3206,29 +3287,29 @@
    ],
    "asked_clarification": true,
    "linked_tables": [
-    "treatments",
     "dogs",
+    "treatments",
     "treatment_types",
     "owners",
     "breeds"
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 12.78,
+   "latency_s": 4.674,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      15666,
-      1728
+      15660,
+      1590
      ],
      "gpt-4.1-2025-04-14": [
-      577,
+      554,
       25
      ]
     },
     "calls": 5,
-    "cached_calls": 1,
-    "cost_usd": 0.003785
+    "cached_calls": 3,
+    "cost_usd": 0.003669
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3241,6 +3322,7 @@
    "difficulty": "hard",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT citizenship, COUNT(*) AS singer_count FROM public.singer GROUP BY citizenship ORDER BY singer_count DESC LIMIT 1",
    "attempts": [
     "SELECT citizenship, COUNT(*) AS singer_count FROM public.singer GROUP BY citizenship ORDER BY singer_count DESC LIMIT 1"
@@ -3257,7 +3339,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.045,
+   "latency_s": 0.765,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3266,7 +3348,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000762
    },
    "correct": false,
@@ -3280,9 +3362,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT singer.name, singer.country, singer.age FROM public.singer AS singer ORDER BY singer.age DESC",
+   "ambiguity_types": [],
+   "sql": "SELECT s.name, s.country, s.age FROM public.singer s ORDER BY s.age DESC",
    "attempts": [
-    "SELECT singer.name, singer.country, singer.age FROM public.singer AS singer ORDER BY singer.age DESC"
+    "SELECT s.name, s.country, s.age FROM public.singer s ORDER BY s.age DESC"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3297,17 +3380,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.103,
+   "latency_s": 3.569,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6041,
-      309
+      299
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000759
+    "cached_calls": 1,
+    "cost_usd": 0.000754
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3320,9 +3403,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT s.name, s.country, s.age FROM public.singer s ORDER BY s.age DESC",
+   "ambiguity_types": [],
+   "sql": "SELECT s.name, s.country, s.age FROM singer s ORDER BY s.age DESC",
    "attempts": [
-    "SELECT s.name, s.country, s.age FROM public.singer s ORDER BY s.age DESC"
+    "SELECT s.name, s.country, s.age FROM singer s ORDER BY s.age DESC"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3333,22 +3417,21 @@
    "linked_tables": [
     "singer",
     "concert",
-    "singer_in_concert",
-    "stadium"
+    "singer_in_concert"
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.15,
+   "latency_s": 2.126,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      6534,
-      288
+      6026,
+      293
      ]
     },
     "calls": 3,
-    "cached_calls": 1,
-    "cost_usd": 0.000797
+    "cached_calls": 2,
+    "cost_usd": 0.000749
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3361,6 +3444,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT AVG(s.capacity) AS average_capacity, MAX(s.capacity) AS max_capacity FROM public.stadium s",
    "attempts": [
     "SELECT AVG(s.capacity) AS average_capacity, MAX(s.capacity) AS max_capacity FROM public.stadium s"
@@ -3379,17 +3463,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.112,
+   "latency_s": 3.123,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6525,
-      279
+      286
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000792
+    "cached_calls": 1,
+    "cost_usd": 0.000796
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3402,6 +3486,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(hp.petid) AS pet_count FROM public.has_pet AS hp JOIN public.student AS s ON s.stuid = hp.stuid WHERE s.age > 20",
    "attempts": [
     "SELECT COUNT(hp.petid) AS pet_count FROM public.has_pet AS hp JOIN public.student AS s ON s.stuid = hp.stuid WHERE s.age > 20"
@@ -3419,7 +3504,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.134,
+   "latency_s": 0.706,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3428,7 +3513,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000794
    },
    "correct": true,
@@ -3442,6 +3527,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT pets.petid, pets.weight FROM public.pets AS pets WHERE pets.pet_age > 1 ORDER BY pets.petid",
    "attempts": [
     "SELECT pets.petid, pets.weight FROM public.pets AS pets WHERE pets.pet_age > 1 ORDER BY pets.petid"
@@ -3459,7 +3545,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.761,
+   "latency_s": 0.572,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3468,7 +3554,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.00074
    },
    "correct": true,
@@ -3482,6 +3568,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT c.contid AS continent_id, c.continent AS continent_name, COUNT(co.countryid) AS country_count FROM public.continents c LEFT JOIN public.countries co ON co.continent = c.contid GROUP BY c.contid, c.continent ORDER BY c.contid",
    "attempts": [
     "SELECT c.contid AS continent_id, c.continent AS continent_name, COUNT(co.countryid) AS country_count FROM public.continents c LEFT JOIN public.countries co ON co.continent = c.contid GROUP BY c.contid, c.continent ORDER BY c.contid"
@@ -3497,21 +3584,21 @@
     "continents",
     "model_list",
     "car_makers",
-    "car_names"
+    "cars_data"
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.153,
+   "latency_s": 3.964,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      5776,
-      396
+      5894,
+      453
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000776
+    "cached_calls": 1,
+    "cost_usd": 0.000816
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3524,6 +3611,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT horsepower FROM public.cars_data ORDER BY accelerate DESC LIMIT 1",
    "attempts": [
     "SELECT horsepower FROM public.cars_data ORDER BY accelerate DESC LIMIT 1"
@@ -3543,7 +3631,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.632,
+   "latency_s": 0.669,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3552,7 +3640,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000845
    },
    "correct": true,
@@ -3566,6 +3654,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT airports.city, airports.country FROM public.airports AS airports WHERE airports.airportname ILIKE '%Alton%'",
    "attempts": [
     "SELECT airports.city, airports.country FROM public.airports AS airports WHERE airports.airportname ILIKE '%Alton%'"
@@ -3583,7 +3672,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 2.652,
+   "latency_s": 0.588,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3592,7 +3681,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000933
    },
    "correct": false,
@@ -3606,9 +3695,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT a.airline, COUNT(f.flightno) AS flights_count FROM public.airlines a LEFT JOIN public.flights f ON f.airline = a.uid GROUP BY a.uid, a.airline HAVING COUNT(f.flightno) < 200 ORDER BY flights_count DESC, a.airline",
+   "ambiguity_types": [],
+   "sql": "SELECT a.airline, COUNT(f.flightno) AS flight_count FROM public.airlines a LEFT JOIN public.flights f ON f.airline = a.uid GROUP BY a.uid, a.airline HAVING COUNT(f.flightno) < 200 ORDER BY flight_count DESC, a.airline",
    "attempts": [
-    "SELECT a.airline, COUNT(f.flightno) AS flights_count FROM public.airlines a LEFT JOIN public.flights f ON f.airline = a.uid GROUP BY a.uid, a.airline HAVING COUNT(f.flightno) < 200 ORDER BY flights_count DESC, a.airline"
+    "SELECT a.airline, COUNT(f.flightno) AS flight_count FROM public.airlines a LEFT JOIN public.flights f ON f.airline = a.uid GROUP BY a.uid, a.airline HAVING COUNT(f.flightno) < 200 ORDER BY flight_count DESC, a.airline"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3623,17 +3713,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 4.179,
+   "latency_s": 7.617,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       5843,
-      1284
+      1158
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001226
+    "cached_calls": 1,
+    "cost_usd": 0.001163
    },
    "correct": false,
    "correct_relaxed": true,
@@ -3646,6 +3736,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS document_count FROM public.documents d JOIN public.templates t ON d.template_id = t.template_id WHERE t.template_type_code = 'PPT'",
    "attempts": [
     "SELECT COUNT(*) AS document_count FROM public.documents d JOIN public.templates t ON d.template_id = t.template_id WHERE t.template_type_code = 'PPT'"
@@ -3664,7 +3755,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.871,
+   "latency_s": 0.603,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3673,7 +3764,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000856
    },
    "correct": true,
@@ -3687,9 +3778,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT t.template_type_code FROM public.documents d JOIN public.templates t ON d.template_id = t.template_id WHERE d.document_name = 'Data base'",
+   "ambiguity_types": [],
+   "sql": "SELECT t.template_type_code AS template_type_code FROM public.documents d JOIN public.templates t ON d.template_id = t.template_id WHERE d.document_name = 'Data base'",
    "attempts": [
-    "SELECT t.template_type_code FROM public.documents d JOIN public.templates t ON d.template_id = t.template_id WHERE d.document_name = 'Data base'"
+    "SELECT t.template_type_code AS template_type_code FROM public.documents d JOIN public.templates t ON d.template_id = t.template_id WHERE d.document_name = 'Data base'"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3705,17 +3797,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.595,
+   "latency_s": 3.521,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6994,
-      303
+      314
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000851
+    "cached_calls": 1,
+    "cost_usd": 0.000856
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3728,6 +3820,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT DISTINCT rtt.template_type_description FROM public.ref_template_types rtt JOIN public.templates t ON t.template_type_code = rtt.template_type_code WHERE t.template_id IN (SELECT d.template_id FROM public.documents d WHERE d.template_id IS NOT NULL) ORDER BY rtt.template_type_description",
    "attempts": [
     "SELECT DISTINCT rtt.template_type_description FROM public.ref_template_types rtt JOIN public.templates t ON t.template_type_code = rtt.template_type_code WHERE t.template_id IN (SELECT d.template_id FROM public.documents d WHERE d.template_id IS NOT NULL) ORDER BY rtt.template_type_description"
@@ -3746,7 +3839,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.871,
+   "latency_s": 0.584,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3755,7 +3848,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000942
    },
    "correct": true,
@@ -3769,9 +3862,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT p.paragraph_id, p.paragraph_text FROM public.paragraphs p JOIN public.documents d ON p.document_id = d.document_id WHERE d.document_name = 'Welcome to NY' ORDER BY p.paragraph_id",
+   "ambiguity_types": [],
+   "sql": "SELECT p.paragraph_id, p.paragraph_text FROM public.paragraphs p JOIN public.documents d ON p.document_id = d.document_id WHERE d.document_name = 'Welcome to NY'",
    "attempts": [
-    "SELECT p.paragraph_id, p.paragraph_text FROM public.paragraphs p JOIN public.documents d ON p.document_id = d.document_id WHERE d.document_name = 'Welcome to NY' ORDER BY p.paragraph_id"
+    "SELECT p.paragraph_id, p.paragraph_text FROM public.paragraphs p JOIN public.documents d ON p.document_id = d.document_id WHERE d.document_name = 'Welcome to NY'"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3785,17 +3879,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.94,
+   "latency_s": 3.518,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
-      5807,
-      369
+      5805,
+      342
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000765
+    "cached_calls": 1,
+    "cost_usd": 0.000752
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3808,6 +3902,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT m.year AS year, COUNT(*) AS matches_count FROM public.matches m GROUP BY m.year ORDER BY m.year",
    "attempts": [
     "SELECT m.year AS year, COUNT(*) AS matches_count FROM public.matches m GROUP BY m.year ORDER BY m.year"
@@ -3824,7 +3919,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.817,
+   "latency_s": 0.516,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -3833,7 +3928,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000732
    },
    "correct": true,
@@ -3847,6 +3942,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT t.transcript_date, t.other_details FROM public.transcripts t ORDER BY t.transcript_date ASC LIMIT 1",
    "attempts": [
     "SELECT t.transcript_date, t.other_details FROM public.transcripts t ORDER BY t.transcript_date ASC LIMIT 1"
@@ -3866,17 +3962,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.99,
+   "latency_s": 4.984,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       8462,
-      537
+      580
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001115
+    "cached_calls": 1,
+    "cost_usd": 0.001136
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3889,9 +3985,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT episode, rating FROM public.tv_series ORDER BY rating::numeric DESC LIMIT 3",
+   "ambiguity_types": [],
+   "sql": "SELECT t.episode AS episode, t.rating::numeric AS rating FROM public.tv_series AS t ORDER BY t.rating::numeric DESC LIMIT 3",
    "attempts": [
-    "SELECT episode, rating FROM public.tv_series ORDER BY rating::numeric DESC LIMIT 3"
+    "SELECT t.episode AS episode, t.rating::numeric AS rating FROM public.tv_series AS t ORDER BY t.rating::numeric DESC LIMIT 3"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3904,17 +4001,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 4.332,
+   "latency_s": 4.625,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6124,
-      523
+      630
      ]
     },
     "calls": 3,
     "cached_calls": 1,
-    "cost_usd": 0.000874
+    "cost_usd": 0.000927
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3927,9 +4024,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT tc.series_name FROM public.tv_series ts JOIN public.tv_channel tc ON ts.channel = tc.id WHERE ts.episode = 'A Love of a Lifetime'",
+   "ambiguity_types": [],
+   "sql": "SELECT tv_channel.series_name FROM public.tv_series JOIN public.tv_channel ON tv_series.channel = tv_channel.id WHERE tv_series.episode = 'A Love of a Lifetime'",
    "attempts": [
-    "SELECT tc.series_name FROM public.tv_series ts JOIN public.tv_channel tc ON ts.channel = tc.id WHERE ts.episode = 'A Love of a Lifetime'"
+    "SELECT tv_channel.series_name FROM public.tv_series JOIN public.tv_channel ON tv_series.channel = tv_channel.id WHERE tv_series.episode = 'A Love of a Lifetime'"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3943,17 +4041,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.596,
+   "latency_s": 2.634,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6971,
-      330
+      332
      ]
     },
     "calls": 3,
-    "cached_calls": 1,
-    "cost_usd": 0.000862
+    "cached_calls": 2,
+    "cost_usd": 0.000863
    },
    "correct": true,
    "correct_relaxed": true,
@@ -3966,9 +4064,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT tv_channel.package_option, tv_channel.series_name FROM public.tv_channel WHERE tv_channel.hight_definition_tv = 'yes'",
+   "ambiguity_types": [],
+   "sql": "SELECT tc.package_option AS package_option, tc.series_name AS series_name FROM public.tv_channel AS tc WHERE tc.hight_definition_tv = 'yes' ORDER BY tc.series_name",
    "attempts": [
-    "SELECT tv_channel.package_option, tv_channel.series_name FROM public.tv_channel WHERE tv_channel.hight_definition_tv = 'yes'"
+    "SELECT tc.package_option AS package_option, tc.series_name AS series_name FROM public.tv_channel AS tc WHERE tc.hight_definition_tv = 'yes' ORDER BY tc.series_name"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -3982,17 +4081,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 4.651,
+   "latency_s": 9.241,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       6942,
-      677
+      743
      ]
     },
     "calls": 3,
     "cached_calls": 1,
-    "cost_usd": 0.001033
+    "cost_usd": 0.001066
    },
    "correct": true,
    "correct_relaxed": true,
@@ -4005,6 +4104,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(*) AS official_language_count FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.name = 'Afghanistan' AND cl.isofficial = 'T'",
    "attempts": [
     "SELECT COUNT(*) AS official_language_count FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.name = 'Afghanistan' AND cl.isofficial = 'T'"
@@ -4022,7 +4122,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.979,
+   "latency_s": 0.641,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -4031,7 +4131,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000733
    },
    "correct": true,
@@ -4045,6 +4145,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT COUNT(DISTINCT cl.language) AS official_language_count FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.indepyear < 1930 AND cl.isofficial = 'T'",
    "attempts": [
     "SELECT COUNT(DISTINCT cl.language) AS official_language_count FROM public.countrylanguage cl JOIN public.country c ON c.code = cl.countrycode WHERE c.indepyear < 1930 AND cl.isofficial = 'T'"
@@ -4062,17 +4163,17 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.349,
+   "latency_s": 5.954,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       5652,
-      854
+      821
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.000992
+    "cached_calls": 1,
+    "cost_usd": 0.000976
    },
    "correct": true,
    "correct_relaxed": true,
@@ -4085,6 +4186,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT country.name AS name, country.indepyear AS independence_year, country.surfacearea AS surface_area FROM public.country AS country ORDER BY country.population ASC LIMIT 1",
    "attempts": [
     "SELECT country.name AS name, country.indepyear AS independence_year, country.surfacearea AS surface_area FROM public.country AS country ORDER BY country.population ASC LIMIT 1"
@@ -4102,7 +4204,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.88,
+   "latency_s": 0.558,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -4111,7 +4213,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000807
    },
    "correct": true,
@@ -4125,6 +4227,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT l.student_id, COUNT(*) AS like_count FROM public.likes l GROUP BY l.student_id ORDER BY l.student_id",
    "attempts": [
     "SELECT l.student_id, COUNT(*) AS like_count FROM public.likes l GROUP BY l.student_id ORDER BY l.student_id"
@@ -4142,7 +4245,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.716,
+   "latency_s": 0.635,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -4151,7 +4254,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000703
    },
    "correct": true,
@@ -4165,9 +4268,10 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
-   "sql": "SELECT t.cost_of_treatment AS cost_of_treatment, t.date_of_treatment AS treatment_date FROM public.treatments t ORDER BY t.date_of_treatment DESC LIMIT 1",
+   "ambiguity_types": [],
+   "sql": "SELECT t.cost_of_treatment AS treatment_cost FROM public.treatments t ORDER BY t.date_of_treatment::timestamp DESC LIMIT 1",
    "attempts": [
-    "SELECT t.cost_of_treatment AS cost_of_treatment, t.date_of_treatment AS treatment_date FROM public.treatments t ORDER BY t.date_of_treatment DESC LIMIT 1"
+    "SELECT t.cost_of_treatment AS treatment_cost FROM public.treatments t ORDER BY t.date_of_treatment::timestamp DESC LIMIT 1"
    ],
    "n_attempts": 1,
    "executed": true,
@@ -4185,21 +4289,21 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 3.836,
+   "latency_s": 9.103,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
       13241,
-      959
+      669
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
-    "cost_usd": 0.001804
+    "cached_calls": 1,
+    "cost_usd": 0.001659
    },
-   "correct": false,
+   "correct": true,
    "correct_relaxed": true,
-   "first_attempt_correct": false,
+   "first_attempt_correct": true,
    "schema_recall": 1.0,
    "schema_full_recall": true
   },
@@ -4208,6 +4312,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT s.name AS singer_name FROM public.singer s ORDER BY s.net_worth_millions DESC NULLS LAST LIMIT 1",
    "attempts": [
     "SELECT s.name AS singer_name FROM public.singer s ORDER BY s.net_worth_millions DESC NULLS LAST LIMIT 1"
@@ -4224,7 +4329,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.806,
+   "latency_s": 0.722,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -4233,7 +4338,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.0007
    },
    "correct": true,
@@ -4247,6 +4352,7 @@
    "difficulty": "medium",
    "kind": null,
    "lang": null,
+   "ambiguity_types": [],
    "sql": "SELECT s.name FROM public.singer s JOIN public.song so ON so.singer_id = s.singer_id GROUP BY s.singer_id, s.name HAVING COUNT(so.song_id) > 1 ORDER BY s.name",
    "attempts": [
     "SELECT s.name FROM public.singer s JOIN public.song so ON so.singer_id = s.singer_id GROUP BY s.singer_id, s.name HAVING COUNT(so.song_id) > 1 ORDER BY s.name"
@@ -4263,7 +4369,7 @@
    ],
    "validation_failures": [],
    "answer": "",
-   "latency_s": 1.744,
+   "latency_s": 0.623,
    "usage": {
     "tokens": {
      "claude-haiku-5-5": [
@@ -4272,7 +4378,7 @@
      ]
     },
     "calls": 3,
-    "cached_calls": 2,
+    "cached_calls": 3,
     "cost_usd": 0.000718
    },
    "correct": true,

@@ -21,6 +21,20 @@ log = structlog.get_logger()
 
 SCORING_TIMEOUT = "30s"
 SNAPSHOTS = DATA / "snapshots"
+CONNECT_RETRIES = 20
+
+
+async def _connect(*args: Any, **kwargs: Any) -> asyncpg.Connection:
+    """Подключение с повтором: когда ответы идут из кэша, пулы разных баз вместе
+    упираются в лимит соединений роли; ждём, пока простаивающие соединения закроются."""
+    for attempt in range(CONNECT_RETRIES):
+        try:
+            return await asyncpg.connect(*args, **kwargs)
+        except asyncpg.TooManyConnectionsError:
+            if attempt == CONNECT_RETRIES - 1:
+                raise
+            await asyncio.sleep(0.25 * (attempt + 1))
+    raise AssertionError("unreachable")
 
 
 @dataclass
@@ -49,13 +63,18 @@ class Resources:
         # у роли s2d_reader лимит 20 соединений на кластер (demo_db/roles.sql), а баз в
         # прогоне до 20: пулы маленькие и закрывают простаивающие соединения через секунду
         pool = await asyncpg.create_pool(
-            target_url(name), min_size=0, max_size=2, max_inactive_connection_lifetime=1.0
+            target_url(name),
+            min_size=0,
+            max_size=2,
+            max_inactive_connection_lifetime=1.0,
+            connect=_connect,
         )
         scoring = await asyncpg.create_pool(
             target_url(name),
             min_size=0,
             max_size=1,
             max_inactive_connection_lifetime=1.0,
+            connect=_connect,
             server_settings={"statement_timeout": SCORING_TIMEOUT},
         )
         snapshot = await self._snapshot(name, pool)
