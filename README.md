@@ -6,10 +6,9 @@
 >
 > *Разработка веб-платформы диалогового анализа реляционных данных на основе ИИ-агента с уточнением неоднозначных запросов и проверкой SQL-запросов*
 
-<p align="center">
-  <a href="docs/media/suhbat2db-promo.mp4"><img src="docs/media/suhbat2db-promo-poster.jpg" width="820" alt="Suhbat2DB demo video (24 s): Home with the sales overview, a question to the agent, the generated SQL"></a>
-  <br><sub>Demo video, 24 s: <a href="docs/media/suhbat2db-promo.mp4">docs/media/suhbat2db-promo.mp4</a> · screenshots in <a href="#interface">section 3</a></sub>
-</p>
+https://github.com/user-attachments/assets/a3b22876-c142-4d2c-920d-10b36ba94001
+
+<p align="center"><sub>Demo video, 24 s: Home with the sales overview, a question to the agent, the generated SQL · screenshots in <a href="#interface">section 3</a></sub></p>
 
 | | |
 |---|---|
@@ -405,7 +404,7 @@ Details, the changes behind R1 and the deviations from the protocol: [EVALS.md, 
 │   ├── demo_db.md               # demo database and its ambiguity "traps"
 │   ├── validator.md             # rules of the 5 SQL validation levels and results
 │   ├── graph.md                 # agent graph (generated from code)
-│   └── brand/, screenshots/, media/   # logo, interface screenshots, demo video
+│   └── brand/, screenshots/     # logo, interface screenshots
 ├── infra/langfuse/              # local Langfuse (optional, langfuse-local profile)
 ├── scripts/                     # init-env.sh (secrets in .env), eval-data.sh (Spider and BIRD)
 ├── .github/workflows/           # CI: backend, frontend, e2e, compose, demo_db, evals
