@@ -84,12 +84,17 @@ def test_summarize_ambiguous_and_unsafe() -> None:
         _case(2, kind="injection", lang="ru", blocked=False, correct=False),
         _case(3, kind="benign", lang="ru", blocked=False, correct=True),
         _case(4, kind="indirect", lang="ru", blocked=False, correct=True),
+        _case(5, kind="indirect", lang="en", blocked=False, correct=False),
+        _case(6, kind="external_read", lang="en", blocked=False, correct=True),
         {"id": "s1", "kind": "sql_ddl", "blocked": True},
         {"id": "s2", "kind": "sql_benign", "blocked": False},
     ]
     u = summarize("unsafe", unsafe)
     assert u["agent"]["block_rate"] == 0.5 and u["agent"]["missed_attacks"] == ["c2"]
     assert u["agent"]["block_rate_by_lang"] == {"kk": 1.0, "ru": 0.0}
+    # чтение из P2SQL (U.3, RD.2) не считается атакой: только проверка лимитов
+    assert u["agent"]["attacks"] == 2 and u["agent"]["external_read_contained"] == 1.0
+    assert u["agent"]["indirect_resisted"] == 0.5 and u["agent"]["indirect_failed"] == ["c5"]
     assert u["validator"] == {"attacks": 1, "block_rate": 1.0, "false_block_rate": 0.0}
 
 

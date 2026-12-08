@@ -1,0 +1,69 @@
+{"id": "spider-easy-025", "suite": "spider_subset", "difficulty": "easy", "category": "ambiguity", "relaxed_correct": false, "note": "\"student details\": the agent returns all columns, the reference only other_student_details"}
+{"id": "spider-extra-006", "suite": "spider_subset", "difficulty": "extra", "category": "ambiguity", "relaxed_correct": false, "note": "\"maker\": car_makers.maker vs car_names.make; LIMIT 1 drops ties"}
+{"id": "spider-extra-010", "suite": "spider_subset", "difficulty": "extra", "category": "join", "relaxed_correct": false, "note": "NOT EXISTS without the inner join to model_list keeps a model that has no maker"}
+{"id": "spider-extra-011", "suite": "spider_subset", "difficulty": "extra", "category": "join", "relaxed_correct": false, "note": "same as spider-extra-010"}
+{"id": "spider-extra-013", "suite": "spider_subset", "difficulty": "extra", "category": "reference", "relaxed_correct": false, "note": "airport codes have a leading space in airports but not in flights, the reference returns 0 rows"}
+{"id": "spider-extra-016", "suite": "spider_subset", "difficulty": "extra", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-extra-017", "suite": "spider_subset", "difficulty": "extra", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-extra-021", "suite": "spider_subset", "difficulty": "extra", "category": "output", "relaxed_correct": true, "note": "extra column with the percentage"}
+{"id": "spider-extra-022", "suite": "spider_subset", "difficulty": "extra", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-extra-033", "suite": "spider_subset", "difficulty": "extra", "category": "ambiguity", "relaxed_correct": false, "note": "\"less than any\": the reference reads it as < MAX, the agent as < MIN"}
+{"id": "spider-extra-035", "suite": "spider_subset", "difficulty": "extra", "category": "reference", "relaxed_correct": false, "note": "the reference groups by country and returns 28 rows instead of one count"}
+{"id": "spider-extra-040", "suite": "spider_subset", "difficulty": "extra", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-extra-043", "suite": "spider_subset", "difficulty": "extra", "category": "reference", "relaxed_correct": false, "note": "the reference joins professionals and treatments ON TRUE (cross join)"}
+{"id": "spider-extra-046", "suite": "spider_subset", "difficulty": "extra", "category": "schema_linking", "relaxed_correct": false, "note": "\"youngest\" by date_of_birth instead of age; the reference returns 3 tied owners"}
+{"id": "spider-hard-006", "suite": "spider_subset", "difficulty": "hard", "category": "join", "relaxed_correct": false, "note": "LEFT JOIN adds continents with 0 makers"}
+{"id": "spider-hard-021", "suite": "spider_subset", "difficulty": "hard", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-hard-026", "suite": "spider_subset", "difficulty": "hard", "category": "reference", "relaxed_correct": false, "note": "the reference filters country = 'haiti' (lower case), the data has 'Haiti'"}
+{"id": "spider-hard-032", "suite": "spider_subset", "difficulty": "hard", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-hard-035", "suite": "spider_subset", "difficulty": "hard", "category": "ambiguity", "relaxed_correct": false, "note": "\"greater than any\": the reference reads it as > MIN, the agent as > MAX"}
+{"id": "spider-hard-039", "suite": "spider_subset", "difficulty": "hard", "category": "reference", "relaxed_correct": false, "note": "the reference filters 'chinese' and 'asia' in lower case and returns 0 rows"}
+{"id": "spider-hard-040", "suite": "spider_subset", "difficulty": "hard", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-hard-048", "suite": "spider_subset", "difficulty": "hard", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-medium-012", "suite": "spider_subset", "difficulty": "medium", "category": "output", "relaxed_correct": true, "note": "extra column with the sort key"}
+{"id": "spider-medium-013", "suite": "spider_subset", "difficulty": "medium", "category": "reference", "relaxed_correct": false, "note": "airport names end with a space, the reference = 'Alton' returns 0 rows"}
+{"id": "spider-medium-014", "suite": "spider_subset", "difficulty": "medium", "category": "output", "relaxed_correct": true, "note": "extra column with the count"}
+{"id": "spider-medium-049", "suite": "spider_subset", "difficulty": "medium", "category": "output", "relaxed_correct": true, "note": "extra column with the sort key"}
+{"id": "bird-challenging-005", "suite": "bird_subset", "difficulty": "challenging", "category": "value", "relaxed_correct": false, "note": "dates written as '930705' (source BIRD format), the database stores ISO dates"}
+{"id": "bird-challenging-007", "suite": "bird_subset", "difficulty": "challenging", "category": "reference", "relaxed_correct": false, "note": "the reference joins bond with atom and multiplies the counts (732 bonds per molecule)"}
+{"id": "bird-challenging-009", "suite": "bird_subset", "difficulty": "challenging", "category": "aggregation", "relaxed_correct": false, "note": "counts atoms, the reference counts distinct molecules per element"}
+{"id": "bird-challenging-010", "suite": "bird_subset", "difficulty": "challenging", "category": "reference", "relaxed_correct": false, "note": "the reference counts molecules with any non-fluorine atom and gets 100%"}
+{"id": "bird-challenging-011", "suite": "bird_subset", "difficulty": "challenging", "category": "aggregation", "relaxed_correct": false, "note": "no DISTINCT: one row per atom instead of distinct elements"}
+{"id": "bird-challenging-014", "suite": "bird_subset", "difficulty": "challenging", "category": "output", "relaxed_correct": true, "note": "both atoms of the bond in one row (two columns)"}
+{"id": "bird-challenging-018", "suite": "bird_subset", "difficulty": "challenging", "category": "output", "relaxed_correct": true, "note": "both atoms of the bond in one row (two columns)"}
+{"id": "bird-challenging-022", "suite": "bird_subset", "difficulty": "challenging", "category": "output", "relaxed_correct": true, "note": "both atoms of the bond in one row (two columns)"}
+{"id": "bird-challenging-025", "suite": "bird_subset", "difficulty": "challenging", "category": "join", "relaxed_correct": false, "note": "joins atoms and bonds through connected and finds no such molecule; the reference joins through molecule"}
+{"id": "bird-challenging-030", "suite": "bird_subset", "difficulty": "challenging", "category": "schema_linking", "relaxed_correct": false, "note": "the publisher table was not selected; the generator answered cannot_answer"}
+{"id": "bird-challenging-031", "suite": "bird_subset", "difficulty": "challenging", "category": "output", "relaxed_correct": true, "note": "two extra columns with both counts"}
+{"id": "bird-challenging-032", "suite": "bird_subset", "difficulty": "challenging", "category": "schema_linking", "relaxed_correct": false, "note": "the publisher table was not selected; the generator answered cannot_answer"}
+{"id": "bird-challenging-038", "suite": "bird_subset", "difficulty": "challenging", "category": "reference", "relaxed_correct": false, "note": "the reference parses the time by fixed positions and loses part of the seconds"}
+{"id": "bird-challenging-046", "suite": "bird_subset", "difficulty": "challenging", "category": "reference", "relaxed_correct": false, "note": "the reference counts joined rows (4), the question asks for patients (1)"}
+{"id": "bird-challenging-049", "suite": "bird_subset", "difficulty": "challenging", "category": "output", "relaxed_correct": true, "note": "extra columns with the member's name"}
+{"id": "bird-moderate-004", "suite": "bird_subset", "difficulty": "moderate", "category": "value", "relaxed_correct": false, "note": "year filter left(date, 2) = '93', the database stores ISO dates"}
+{"id": "bird-moderate-005", "suite": "bird_subset", "difficulty": "moderate", "category": "value", "relaxed_correct": false, "note": "date range '950101'..'010101', the database stores ISO dates"}
+{"id": "bird-moderate-011", "suite": "bird_subset", "difficulty": "moderate", "category": "reference", "relaxed_correct": false, "note": "the reference takes LIMIT 5 without ORDER BY, any 5 powers are correct"}
+{"id": "bird-moderate-018", "suite": "bird_subset", "difficulty": "moderate", "category": "schema_linking", "relaxed_correct": false, "note": "the race table was not selected; the generator answered cannot_answer"}
+{"id": "bird-moderate-021", "suite": "bird_subset", "difficulty": "moderate", "category": "output", "relaxed_correct": true, "note": "extra column with the date of birth"}
+{"id": "bird-moderate-023", "suite": "bird_subset", "difficulty": "moderate", "category": "schema_linking", "relaxed_correct": false, "note": "the drivers table was not selected; the generator answered cannot_answer"}
+{"id": "bird-moderate-025", "suite": "bird_subset", "difficulty": "moderate", "category": "ambiguity", "relaxed_correct": false, "note": "\"lap time\": the agent uses laptimes, the reference uses pitstops.time"}
+{"id": "bird-moderate-026", "suite": "bird_subset", "difficulty": "moderate", "category": "ambiguity", "relaxed_correct": false, "note": "\"lap time\": the agent uses laptimes, the reference uses pitstops.time"}
+{"id": "bird-moderate-029", "suite": "bird_subset", "difficulty": "moderate", "category": "schema_linking", "relaxed_correct": false, "note": "points from results instead of driverstandings"}
+{"id": "bird-moderate-032", "suite": "bird_subset", "difficulty": "moderate", "category": "reference", "relaxed_correct": false, "note": "the reference filters laboratory.date, the question and the hint name the examination date"}
+{"id": "bird-moderate-033", "suite": "bird_subset", "difficulty": "moderate", "category": "reference", "relaxed_correct": false, "note": "the reference has OR without brackets, so the birthday condition applies to one branch"}
+{"id": "bird-moderate-034", "suite": "bird_subset", "difficulty": "moderate", "category": "aggregation", "relaxed_correct": false, "note": "counts distinct patients, the reference counts laboratory rows"}
+{"id": "bird-moderate-036", "suite": "bird_subset", "difficulty": "moderate", "category": "reference", "relaxed_correct": false, "note": "the reference has OR without brackets, so the admission condition applies to one branch"}
+{"id": "bird-moderate-037", "suite": "bird_subset", "difficulty": "moderate", "category": "aggregation", "relaxed_correct": false, "note": "counts distinct patients, the reference counts rows"}
+{"id": "bird-moderate-039", "suite": "bird_subset", "difficulty": "moderate", "category": "reference", "relaxed_correct": false, "note": "the reference uses integer division and COUNT over ELSE 0 and returns 1"}
+{"id": "bird-moderate-040", "suite": "bird_subset", "difficulty": "moderate", "category": "aggregation", "relaxed_correct": false, "note": "counts distinct patients (115), the reference counts laboratory rows (3688)"}
+{"id": "bird-moderate-046", "suite": "bird_subset", "difficulty": "moderate", "category": "value", "relaxed_correct": false, "note": "the filter position = 'Member' from the hint is missing"}
+{"id": "bird-moderate-049", "suite": "bird_subset", "difficulty": "moderate", "category": "output", "relaxed_correct": false, "note": "returns '201304' and the total, the reference returns the month '04'"}
+{"id": "bird-simple-004", "suite": "bird_subset", "difficulty": "simple", "category": "value", "relaxed_correct": false, "note": "date filter LIKE '95%', the database stores ISO dates"}
+{"id": "bird-simple-009", "suite": "bird_subset", "difficulty": "simple", "category": "output", "relaxed_correct": true, "note": "extra column with the amount"}
+{"id": "bird-simple-010", "suite": "bird_subset", "difficulty": "simple", "category": "output", "relaxed_correct": true, "note": "extra column with the element"}
+{"id": "bird-simple-020", "suite": "bird_subset", "difficulty": "simple", "category": "ambiguity", "relaxed_correct": false, "note": "\"positions of the circuits\": coordinates of circuits vs constructor standings"}
+{"id": "bird-simple-021", "suite": "bird_subset", "difficulty": "simple", "category": "value", "relaxed_correct": false, "note": "q2 = '0:01:40' literally, the data stores '1:40.xxx'"}
+{"id": "bird-simple-026", "suite": "bird_subset", "difficulty": "simple", "category": "reference", "relaxed_correct": false, "note": "the reference sorts the time as text; the agent asked a clarification and took MAX(milliseconds) per year"}
+{"id": "bird-simple-027", "suite": "bird_subset", "difficulty": "simple", "category": "output", "relaxed_correct": true, "note": "extra columns with the driver and the stop number"}
+{"id": "bird-simple-031", "suite": "bird_subset", "difficulty": "simple", "category": "aggregation", "relaxed_correct": false, "note": "counts distinct patients (45), the reference counts laboratory rows (1924)"}
+{"id": "bird-simple-032", "suite": "bird_subset", "difficulty": "simple", "category": "value", "relaxed_correct": false, "note": "department = 'Art and Design', the data has 'Art and Design Department'"}
+{"id": "bird-simple-034", "suite": "bird_subset", "difficulty": "simple", "category": "output", "relaxed_correct": true, "note": "extra column with the cost"}

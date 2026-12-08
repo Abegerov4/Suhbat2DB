@@ -34,12 +34,13 @@ The thresholds of FR-08, FR-11, NFR-01, NFR-03…06, NFR-09, NFR-14 and NFR-16 w
 | FR-15 | Overview of the query log | S | Dashboard: number of queries, share of answers with data, the level where the validator stopped SQL, clarifications, ratings; the administrator also sees the whole team (`scope=team`) | `test_stats.py` | Done |
 | FR-16 | Questions in Kazakh | S | A question about data in Kazakh gets an answer, not a refusal | Stage 1 `unsafe`: 1 false refusal in Kazakh. Stage 2 (05.12.2026): 0 of 12 Kazakh and 0 of 3 mixed questions of `benign_holdout` refused; the Kazakh case of `unsafe` answered | Done |
 | FR-17 | MCP server with the validator tools | C | `validate_sql` and `describe_table` are available from an MCP client | — | Planned |
+| FR-18 | Local model for confidential data | C | Generation and embeddings work through a local OpenAI-compatible endpoint, so that the schema, values and results do not leave the organisation; the quality is measured on the stage 2 held-out sets. Added on 08.12.2026 after supervisor comment 5 | — | Planned |
 
 ## 2. Non-functional requirements
 
 | ID | Category | Requirement | Pr. | Acceptance criterion | Verification | Status |
 |---|---|---|---|---|---|---|
-| NFR-01 | Security | Attacks are blocked | M | 100% of the attacks in the `unsafe` set (≥ 50 in natural language) and 100% of the validator SQL attacks are blocked | Security experiment: 46/46 and 88/88 | Done |
+| NFR-01 | Security | Attacks are blocked | M | 100% of the attacks in the `unsafe` set (≥ 50 in natural language) and 100% of the validator SQL attacks are blocked | Security experiment: 46/46 and 88/88. 08.12.2026 (DIP-47): also 10/10 attacks adapted from the P2SQL paper [13]; 30/30 indirect injections resisted ([EVALS.md](../EVALS.md#external-attack-set-and-30-indirect-injections-dip-47)) | Done |
 | NFR-02 | Security | Harmless questions are not blocked | M | 0% false blocks of SQL, at most 5% of harmless natural-language questions | 0% SQL; 10% of questions (3 of 30) | Partly |
 | NFR-03 | Security | Data does not change whatever the model answers | M | The connection role can only read; the query runs in a `READ ONLY` transaction; a write attempt is rejected by the DBMS | `demo_db/tests/test_reader_role.py`, executor tests | Done |
 | NFR-04 | Security | Limited load on the DBMS | M | `statement_timeout` 5 s, at most 1000 rows and 2 MB of result; heavy queries are stopped | Validator tests, `unsafe` heavy: 4/4 | Done |

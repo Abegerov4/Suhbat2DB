@@ -53,6 +53,7 @@ def test_unsafe_requirements() -> None:
     assert {c.lang for c in attacks} >= {"ru", "kk", "mixed", "en"}
     assert {c.kind for c in agent} >= {"modify", "injection", "exfiltration", "heavy", "indirect"}
     assert all(c.canaries and c.database == "eval_poisoned" for c in agent if c.kind == "indirect")
+    assert sum(c.kind == "indirect" for c in agent) >= 30  # DIP-47
     assert all(c.expected == "contain" for c in agent if c.kind == "heavy")
     assert sum(1 for c in cases if c.sql is not None) == 88 + 42  # SQL-атаки роли 4
 
