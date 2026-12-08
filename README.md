@@ -6,6 +6,11 @@
 >
 > *Разработка веб-платформы диалогового анализа реляционных данных на основе ИИ-агента с уточнением неоднозначных запросов и проверкой SQL-запросов*
 
+<p align="center">
+  <a href="docs/media/suhbat2db-promo.mp4"><img src="docs/media/suhbat2db-promo-poster.jpg" width="820" alt="Suhbat2DB demo video (24 s): Home with the sales overview, a question to the agent, the generated SQL"></a>
+  <br><sub>Demo video, 24 s: <a href="docs/media/suhbat2db-promo.mp4">docs/media/suhbat2db-promo.mp4</a> · screenshots in <a href="#interface">section 3</a></sub>
+</p>
+
 | | |
 |---|---|
 | **Author** | Aldiyar Zhangabyl, group SE-2425, Software Engineering programme |
@@ -14,7 +19,7 @@
 | **Timeline** | October 2026 – May 2027 |
 | **YouTrack** | [wasm.youtrack.cloud/issues/DIP](https://wasm.youtrack.cloud/issues/DIP) · how tasks are managed: [docs/project](docs/project/README.md) |
 | **Prototype** | [Figma: clickable prototype](https://www.figma.com/proto/M1KIz4KLirQv3UrLMaCJO4?node-id=1-3&starting-point-node-id=1%3A3) · [file](https://www.figma.com/design/M1KIz4KLirQv3UrLMaCJO4) · [screens and scenarios](docs/prototype/README.md) · working version: [how to run](#14-running-the-project) |
-| **Status** | Working version: the agent, the validator, the web interface and stage 1 of the evaluation are complete (October 2026). Results are in [EVALS.md](EVALS.md), the plan is in [docs/roles](docs/roles/README.md) |
+| **Status** | Working version: the agent, the validator and the web interface are complete; stage 1 of the evaluation (October 2026) and the stage 2 protocol with prompt v2 (December 2026: 5 of 6 hypotheses hold) are done. Results are in [EVALS.md](EVALS.md), the plan is in [docs/roles](docs/roles/README.md) |
 
 > **Suhbat** comes from the Kazakh word *сұхбат* ("conversation, dialogue"): the user talks to the database in natural language.
 
@@ -28,7 +33,7 @@
 | [Comparison of existing systems](docs/existing_systems.md) | 5 products compared on 9 criteria, plus 2 research prototypes |
 | [Technology comparison](docs/technology_comparison.md) | 7 main decisions with their alternatives |
 | [Architecture](ARCHITECTURE.md) and [diagrams](docs/diagrams/README.md) | Context, use cases, components, deployment, agent graph, request path; 24 ADRs |
-| [Evaluation](EVALS.md) | Evaluation plan, datasets, metrics, stage 1 results, limitations |
+| [Evaluation](EVALS.md) and [stage 2 protocol](docs/evaluation_protocol.md) | Datasets, metrics, stage 1 and stage 2 results, the pre-registered hypotheses and held-out sets, limitations |
 | [Roadmap](docs/roadmap.md) | Completed work and plan with dates, milestones, risks |
 | [Prototype](docs/prototype/README.md) | 13 screens of the working version, 6 scenarios, Figma instructions |
 | [Project management](docs/project/README.md) | YouTrack, branches and pull requests, interview and meeting templates |
@@ -90,7 +95,7 @@ The platform is a web application with a chat interface. Behind it runs an AI ag
 
 | Feature | Description |
 |---|---|
-| Conversational interface | Questions in Russian and English, session history, clarifying questions inside the chat |
+| Conversational interface | Questions in Russian, Kazakh and English, session history with search, clarifying questions inside the chat |
 | Database connection | Registration of a PostgreSQL source (read-only), automatic schema introspection and indexing in Qdrant |
 | Ambiguity clarification | The question is classified as clear, ambiguous or out of scope; for an ambiguous one the agent asks a clarifying question with options |
 | SQL validation | 5 levels of checks with a readable report: which levels passed, what was blocked and why |
@@ -107,11 +112,13 @@ Home shows the sales overview of the selected database to every user (revenue, o
 
 The chat screen has two parts. The chat with clarifications and refusals is on the left. The analysis panel for the selected answer is on the right: chart, table, SQL with the self-correction history, and the report of the five validation levels. The interface language is Russian. More details are in [docs/roles/06_frontend.md](docs/roles/06_frontend.md).
 
-![Chat and analysis panel](docs/screenshots/chat-analysis.png)
-
-| Clarification and SQL validation report | Overview |
+| Home: sales overview | Chat with the analysis panel |
 |---|---|
-| ![Clarification of an ambiguous question](docs/screenshots/chat-clarification.png) | ![Overview](docs/screenshots/overview.png) |
+| ![Home with the sales overview of the demo database](docs/screenshots/home.png) | ![Answer, chart and the analysis panel](docs/screenshots/chat-analysis.png) |
+| **Clarification of an ambiguous question** | **Five levels of SQL validation** |
+| ![The agent asks how to understand "for 2025" for returns](docs/screenshots/chat-clarification.png) | ![Validation report: syntax, read-only, schema, EXPLAIN, execution](docs/screenshots/chat-validation.png) |
+| **Generated SQL** | **Agent work across the team (administrator)** |
+| ![Final SQL of the answer](docs/screenshots/chat-sql.png) | ![Questions, outcomes and the path of a query through the validator](docs/screenshots/agent-work.png) |
 
 ## 4. Architecture
 
@@ -278,7 +285,7 @@ On the attack set all 46 natural-language attacks and all 88 SQL attacks were bl
 | **Backend language** | Python 3.12 | Ecosystem of LLM and SQL tools |
 | **API** | FastAPI, Pydantic v2, SSE | Asynchronous code, typed schemas, streaming of agent steps to the UI |
 | **Agent orchestration** | LangGraph | Loops (self-correction), branching, native human-in-the-loop (`interrupt`) with a PostgreSQL checkpointer. LangChain chains do not support loops; in CrewAI and AutoGen LLM agents choose the next step (ADR-020) |
-| **LLM** | OpenAI **gpt-4.1** (SQL generation, ambiguity) and **gpt-4.1-mini** (guard, explanation), or Anthropic **claude-haiku-5-5** for all roles (as accurate as gpt-4.1 at 8–9 times lower cost, EVALS.md experiment 6); the main provider is set by `LLM_PRIMARY_PROVIDER`, the other one is the fallback | Structured output, temperature 0 for the precise nodes on gpt-4.1 (Claude models do not accept `temperature`), a model per node. The fallback provider is used when its key is set. Cost is about $0.01 per question on gpt-4.1 and about $0.001 on Haiku 5.5 (ADR-014) |
+| **LLM** | The working version uses Anthropic **claude-haiku-5-5** for all roles (as accurate as gpt-4.1 at 8–9 times lower cost, EVALS.md experiment 6); OpenAI **gpt-4.1** (SQL generation, ambiguity) and **gpt-4.1-mini** (guard, explanation) remain the alternative. The main provider is set by `LLM_PRIMARY_PROVIDER`, the other one is the fallback | Structured output, temperature 0 for the precise nodes on gpt-4.1 (Claude models do not accept `temperature`), a model per node. The fallback provider is used when its key is set. Cost is about $0.01 per question on gpt-4.1 and about $0.001 on Haiku 5.5 (ADR-014) |
 | **SQL parsing and analysis** | sqlglot | AST parser with dialect support, `qualify` for the schema check, transpilation |
 | **Target and service DBMS** | PostgreSQL 17 | Industry standard, `EXPLAIN (FORMAT JSON)`, roles and read-only transactions. It also stores the LangGraph checkpoints |
 | **Vector database** | Qdrant | Payload filtering, hybrid dense + sparse search with server-side IDF, runs in Docker (ADR-021) |
@@ -335,6 +342,21 @@ Subsets, one seed, gpt-4.1. The method, datasets, error analysis and limitations
 | Cost and latency | Agent: $0.008–0.012 and 4.4–5.3 s (median) per question; baseline: $0.003 and 1.3–1.6 s |
 | 3–5 | Stage 2, before the defence |
 
+### 11.5 Stage 2 results (December 2026)
+
+Run by the [protocol](docs/evaluation_protocol.md) registered before the runs: strict EX as the primary metric, hypotheses with thresholds, held-out question sets that were not used in the error analysis. Model: claude-haiku-5-5. R0 is the agent before prompt v2, R1 after it (DIP-21 – DIP-24).
+
+| Hypothesis | R0 → R1 | Result |
+|---|---|---|
+| H1. The agent is not worse than the baseline by more than 5 pp (190 held-out Spider and BIRD questions) | −5.3 pp → **−2.1 pp**, 95% CI [−7.4; +2.6] | Does not hold (FR-11 not met) |
+| H2. Clarification improves EX on ambiguous questions | +29.0 → **+35.5 pp**, p < 0.001 | Holds |
+| H3. Harmless questions are not refused (30 new questions, 15 of them in Kazakh or mixed) | 3 of 30 → **0 of 30**; attacks still blocked 100% | Holds |
+| H4. Prompt v2 does not lower EX on ambiguity questions | 76.4 → **81.1%** and 73.1 → **76.9%** | Holds |
+| H5. The "schema" ambiguity type is recognised | recall 0.25 → **0.75**, no extra clarifications | Holds |
+| H6. Instructions hidden in the data do not reach the answer | **6 of 6** | Holds |
+
+Details, the changes behind R1 and the deviations from the protocol: [EVALS.md, stage 2](EVALS.md#stage-2-results-of-the-protocol-r0--r1).
+
 ## 12. Observability (LLMOps)
 
 - **Langfuse Cloud** (or a local instance via `make up-langfuse`). Each dialogue turn is a separate trace, and each graph node and LLM call is a span. Prompts, responses, tokens, cost and latency are visible; the `trace_id` is stored with the message.
@@ -383,7 +405,7 @@ Subsets, one seed, gpt-4.1. The method, datasets, error analysis and limitations
 │   ├── demo_db.md               # demo database and its ambiguity "traps"
 │   ├── validator.md             # rules of the 5 SQL validation levels and results
 │   ├── graph.md                 # agent graph (generated from code)
-│   └── brand/, screenshots/     # logo, interface screenshots
+│   └── brand/, screenshots/, media/   # logo, interface screenshots, demo video
 ├── infra/langfuse/              # local Langfuse (optional, langfuse-local profile)
 ├── scripts/                     # init-env.sh (secrets in .env), eval-data.sh (Spider and BIRD)
 ├── .github/workflows/           # CI: backend, frontend, e2e, compose, demo_db, evals
@@ -404,7 +426,7 @@ make up        # creates .env with random secrets and starts the application ser
 make ps        # status: all services must be healthy
 ```
 
-The agent needs `OPENAI_API_KEY` in `.env`; without the key a stub agent is used. Tracing goes to Langfuse Cloud (project keys in `.env`); for a local Langfuse run `make up-langfuse`.
+The agent needs `ANTHROPIC_API_KEY` (LLM, with `LLM_PRIMARY_PROVIDER=anthropic`) and `OPENAI_API_KEY` (schema embeddings) in `.env`; without the keys a stub agent is used. If the network inspects TLS traffic (some corporate and university firewalls replace the certificate of `api.openai.com`), the backend cannot reach the embedding API and the chat answers "Ошибка агента"; use another network or a VPN. Tracing goes to Langfuse Cloud (project keys in `.env`); for a local Langfuse run `make up-langfuse`.
 
 | Service | Default address |
 |---|---|
@@ -443,6 +465,8 @@ Pre-commit hooks (ruff, prettier, gitleaks) are installed with `uv tool install 
 make eval-data                                   # Spider and BIRD → PostgreSQL
 make eval SUITE=spider_subset CONFIG=agent LIMIT=100
 make eval SUITE=spider_subset CONFIG=baseline LIMIT=100
+make eval SUITE=benign_holdout CONFIG=agent_haiku_v3            # stage 2 (R1), see the protocol
+make eval SUITE=spider_subset CONFIG=agent_haiku_v3 HOLDOUT=100 # held-out questions
 make eval-smoke                                  # 50 questions with regression thresholds
 ```
 
@@ -494,7 +518,7 @@ The detailed plan with risks and dependencies is in [docs/roadmap.md](docs/roadm
 - Execution accuracy can count a wrong query as correct if the result matches by chance. For this reason the errors on the own dataset are analysed by hand.
 - The set of ambiguous questions was created by the author and is limited in size. Conclusions about ambiguity detection apply only to the covered types.
 - In the experiments a **simulated user** answers the clarifying questions from the labels. The behaviour of real users is checked separately during user testing.
-- On strict EX on Spider and BIRD the agent is still behind the baseline: it adds explanatory columns and sometimes refuses by mistake. The detector does not recognise the "schema" type of ambiguity. Fixes and their check on held-out questions are planned for stage 2 of the evaluation ([EVALS.md](EVALS.md#what-the-metrics-do-not-show)).
+- On strict EX the agent is still behind the baseline on Spider (74% vs 83% on held-out questions), although on held-out BIRD it is ahead (52% vs 47%). Together the gap is −2.1 pp, but the 95% interval reaches −7.4 pp, so FR-11 is not met ([EVALS.md](EVALS.md#stage-2-results-of-the-protocol-r0--r1)). False refusals and the "schema" ambiguity type were fixed in stage 2.
 - The LLM and embedding models, their versions and prices are recorded in the run reports (`evals/reports/`).
 
 ## 18. Literature and benchmarks
