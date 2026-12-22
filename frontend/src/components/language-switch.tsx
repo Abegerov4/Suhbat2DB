@@ -24,11 +24,10 @@ export function LanguageSwitch() {
   const locale = useLocale();
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label={t("language")}
-        className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-muted-foreground ring-1 ring-border transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-      >
+      <DropdownMenuTrigger className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-muted-foreground ring-1 ring-border transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
         <Languages className="size-4" strokeWidth={1.5} aria-hidden />
+        {/* видимый текст входит в доступное имя (WCAG 2.5.3) */}
+        <span className="sr-only">{t("language")}: </span>
         {LOCALE_NAMES[locale]}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
