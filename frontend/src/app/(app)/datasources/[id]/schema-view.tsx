@@ -1,6 +1,13 @@
 "use client";
 
-import { ChevronRight, KeyRound, Link2, Search, Table2 } from "lucide-react";
+import {
+  ChevronRight,
+  KeyRound,
+  Link2,
+  Search,
+  SearchX,
+  Table2,
+} from "lucide-react";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -8,6 +15,13 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import {
   Collapsible,
   CollapsibleContent,
@@ -95,6 +109,20 @@ export function SchemaView() {
               <Skeleton key={i} className="h-14 rounded-xl" />
             ))}
           </div>
+        )}
+        {schema.isSuccess && query.trim() && tables.length === 0 && (
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <SearchX aria-hidden />
+              </EmptyMedia>
+              <EmptyTitle>Ничего не найдено</EmptyTitle>
+              <EmptyDescription>
+                Нет таблиц и столбцов по запросу «{query.trim()}». Попробуйте
+                другое слово.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         )}
         <div className="flex flex-col gap-3">
           {tables.map((t) => (

@@ -47,17 +47,21 @@ import { cn } from "@/lib/utils";
 
 const WEEK = 7 * 86_400_000;
 
-/** Статус по последнему диалогу: отдельного поля «онлайн» в системе нет. */
+/**
+ * Статус по последнему диалогу: отдельного поля «онлайн» в системе нет.
+ * Пола сотрудника система не знает, поэтому подписи без родовых окончаний
+ * («не начинал/не начинала»).
+ */
 function status(member: TeamMember) {
   if (!member.last_active_at)
-    return { label: "Ещё не начинал", className: "ring-1 ring-border" };
+    return { label: "Нет диалогов", className: "ring-1 ring-border" };
   if (Date.now() - new Date(member.last_active_at).getTime() < WEEK)
     return {
-      label: "Активен",
+      label: "В работе",
       className: "bg-status-good/12 text-status-good",
     };
   return {
-    label: "Давно не заходил",
+    label: "Нет активности 7+ дней",
     className: "bg-status-warning/14 text-status-warning",
   };
 }
@@ -131,7 +135,7 @@ function Team() {
           <AlertDescription>{team.error.message}</AlertDescription>
         </Alert>
       ) : (
-        <div className="grid gap-3 xl:grid-cols-[1fr_320px]">
+        <div className="grid gap-3 2xl:grid-cols-[1fr_320px]">
           <section
             aria-label="Сотрудники"
             className="overflow-hidden rounded-2xl bg-card"
@@ -181,7 +185,7 @@ function Team() {
                         const s = st && status(st);
                         return (
                           <tr key={m.id} className="border-t">
-                            <td className="max-w-0 px-5 py-3 max-sm:px-4">
+                            <td className="max-w-0 min-w-56 px-5 py-3 max-sm:min-w-40 max-sm:px-4">
                               <div className="flex items-center gap-3">
                                 <span
                                   aria-hidden
@@ -194,7 +198,7 @@ function Team() {
                                   {initials(m)}
                                 </span>
                                 <span className="min-w-0">
-                                  <span className="block truncate font-semibold">
+                                  <span className="block font-semibold break-words">
                                     {m.full_name ?? m.email}
                                     {self && (
                                       <span className="ml-2 text-xs font-normal text-muted-foreground">
