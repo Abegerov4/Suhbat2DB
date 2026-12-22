@@ -53,7 +53,11 @@ class System:
             llm=self.llm,
             prompts=prompts,
             linker=SchemaLinker(
-                self.resources.store, s.link_top_tables, s.link_candidates, s.link_mode
+                self.resources.store,
+                s.link_top_tables,
+                s.link_candidates,
+                s.link_mode,
+                self.config.fk_expansion,
             ),
             store=self.resources.store,
             few_shot=s.few_shot_examples,

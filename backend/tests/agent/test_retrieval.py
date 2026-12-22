@@ -4,7 +4,14 @@ from pathlib import Path
 import pytest
 
 from app.agent.examples import ExamplesIndexer, examples_for
-from app.agent.retrieval.linker import SchemaLinker, bridges, fk_graph, full_schema
+from app.agent.retrieval.linker import (
+    SchemaLinker,
+    bridges,
+    fk_graph,
+    fk_neighbours,
+    fk_references,
+    full_schema,
+)
 from app.agent.retrieval.sparse import sparse_document, sparse_query, tokenize
 from app.agent.retrieval.store import SchemaStore, SearchMode, build_documents
 from app.schemas.schema_snapshot import SchemaSnapshot
@@ -51,6 +58,24 @@ def test_bridges_include_all_shortest_paths(demo: SchemaSnapshot) -> None:
     assert bridges(graph, ("public", "orders"), ("public", "fiscal_calendar")) == set()
 
 
+def test_fk_neighbours(demo: SchemaSnapshot) -> None:
+    orders = ("public", "orders")
+    refs = fk_references(demo)
+    assert ("public", "customers") in refs[orders]  # orders.customer_id → customers
+    assert orders not in refs[("public", "customers")]  # граф направленный
+
+    assert fk_neighbours(demo, [orders], "none") == []
+    out = fk_neighbours(demo, [orders], "out")
+    assert ("public", "customers") in out and orders not in out
+    both = fk_neighbours(demo, [orders], "both")
+    assert set(out) < set(both)  # "both" добавляет ещё и таблицы, ссылающиеся на orders
+    assert ("public", "order_items") in both
+    # уже отобранная таблица не дублируется
+    assert ("public", "customers") not in fk_neighbours(
+        demo, [orders, ("public", "customers")], "out"
+    )
+
+
 def test_full_schema_render(demo: SchemaSnapshot) -> None:
     text = full_schema(demo).render()
     assert "TABLE public.orders (" in text
@@ -78,6 +103,12 @@ async def test_index_search_and_link(store: SchemaStore, demo: SchemaSnapshot) -
     linked = await linker.link("Сумма заказов total_amount по названию региона regions", demo)
     assert {"orders", "regions"} <= set(linked.table_names)
     assert linked.added_for_joins  # промежуточные таблицы для JOIN добавлены
+    assert linked.added_by_fk == []  # по умолчанию расширения нет
+
+    wide = SchemaLinker(store, top_tables=3, candidates=30, fk_expansion="out")
+    expanded = await wide.link("Сумма заказов total_amount по названию региона regions", demo)
+    assert set(linked.table_names) <= set(expanded.table_names)
+    assert set(expanded.added_by_fk) == set(expanded.table_names) - set(linked.table_names)
 
     examples = await store.search_examples("demo", "Сколько всего заказов?", 2)
     assert examples[0].question == "Сколько всего заказов?"

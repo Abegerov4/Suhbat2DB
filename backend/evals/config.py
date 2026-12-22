@@ -22,6 +22,7 @@ class EvalConfig:
     system: Literal["agent", "baseline"] = "agent"
     clarify: bool = True
     schema_linking: bool = True
+    fk_expansion: Literal["none", "out", "both"] = "none"  # PoC DIP-49
     semantic_checks: bool = True  # уровни 3 (схема) и 4 (EXPLAIN) валидатора
     explain: bool = False  # пояснение не влияет на EX; включается для набора unsafe
     max_attempts: int = 3

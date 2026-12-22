@@ -53,6 +53,8 @@ class Settings(BaseSettings):
     link_top_tables: int = 5
     link_candidates: int = 40
     link_mode: Literal["hybrid", "dense", "sparse"] = "hybrid"
+    # соседи на один внешний ключ (PoC DIP-49); "none" — поведение до курса
+    link_fk_expansion: Literal["none", "out", "both"] = "none"
     few_shot_examples: int = 3
     max_clarification_rounds: int = 2
 

@@ -81,7 +81,11 @@ async def create_agent(settings: Settings) -> AgentServices | None:
         llm=LangChainLLM(settings),
         prompts=PromptRegistry(settings),
         linker=SchemaLinker(
-            store, settings.link_top_tables, settings.link_candidates, settings.link_mode
+            store,
+            settings.link_top_tables,
+            settings.link_candidates,
+            settings.link_mode,
+            settings.link_fk_expansion,
         ),
         store=store,
         few_shot=settings.few_shot_examples,
