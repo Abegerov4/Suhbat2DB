@@ -1,0 +1,11 @@
+# Протокол, версия 2 (DIP-45), R2: R1 (agent_haiku_v3) + вариант промпта детектора
+# с неоднозначностью строения фразы (к чему относится условие, «каждый», расплывчатое слово).
+# Рабочий промпт приложения не меняется.
+description: Агент на claude-haiku-5-5, R1 + промпт детектора v4
+prompts:
+  ambiguity: ambiguity_v4.md
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: claude-haiku-5-5
+  explain: claude-haiku-5-5

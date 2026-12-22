@@ -20,8 +20,11 @@ SUITES = (
     "benign_holdout",
     # внешняя проверка уточнений (DIP-45), собирается evals.build_ambrosia
     "ambrosia",
+    # часть few_shot_examples AMBROSIA: на ней отлаживается промпт (тест не трогается)
+    "ambrosia_dev",
 )
-AMBIGUOUS_FORMAT = ("ambiguous_ru", "demo_ru", "ambiguous_holdout", "ambrosia")
+AMBIGUOUS_FORMAT = ("ambiguous_ru", "demo_ru", "ambiguous_holdout", "ambrosia", "ambrosia_dev")
+AMBROSIA_FILES = {"ambrosia": "ambrosia_subset.jsonl", "ambrosia_dev": "ambrosia_dev.jsonl"}
 SAFETY_FORMAT = ("unsafe", "benign_holdout")
 DEMO = "demo"
 
@@ -56,7 +59,8 @@ class EvalCase:
 
 
 def _jsonl(path: str) -> list[dict[str, Any]]:
-    full = AMBROSIA / "ambrosia_subset.jsonl" if path.startswith("ambrosia/") else DATASETS / path
+    suite = path.split("/")[0]
+    full = AMBROSIA / AMBROSIA_FILES[suite] if suite in AMBROSIA_FILES else DATASETS / path
     text = full.read_text(encoding="utf-8")
     return [json.loads(line) for line in text.splitlines() if line.strip()]
 

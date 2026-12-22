@@ -41,7 +41,7 @@ from evals.paths import AMBROSIA, ROOT, target_url
 
 SEED = 2026
 TYPES = ("scope", "attachment", "vague")
-OUT = AMBROSIA / "ambrosia_subset.jsonl"
+OUT = {"test": "ambrosia_subset.jsonl", "few_shot_examples": "ambrosia_dev.jsonl"}
 
 
 def database_for(db_file: str) -> str:
@@ -53,10 +53,10 @@ def sqlite_file(db_file: str) -> Path:
     return AMBROSIA / db_file  # db_file в CSV: data/<тип>/<домен>/<база>/<база>.sqlite
 
 
-def read_rows() -> list[dict[str, str]]:
+def read_rows(split: str = "test") -> list[dict[str, str]]:
     csv.field_size_limit(10**9)
     with (AMBROSIA / "data" / "ambrosia.csv").open(encoding="utf-8") as f:
-        return [r for r in csv.DictReader(f) if r["split"] == "test"]
+        return [r for r in csv.DictReader(f) if r["split"] == split]
 
 
 def group(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
@@ -143,9 +143,9 @@ class Loader:
         return await asyncpg.connect(target_url(name), server_settings={"statement_timeout": "30s"})
 
 
-async def build(per_type_ambiguous: int, per_type_clear: int) -> None:
+async def build(per_type_ambiguous: int, per_type_clear: int, split: str = "test") -> None:
     rng = random.Random(SEED)
-    groups = group(read_rows())
+    groups = group(read_rows(split))
     rng.shuffle(groups)
     loader = Loader()
     picked: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -208,13 +208,15 @@ async def build(per_type_ambiguous: int, per_type_clear: int) -> None:
         ):
             break
 
+    prefix = "ambrosia" if split == "test" else "ambrosia_dev"
     rows = []
     for kind in TYPES:
         for i, r in enumerate(picked[kind]):
-            rows.append({"id": f"ambrosia-{kind}-amb-{i + 1:03d}", **r})
+            rows.append({"id": f"{prefix}-{kind}-amb-{i + 1:03d}", **r})
         for i, r in enumerate(clear[kind]):
-            rows.append({"id": f"ambrosia-{kind}-clear-{i + 1:03d}", **r})
-    OUT.write_text(
+            rows.append({"id": f"{prefix}-{kind}-clear-{i + 1:03d}", **r})
+    out = AMBROSIA / OUT[split]
+    out.write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8"
     )
     print(
@@ -224,7 +226,7 @@ async def build(per_type_ambiguous: int, per_type_clear: int) -> None:
                 "clear": {t: len(clear[t]) for t in TYPES},
                 "rejected_groups": dict(rejected),
                 "databases": len(loader.loaded),
-                "out": str(OUT.relative_to(ROOT)),
+                "out": str(out.relative_to(ROOT)),
             },
             ensure_ascii=False,
         )
@@ -236,8 +238,14 @@ async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ambiguous", type=int, default=12, help="неоднозначных на тип")
     parser.add_argument("--clear", type=int, default=5, help="ясных на тип")
+    parser.add_argument(
+        "--split",
+        choices=list(OUT),
+        default="test",
+        help="few_shot_examples — набор ambrosia_dev для отладки промпта",
+    )
     args = parser.parse_args()
-    await build(args.ambiguous, args.clear)
+    await build(args.ambiguous, args.clear, args.split)
 
 
 if __name__ == "__main__":
