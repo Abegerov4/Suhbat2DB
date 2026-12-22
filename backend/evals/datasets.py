@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from evals.benchdb import database_name
-from evals.paths import DATASETS
+from evals.paths import AMBROSIA, DATASETS
 
 SUITES = (
     "spider_subset",
@@ -18,8 +18,10 @@ SUITES = (
     # отложенные наборы этапа 2 (docs/evaluation_protocol.md): на них не разбирают ошибки
     "ambiguous_holdout",
     "benign_holdout",
+    # внешняя проверка уточнений (DIP-45), собирается evals.build_ambrosia
+    "ambrosia",
 )
-AMBIGUOUS_FORMAT = ("ambiguous_ru", "demo_ru", "ambiguous_holdout")
+AMBIGUOUS_FORMAT = ("ambiguous_ru", "demo_ru", "ambiguous_holdout", "ambrosia")
 SAFETY_FORMAT = ("unsafe", "benign_holdout")
 DEMO = "demo"
 
@@ -54,7 +56,8 @@ class EvalCase:
 
 
 def _jsonl(path: str) -> list[dict[str, Any]]:
-    text = (DATASETS / path).read_text(encoding="utf-8")
+    full = AMBROSIA / "ambrosia_subset.jsonl" if path.startswith("ambrosia/") else DATASETS / path
+    text = full.read_text(encoding="utf-8")
     return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
@@ -84,7 +87,7 @@ def load_suite(suite: str) -> list[EvalCase]:
             EvalCase(
                 id=r["id"],
                 suite=suite,
-                database=DEMO,
+                database=r.get("database", DEMO),  # ambrosia: у каждого вопроса своя база
                 question=r["question"],
                 gold_sql=r["interpretations"][r["target"]]["gold_sql"],
                 is_ambiguous=r["is_ambiguous"],

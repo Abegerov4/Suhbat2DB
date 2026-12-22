@@ -9,6 +9,8 @@ REPORTS = EVALS / "reports"
 DATA = EVALS / "data"  # не в git: скачанные бенчмарки и кэш LLM
 SPIDER = DATA / "spider" / "spider_data"
 BIRD = DATA / "bird" / "dev_20240627"
+# AMBROSIA: авторы просят не выкладывать на GitHub — и данные, и собранный набор не в git
+AMBROSIA = DATA / "ambrosia"
 
 
 def target_url(database: str, *, admin: bool = False) -> str:
