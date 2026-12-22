@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Pin, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -56,6 +57,7 @@ export function SearchDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useTranslations("search");
   const sessions = useSessions();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -95,9 +97,9 @@ export function SearchDialog({
         showCloseButton={false}
         className="top-[14vh] translate-y-0 gap-0 rounded-2xl p-2 sm:max-w-140"
       >
-        <DialogTitle className="sr-only">Поиск по диалогам</DialogTitle>
+        <DialogTitle className="sr-only">{t("title")}</DialogTitle>
         <DialogDescription className="sr-only">
-          Ищет по названиям диалогов, вопросам и ответам агента
+          {t("description")}
         </DialogDescription>
         <div className="flex items-center gap-2 border-b px-2 pb-2">
           <Search
@@ -130,13 +132,13 @@ export function SearchDialog({
                 go(found[current].session);
               }
             }}
-            placeholder="Найти по названию или тексту диалога"
-            aria-label="Найти диалог"
+            placeholder={t("placeholder")}
+            aria-label={t("label")}
             className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-muted-foreground"
           />
           <Kbd>Esc</Kbd>
         </div>
-        <ul className="max-h-96 overflow-y-auto" aria-label="Найденные диалоги">
+        <ul className="max-h-96 overflow-y-auto" aria-label={t("results")}>
           {found.length ? (
             found.map(({ session: s, snippet }, i) => (
               <li key={s.id}>
@@ -154,7 +156,7 @@ export function SearchDialog({
                       {s.pinned && (
                         <Pin
                           className="size-3 shrink-0 text-muted-foreground"
-                          aria-label="В избранном"
+                          aria-label={t("pinned")}
                         />
                       )}
                       <span className="truncate">
@@ -175,7 +177,7 @@ export function SearchDialog({
             ))
           ) : (
             <li className="px-3 py-4 text-sm text-muted-foreground">
-              {searching ? "Ищем…" : "Диалогов не найдено"}
+              {searching ? t("searching") : t("nothing")}
             </li>
           )}
         </ul>

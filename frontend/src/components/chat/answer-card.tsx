@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   BarChart3,
   ChartLine,
@@ -13,7 +14,6 @@ import { motion } from "motion/react";
 
 import { ValidationBadges } from "@/components/analysis/validation-report";
 import type { ClarificationAnswer } from "@/lib/api/types";
-import { countOf, ROWS } from "@/lib/format";
 import { Markdown } from "@/lib/markdown";
 import { DUR, EASE_OUT } from "@/lib/motion-tokens";
 import { hasAnalysis, lastAttempt, type Turn } from "@/lib/turn";
@@ -48,6 +48,8 @@ export function AnswerCard({
   onRetry?: () => void;
   onRegenerate?: () => void;
 }) {
+  const t = useTranslations("answer");
+  const tc = useTranslations("common");
   const streaming = turn.phase === "streaming";
   const attempt = lastAttempt(turn);
   const Icon = CHART_ICON[turn.chart?.type ?? "none"];
@@ -98,14 +100,14 @@ export function AnswerCard({
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-xs text-muted-foreground">
-              Открыть таблицу
+              {t("openTable")}
             </span>
             <span className="block truncate font-medium">
               {turn.result
-                ? countOf(turn.result.row_count, ROWS)
+                ? tc("rows", { count: turn.result.row_count })
                 : streaming
-                  ? "Проверка SQL…"
-                  : "SQL не выполнен"}
+                  ? t("checkingSql")
+                  : t("sqlNotRun")}
             </span>
             {attempt && <ValidationBadges levels={attempt.levels} />}
           </span>
@@ -113,7 +115,7 @@ export function AnswerCard({
             className="size-4 shrink-0 text-muted-foreground"
             aria-hidden
           />
-          <span className="sr-only">Открыть в панели анализа</span>
+          <span className="sr-only">{t("openInPanel")}</span>
         </button>
       )}
 

@@ -141,16 +141,3 @@ export const lastAttempt = (turn: Turn): Attempt | undefined =>
 /** Ход содержит что показать в аналитической панели. */
 export const hasAnalysis = (turn: Turn) =>
   turn.attempts.length > 0 || Boolean(turn.result);
-
-export const STEP_LABELS: Record<NodeName, string> = {
-  guard_input: "Проверяю запрос",
-  schema_linking: "Ищу нужные таблицы",
-  detect_ambiguity: "Проверяю однозначность",
-  clarify: "Готовлю уточнение",
-  generate_sql: "Генерирую SQL",
-  validate_sql: "Проверяю SQL",
-  self_correct: "Исправляю SQL",
-  execute: "Выполняю запрос",
-  explain_and_visualize: "Готовлю ответ",
-  refuse: "Формирую отказ",
-};

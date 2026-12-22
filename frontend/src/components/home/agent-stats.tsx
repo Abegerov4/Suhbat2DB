@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ActivityChart } from "@/components/dashboard/activity-chart";
 import { GettingStarted } from "@/components/dashboard/getting-started";
 import { Outcomes, Quality } from "@/components/dashboard/outcomes";
@@ -11,6 +12,7 @@ import { useStats } from "@/lib/queries";
 
 /** Работа агента по всей команде — для администратора БД. */
 export function AgentStats({ days }: { days: number }) {
+  const t = useTranslations("home");
   const stats = useStats(days, "team");
   // вдвое больше дней: первая половина — предыдущий период для сравнения
   const twice = useStats(days * 2, "team");
@@ -21,7 +23,7 @@ export function AgentStats({ days }: { days: number }) {
     <div className="flex flex-col gap-3">
       {stats.isError && (
         <Alert variant="destructive">
-          <AlertTitle>Не удалось загрузить сводку</AlertTitle>
+          <AlertTitle>{t("loadFailed")}</AlertTitle>
           <AlertDescription>{stats.error.message}</AlertDescription>
         </Alert>
       )}

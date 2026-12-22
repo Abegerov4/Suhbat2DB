@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -16,33 +17,31 @@ export function HelpDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useTranslations("help");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-2xl sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Как работает Suhbat2DB</DialogTitle>
-          <DialogDescription>
-            Агент отвечает на вопросы к подключённой базе и не меняет данные.
-          </DialogDescription>
+          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogDescription>{t("intro")}</DialogDescription>
         </DialogHeader>
         <ol className="grid list-decimal gap-3 pl-5 text-[13px]">
           <li>
-            Задайте вопрос словами
+            {t("step1")}
             <span className="block text-xs text-muted-foreground">
-              Например, о выручке по регионам за год.
+              {t("step1Text")}
             </span>
           </li>
           <li>
-            Уточните, если вопрос неоднозначный
+            {t("step2")}
             <span className="block text-xs text-muted-foreground">
-              Агент предложит варианты из схемы базы.
+              {t("step2Text")}
             </span>
           </li>
           <li>
-            Проверьте ответ
+            {t("step3")}
             <span className="block text-xs text-muted-foreground">
-              SQL проходит пять уровней проверки, отчёт открывается в панели
-              анализа.
+              {t("step3Text")}
             </span>
           </li>
         </ol>

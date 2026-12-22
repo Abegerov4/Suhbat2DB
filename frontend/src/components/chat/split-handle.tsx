@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
 /**
@@ -35,6 +36,7 @@ export function SplitHandle({
   onCommit: (ratio: number) => void;
   onDragChange: (dragging: boolean) => void;
 }) {
+  const t = useTranslations("split");
   const last = useRef(ratio);
 
   const width = () => container.current?.getBoundingClientRect().width ?? 0;
@@ -55,12 +57,12 @@ export function SplitHandle({
     <div
       role="separator"
       aria-orientation="vertical"
-      aria-label="Ширина чата"
+      aria-label={t("label")}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(ratio * 100)}
       tabIndex={0}
-      title="Потяните, чтобы изменить ширину. Двойной клик — поровну"
+      title={t("hint")}
       className="group flex h-full cursor-col-resize touch-none items-center justify-center outline-none"
       onPointerDown={(e) => {
         e.preventDefault();

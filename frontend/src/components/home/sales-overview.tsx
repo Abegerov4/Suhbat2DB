@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import { Bar, BarChart, CartesianGrid, Cell, XAxis, YAxis } from "recharts";
 
@@ -10,43 +11,21 @@ import {
 } from "@/components/ui/chart";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Insights } from "@/lib/api/types";
-import { formatCompact, formatNumber, plural } from "@/lib/format";
+import {
+  formatCompact,
+  formatDate,
+  formatMonth,
+  formatNumber,
+} from "@/lib/format";
 import { DUR, EASE_OUT, STAGGER } from "@/lib/motion-tokens";
 
 import { CategoryBar, delta, SEGMENT, Stat, Summary } from "./summary";
 
 const tenge = (v: number) => `${formatCompact(v)} ₸`;
 
-const CHANNEL: Record<string, string> = { online: "Онлайн", store: "Магазин" };
-const PAYMENT: Record<string, string> = {
-  card: "Карта",
-  kaspi_qr: "Kaspi QR",
-  cash: "Наличные",
-  bank_transfer: "Перевод",
-};
-
-const MONTHS = [
-  "янв",
-  "фев",
-  "мар",
-  "апр",
-  "май",
-  "июн",
-  "июл",
-  "авг",
-  "сен",
-  "окт",
-  "ноя",
-  "дек",
-];
-const monthLabel = (ym: string) => {
-  const [y, m] = ym.split("-");
-  return `${MONTHS[Number(m) - 1]} ${y.slice(2)}`;
-};
-
-const chartConfig = {
-  value: { label: "Выручка", color: "var(--chart-muted)" },
-} satisfies ChartConfig;
+/** Коды каналов и способов оплаты из демо-базы; остальные показываются как есть. */
+const CHANNELS = ["online", "store"];
+const PAYMENTS = ["card", "kaspi_qr", "cash", "bank_transfer"];
 
 /** Изменение в штуках или тенге к прошлому периоду: «+1 245», «−3,2 млн ₸». */
 function diff(current: number, previous: number, fmt: (v: number) => string) {
@@ -59,6 +38,7 @@ function diff(current: number, previous: number, fmt: (v: number) => string) {
 
 /** Продажи для всей команды: выручка, заказы, товары и регионы из самих данных. */
 export function SalesOverview({ data }: { data?: Insights }) {
+  const t = useTranslations("sales");
   if (!data?.kpi)
     return (
       <div className="flex flex-col gap-3">
@@ -68,7 +48,14 @@ export function SalesOverview({ data }: { data?: Insights }) {
     );
   const k = data.kpi;
   const days = data.period_days;
-  const vs = `к прошлым ${days} ${plural(days, ["дню", "дням", "дням"])}`;
+  const vs = t("vsPrevious", { count: days });
+  const chartConfig = {
+    value: { label: t("revenue"), color: "var(--chart-muted)" },
+  } satisfies ChartConfig;
+  const channelName = (c: string) =>
+    CHANNELS.includes(c) ? t(`channels.${c}`) : c;
+  const paymentName = (p: string) =>
+    PAYMENTS.includes(p) ? t(`payments.${p}`) : p;
   const revenueDiff = diff(k.revenue, k.revenue_prev, tenge);
   const ordersDiff = diff(k.orders, k.orders_prev, formatNumber);
   const checkDiff = diff(k.avg_check, k.avg_check_prev, tenge);
@@ -87,34 +74,34 @@ export function SalesOverview({ data }: { data?: Insights }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <Summary label="Сводка продаж">
+      <Summary label={t("summary")}>
         <Stat
-          label="Выручка"
-          period={`последние ${days} ${plural(days, ["день", "дня", "дней"])}`}
+          label={t("revenue")}
+          period={t("lastDays", { count: days })}
           value={k.revenue}
           format={tenge}
           badge={delta(k.revenue, k.revenue_prev)}
           note={[revenueDiff[0], vs, false, revenueDiff[1]]}
         />
         <Stat
-          label="Заказы"
-          period="без отменённых"
+          label={t("orders")}
+          period={t("ordersPeriod")}
           value={k.orders}
           format={formatNumber}
           badge={delta(k.orders, k.orders_prev)}
           note={[ordersDiff[0], vs, false, ordersDiff[1]]}
         />
         <Stat
-          label="Средний чек"
-          period="выручка на заказ"
+          label={t("avgCheck")}
+          period={t("avgCheckPeriod")}
           value={k.avg_check}
           format={tenge}
           badge={delta(k.avg_check, k.avg_check_prev)}
           note={[checkDiff[0], vs, false, checkDiff[1]]}
         />
         <Stat
-          label="Новые клиенты"
-          period="зарегистрировались"
+          label={t("newCustomers")}
+          period={t("newCustomersPeriod")}
           value={k.new_customers}
           format={formatNumber}
           badge={delta(k.new_customers, k.new_customers_prev)}
@@ -128,18 +115,17 @@ export function SalesOverview({ data }: { data?: Insights }) {
           className="rounded-2xl bg-card p-5"
         >
           <h2 id="monthly-title" className="text-[15px] text-muted-foreground">
-            Выручка по месяцам
+            {t("monthly")}
           </h2>
           <p className="mt-4 text-[13px]">
-            За последний месяц —{" "}
+            {t("lastMonth")}{" "}
             <span className="font-medium">
               {tenge(data.monthly.at(-1)?.value ?? 0)}
             </span>
             {data.monthly.at(-1) && data.data_until && (
               <span className="text-muted-foreground">
                 {" "}
-                · данные до{" "}
-                {new Date(data.data_until).toLocaleDateString("ru-RU")}
+                · {t("dataUntil", { date: formatDate(data.data_until) })}
               </span>
             )}
           </p>
@@ -150,7 +136,7 @@ export function SalesOverview({ data }: { data?: Insights }) {
             <BarChart
               data={data.monthly.map((m) => ({
                 ...m,
-                label: monthLabel(m.name),
+                label: formatMonth(m.name),
               }))}
               margin={{ left: 4, right: 8, top: 8 }}
               accessibilityLayer
@@ -216,16 +202,16 @@ export function SalesOverview({ data }: { data?: Insights }) {
               id="channels-title"
               className="text-[15px] text-muted-foreground"
             >
-              Каналы продаж
+              {t("channelsTitle")}
             </h2>
             <div className="mt-4">
               <CategoryBar
                 narrow
-                label="Доли каналов в выручке"
+                label={t("channelsShare")}
                 total={channelsTotal}
                 format={tenge}
                 items={data.channels.map((c, i) => ({
-                  name: CHANNEL[c.name] ?? c.name,
+                  name: channelName(c.name),
                   value: c.value,
                   color: SEGMENT[i],
                 }))}
@@ -234,16 +220,16 @@ export function SalesOverview({ data }: { data?: Insights }) {
           </div>
           <div>
             <h3 className="text-[15px] text-muted-foreground">
-              Способы оплаты
+              {t("paymentsTitle")}
             </h3>
             <div className="mt-4">
               <CategoryBar
                 narrow
-                label="Доли способов оплаты"
+                label={t("paymentsShare")}
                 total={paymentsTotal}
                 format={tenge}
                 items={data.payments.map((p, i) => ({
-                  name: PAYMENT[p.name] ?? p.name,
+                  name: paymentName(p.name),
                   value: p.value,
                   color: SEGMENT[(i + 2) % SEGMENT.length],
                 }))}
@@ -251,15 +237,16 @@ export function SalesOverview({ data }: { data?: Insights }) {
             </div>
           </div>
           <p className="mt-auto border-t border-dashed pt-3 text-[13px] text-muted-foreground">
-            Возвраты:{" "}
+            {t("returns")}{" "}
             <span className="font-medium text-foreground">
               {tenge(k.returns)}
             </span>{" "}
             ·{" "}
-            {k.revenue
-              ? ((k.returns / k.revenue) * 100).toFixed(1).replace(".", ",")
-              : 0}
-            % выручки
+            {t("returnsShare", {
+              value: formatNumber(
+                k.revenue ? Math.round((k.returns / k.revenue) * 1000) / 10 : 0,
+              ),
+            })}
           </p>
         </section>
       </div>
@@ -273,15 +260,17 @@ export function SalesOverview({ data }: { data?: Insights }) {
             id="categories-title"
             className="text-[15px] text-muted-foreground"
           >
-            Категории товаров
+            {t("categoriesTitle")}
           </h2>
           <p className="mt-4 text-[13px]">
-            Больше всего выручки даёт категория «
-            <span className="font-medium">{data.categories[0]?.name}</span>»
+            {t.rich("topCategory", {
+              name: data.categories[0]?.name ?? "",
+              b: (chunks) => <span className="font-medium">{chunks}</span>,
+            })}
           </p>
           <div className="mt-5">
             <CategoryBar
-              label="Доли категорий в выручке"
+              label={t("categoriesShare")}
               total={categoriesTotal}
               format={tenge}
               items={[
@@ -293,7 +282,9 @@ export function SalesOverview({ data }: { data?: Insights }) {
                 ...(restCategories > 0
                   ? [
                       {
-                        name: `Остальные ${data.categories.length - topCategories.length}`,
+                        name: t("others", {
+                          count: data.categories.length - topCategories.length,
+                        }),
                         value: restCategories,
                         color: "bg-chart-muted",
                       },
@@ -309,10 +300,10 @@ export function SalesOverview({ data }: { data?: Insights }) {
           className="rounded-2xl bg-card p-5"
         >
           <h2 id="regions-title" className="text-[15px] text-muted-foreground">
-            Регионы
+            {t("regions")}
           </h2>
           <p className="mt-4 text-[13px] text-muted-foreground">
-            по адресу клиента
+            {t("regionsHint")}
           </p>
           <ol className="mt-4 flex flex-col gap-3">
             {data.regions.map((r, i) => (
@@ -350,25 +341,28 @@ export function SalesOverview({ data }: { data?: Insights }) {
       >
         <div className="p-5 pb-3">
           <h2 id="products-title" className="text-[15px] text-muted-foreground">
-            Топ-5 товаров
+            {t("topProducts")}
           </h2>
           <p className="mt-4 text-[13px]">
-            По выручке за последние {days}{" "}
-            {plural(days, ["день", "дня", "дней"])}
+            {t("topProductsHint", { count: days })}
           </p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
               <tr className="text-left text-xs text-muted-foreground">
-                <th className="w-full px-5 py-2.5 font-medium">Товар</th>
+                <th className="w-full px-5 py-2.5 font-medium">
+                  {t("product")}
+                </th>
                 <th className="px-3 py-2.5 font-medium whitespace-nowrap max-sm:hidden">
-                  Категория
+                  {t("category")}
                 </th>
                 <th className="px-3 py-2.5 text-right font-medium whitespace-nowrap">
-                  Продано, шт.
+                  {t("sold")}
                 </th>
-                <th className="px-5 py-2.5 text-right font-medium">Выручка</th>
+                <th className="px-5 py-2.5 text-right font-medium">
+                  {t("revenue")}
+                </th>
               </tr>
             </thead>
             <tbody>

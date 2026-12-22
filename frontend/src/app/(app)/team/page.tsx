@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -33,7 +34,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { TeamMember, User } from "@/lib/api/types";
-import { formatDateTime, formatNumber, plural } from "@/lib/format";
+import { formatDateTime, formatNumber } from "@/lib/format";
 import {
   useCreateMember,
   useDeleteMember,
@@ -42,7 +43,7 @@ import {
   useTeamActivity,
   useUpdateMember,
 } from "@/lib/queries";
-import { initials, ROLE_LABEL } from "@/lib/roles";
+import { initials } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 
 const WEEK = 7 * 86_400_000;
@@ -54,16 +55,16 @@ const WEEK = 7 * 86_400_000;
  */
 function status(member: TeamMember) {
   if (!member.last_active_at)
-    return { label: "Нет диалогов", className: "ring-1 ring-border" };
+    return { label: "none", className: "ring-1 ring-border" } as const;
   if (Date.now() - new Date(member.last_active_at).getTime() < WEEK)
     return {
-      label: "В работе",
+      label: "active",
       className: "bg-status-good/12 text-status-good",
-    };
+    } as const;
   return {
-    label: "Нет активности 7+ дней",
+    label: "idle",
     className: "bg-status-warning/14 text-status-warning",
-  };
+  } as const;
 }
 
 const badge =
@@ -79,6 +80,8 @@ export default function TeamPage() {
 }
 
 function Team() {
+  const t = useTranslations("team");
+  const tRole = useTranslations("roles");
   const params = useSearchParams();
   const router = useRouter();
   const me = useMe();
@@ -101,12 +104,8 @@ function Team() {
   return (
     <>
       <SiteHeader
-        title="Команда"
-        description={
-          manage
-            ? "Режим управления: добавляйте сотрудников, меняйте должности и роли"
-            : "Сотрудники, которые задают вопросы к данным, и их роли"
-        }
+        title={t("title")}
+        description={manage ? t("manageDescription") : t("description")}
       >
         {isAdmin && manage && (
           <Button
@@ -114,7 +113,7 @@ function Team() {
             onClick={() => setEditing("new")}
           >
             <Plus aria-hidden />
-            Добавить сотрудника
+            {t("add")}
           </Button>
         )}
         {isAdmin && (
@@ -124,20 +123,20 @@ function Team() {
             aria-pressed={manage}
             onClick={() => setManage(!manage)}
           >
-            {manage ? "Готово" : "Настроить команду"}
+            {manage ? t("done") : t("configure")}
           </Button>
         )}
       </SiteHeader>
 
       {team.isError ? (
         <Alert variant="destructive">
-          <AlertTitle>Не удалось загрузить команду</AlertTitle>
+          <AlertTitle>{t("loadFailed")}</AlertTitle>
           <AlertDescription>{team.error.message}</AlertDescription>
         </Alert>
       ) : (
         <div className="grid gap-3 2xl:grid-cols-[1fr_320px]">
           <section
-            aria-label="Сотрудники"
+            aria-label={t("members")}
             className="overflow-hidden rounded-2xl bg-card"
           >
             <div className="overflow-x-auto">
@@ -145,27 +144,27 @@ function Team() {
                 <thead>
                   <tr className="text-left text-xs text-muted-foreground">
                     <th className="w-full px-5 py-3 font-medium max-sm:px-4">
-                      Сотрудник
+                      {t("columns.member")}
                     </th>
                     <th className="px-3 py-3 font-medium whitespace-nowrap max-sm:pr-4">
-                      Роль
+                      {t("columns.role")}
                     </th>
                     {isAdmin && (
                       <>
                         <th className="px-3 py-3 font-medium max-sm:hidden">
-                          Статус
+                          {t("columns.status")}
                         </th>
                         <th className="px-3 py-3 text-right font-medium max-sm:hidden">
-                          Вопросов
+                          {t("columns.questions")}
                         </th>
                         <th className="px-5 py-3 text-right font-medium whitespace-nowrap max-md:hidden">
-                          Последний диалог
+                          {t("columns.last")}
                         </th>
                       </>
                     )}
                     {manage && (
                       <th className="px-4 py-3">
-                        <span className="sr-only">Действия</span>
+                        <span className="sr-only">{t("columns.actions")}</span>
                       </th>
                     )}
                   </tr>
@@ -202,7 +201,7 @@ function Team() {
                                     {m.full_name ?? m.email}
                                     {self && (
                                       <span className="ml-2 text-xs font-normal text-muted-foreground">
-                                        вы
+                                        {t("you")}
                                       </span>
                                     )}
                                   </span>
@@ -222,7 +221,7 @@ function Team() {
                                     : "ring-1 ring-border",
                                 )}
                               >
-                                {ROLE_LABEL[m.role]}
+                                {tRole(m.role)}
                               </span>
                             </td>
                             {isAdmin && (
@@ -230,7 +229,7 @@ function Team() {
                                 <td className="px-3 py-3 max-sm:hidden">
                                   {s && (
                                     <span className={cn(badge, s.className)}>
-                                      {s.label}
+                                      {t(`status.${s.label}`)}
                                     </span>
                                   )}
                                 </td>
@@ -248,7 +247,9 @@ function Team() {
                               <td className="px-4 py-3">
                                 <DropdownMenu>
                                   <DropdownMenuTrigger
-                                    aria-label={`Действия: ${m.full_name ?? m.email}`}
+                                    aria-label={t("actionsFor", {
+                                      name: m.full_name ?? m.email,
+                                    })}
                                     className="flex size-8 items-center justify-center rounded-lg text-muted-foreground ring-1 ring-border outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                                   >
                                     <MoreHorizontal
@@ -261,7 +262,7 @@ function Team() {
                                       onSelect={() => setEditing(m)}
                                     >
                                       <Pencil aria-hidden />
-                                      Изменить
+                                      {t("edit")}
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
                                       variant="destructive"
@@ -269,7 +270,7 @@ function Team() {
                                       onSelect={() => setRemoving(m)}
                                     >
                                       <Trash2 aria-hidden />
-                                      Удалить из команды
+                                      {t("remove")}
                                     </DropdownMenuItem>
                                   </DropdownMenuContent>
                                 </DropdownMenu>
@@ -283,20 +284,15 @@ function Team() {
             </div>
             {team.isSuccess && (
               <p className="border-t px-5 py-4 text-[13px] text-muted-foreground">
-                <span className="font-semibold text-foreground tabular-nums">
-                  {members.length}
-                </span>{" "}
-                {plural(members.length, [
-                  "сотрудник",
-                  "сотрудника",
-                  "сотрудников",
-                ])}
-                , из них {admins}{" "}
-                {plural(admins, [
-                  "администратор БД",
-                  "администратора БД",
-                  "администраторов БД",
-                ])}
+                {t.rich("summary", {
+                  members: members.length,
+                  admins,
+                  b: (chunks) => (
+                    <span className="font-semibold text-foreground tabular-nums">
+                      {chunks}
+                    </span>
+                  ),
+                })}
               </p>
             )}
           </section>
@@ -306,23 +302,19 @@ function Team() {
             className="h-fit rounded-2xl bg-card p-5"
           >
             <h2 id="roles-title" className="font-semibold">
-              Права ролей
+              {t("rights")}
             </h2>
             <dl className="mt-3 flex flex-col gap-4 text-[13px]">
               <div>
-                <dt className="font-medium">{ROLE_LABEL.admin}</dt>
+                <dt className="font-medium">{tRole("admin")}</dt>
                 <dd className="mt-1 text-muted-foreground">
-                  Подключает базы, запускает переиндексацию и удаляет источники.
-                  Добавляет сотрудников, меняет их должности и роли. Отвечает за
-                  то, чтобы учётная запись базы имела права только на чтение.
+                  {t("adminRights")}
                 </dd>
               </div>
               <div>
-                <dt className="font-medium">{ROLE_LABEL.analyst}</dt>
+                <dt className="font-medium">{tRole("analyst")}</dt>
                 <dd className="mt-1 text-muted-foreground">
-                  Задаёт вопросы к подключённым источникам, видит свои диалоги и
-                  состав команды. Изменить данные не может ни одна роль: каждый
-                  SQL проверяется и выполняется только на чтение.
+                  {t("analystRights")}
                 </dd>
               </div>
             </dl>
@@ -357,6 +349,8 @@ function MemberDialog({
   self: boolean;
   onClose: () => void;
 }) {
+  const t = useTranslations("team");
+  const tRole = useTranslations("roles");
   const create = useCreateMember();
   const update = useUpdateMember();
   const [form, setForm] = useState({
@@ -374,7 +368,7 @@ function MemberDialog({
     e.preventDefault();
     const done = {
       onSuccess: () => {
-        toast.success(member ? "Изменения сохранены" : "Сотрудник добавлен");
+        toast.success(member ? t("saved") : t("added"));
         onClose();
       },
       onError: (err: Error) => toast.error(err.message),
@@ -396,17 +390,13 @@ function MemberDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="rounded-2xl sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>
-            {member ? "Изменить сотрудника" : "Добавить сотрудника"}
-          </DialogTitle>
+          <DialogTitle>{member ? t("editTitle") : t("add")}</DialogTitle>
           <DialogDescription>
-            {member
-              ? member.email
-              : "Сотрудник войдёт с временным паролем, который вы ему передадите."}
+            {member ? member.email : t("addDescription")}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="grid gap-4">
-          <Field label="Имя и фамилия" id="m-name">
+          <Field label={t("fields.name")} id="m-name">
             <Input
               id="m-name"
               required
@@ -427,16 +417,16 @@ function MemberDialog({
               />
             </Field>
           )}
-          <Field label="Должность" id="m-position">
+          <Field label={t("fields.position")} id="m-position">
             <Input
               id="m-position"
               maxLength={120}
-              placeholder="Например, аналитик продаж"
+              placeholder={t("fields.positionPlaceholder")}
               value={form.position}
               onChange={(e) => set("position")(e.target.value)}
             />
           </Field>
-          <Field label="Роль" id="m-role">
+          <Field label={t("fields.role")} id="m-role">
             <Select
               value={form.role}
               onValueChange={set("role")}
@@ -446,18 +436,16 @@ function MemberDialog({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="analyst">{ROLE_LABEL.analyst}</SelectItem>
-                <SelectItem value="admin">{ROLE_LABEL.admin}</SelectItem>
+                <SelectItem value="analyst">{tRole("analyst")}</SelectItem>
+                <SelectItem value="admin">{tRole("admin")}</SelectItem>
               </SelectContent>
             </Select>
             {self && (
-              <p className="text-xs text-muted-foreground">
-                Свою роль меняет другой администратор БД
-              </p>
+              <p className="text-xs text-muted-foreground">{t("ownRole")}</p>
             )}
           </Field>
           {!member && (
-            <Field label="Временный пароль" id="m-password">
+            <Field label={t("fields.password")} id="m-password">
               <Input
                 id="m-password"
                 type="text"
@@ -472,10 +460,10 @@ function MemberDialog({
           )}
           <DialogFooter>
             <Button type="button" variant="secondary" onClick={onClose}>
-              Отмена
+              {t("cancel")}
             </Button>
             <Button type="submit" disabled={busy}>
-              {member ? "Сохранить" : "Добавить"}
+              {member ? t("save") : t("addShort")}
             </Button>
           </DialogFooter>
         </form>
@@ -508,20 +496,20 @@ function RemoveDialog({
   member: User;
   onClose: () => void;
 }) {
+  const t = useTranslations("team");
   const remove = useDeleteMember();
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="rounded-2xl sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Удалить {member.full_name ?? member.email}?</DialogTitle>
-          <DialogDescription>
-            Сотрудник потеряет доступ, его диалоги удалятся. Подключённые им
-            базы перейдут к вам.
-          </DialogDescription>
+          <DialogTitle>
+            {t("removeTitle", { name: member.full_name ?? member.email })}
+          </DialogTitle>
+          <DialogDescription>{t("removeText")}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="secondary" onClick={onClose}>
-            Отмена
+            {t("cancel")}
           </Button>
           <Button
             variant="destructive"
@@ -529,14 +517,14 @@ function RemoveDialog({
             onClick={() =>
               remove.mutate(member.id, {
                 onSuccess: () => {
-                  toast.success("Сотрудник удалён");
+                  toast.success(t("removed"));
                   onClose();
                 },
                 onError: (err) => toast.error(err.message),
               })
             }
           >
-            Удалить
+            {t("delete")}
           </Button>
         </DialogFooter>
       </DialogContent>

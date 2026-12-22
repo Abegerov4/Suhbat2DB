@@ -1,24 +1,8 @@
+import { useTranslations } from "next-intl";
 import { CircleCheck, CircleDashed, CircleX, Lightbulb } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import type { LevelName, ValidationLevelResult } from "@/lib/api/types";
-
-export const LEVEL_LABELS: Record<LevelName, string> = {
-  syntax: "Синтаксис",
-  readonly_policy: "Только чтение",
-  schema: "Схема",
-  explain: "План (EXPLAIN)",
-  execution: "Выполнение",
-};
-
-const LEVEL_HINTS: Record<LevelName, string> = {
-  syntax: "SQL разбирается парсером PostgreSQL",
-  readonly_policy:
-    "Только SELECT: без изменений данных, системных каталогов и опасных функций",
-  schema: "Таблицы и столбцы существуют, типы в условиях совместимы",
-  explain: "Оценка стоимости и поиск декартовых произведений до запуска",
-  execution: "READ ONLY транзакция, таймаут и лимит строк",
-};
 
 const ORDER: LevelName[] = [
   "syntax",
@@ -39,11 +23,12 @@ export function ValidationReport({
   levels: ValidationLevelResult[];
   pending?: boolean;
 }) {
+  const t = useTranslations("validation");
   const byName = new Map(levels.map((l) => [l.name, l]));
   const failed = levels.find((l) => !l.passed);
 
   return (
-    <ol className="flex flex-col gap-2" aria-label="Проверка SQL по уровням">
+    <ol className="flex flex-col gap-2" aria-label={t("byLevel")}>
       {ORDER.map((name, i) => {
         const level = byName.get(name);
         const state = level
@@ -68,21 +53,16 @@ export function ValidationReport({
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <p className="text-sm font-medium">
                   <span className="text-muted-foreground">{i + 1}.</span>{" "}
-                  {LEVEL_LABELS[name]}
+                  {t(`levels.${name}`)}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {
-                    {
-                      passed: "пройден",
-                      failed: level?.fatal ? "заблокирован" : "не пройден",
-                      skipped: "не проверялся",
-                      waiting: "ожидает",
-                    }[state]
-                  }
+                  {t(
+                    `states.${state === "failed" && level?.fatal ? "blocked" : state}`,
+                  )}
                 </p>
               </div>
               <p className="text-xs text-muted-foreground">
-                {level?.message ?? LEVEL_HINTS[name]}
+                {level?.message ?? t(`hints.${name}`)}
               </p>
               {level?.hint && (
                 <p className="mt-1.5 flex gap-1.5 text-xs">
@@ -133,15 +113,13 @@ export function ValidationBadges({
 }: {
   levels: ValidationLevelResult[];
 }) {
+  const t = useTranslations("validation");
   const byName = new Map(levels.map((l) => [l.name, l]));
   return (
-    <span
-      className="inline-flex items-center gap-0.5"
-      aria-label="Проверка SQL"
-    >
+    <span className="inline-flex items-center gap-0.5" aria-label={t("title")}>
       {ORDER.map((name) => {
         const level = byName.get(name);
-        const label = `${LEVEL_LABELS[name]}: ${level ? (level.passed ? "пройден" : "не пройден") : "не проверялся"}`;
+        const label = `${t(`levels.${name}`)}: ${t(`states.${level ? (level.passed ? "passed" : "failed") : "skipped"}`)}`;
         return level?.passed ? (
           <CircleCheck
             key={name}

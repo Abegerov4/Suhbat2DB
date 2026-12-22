@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ArrowUp, Sparkles, Square } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -20,7 +21,7 @@ export function Composer({
   onStop,
   busy,
   disabled,
-  placeholder = "Чем помочь?",
+  placeholder,
   draftKey,
   hero = false,
 }: {
@@ -33,6 +34,7 @@ export function Composer({
   /** крупное поле главного экрана */
   hero?: boolean;
 }) {
+  const t = useTranslations("composer");
   // сохранённый черновик читается только в браузере; до первой правки показывается он
   const stored = useSyncExternalStore(
     noSubscribe,
@@ -99,8 +101,8 @@ export function Composer({
               submit();
             }
           }}
-          placeholder={placeholder}
-          aria-label="Вопрос к данным"
+          placeholder={placeholder ?? t("placeholder")}
+          aria-label={t("label")}
           disabled={disabled}
           rows={hero ? 2 : 1}
           className={cn(
@@ -111,14 +113,14 @@ export function Composer({
         <div className="mt-2 flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-[13px] font-medium">
             <Sparkles className="size-4" strokeWidth={1.5} aria-hidden />
-            AI-ассистент
+            {t("assistant")}
           </span>
           <Button
             type="submit"
             size="icon"
             disabled={!busy && !canSend}
             className="relative size-9 rounded-full"
-            aria-label={busy ? "Остановить ответ" : "Отправить"}
+            aria-label={busy ? t("stop") : t("send")}
           >
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span
@@ -141,7 +143,7 @@ export function Composer({
       </div>
       {restored && (
         <p className="ml-4 text-xs text-muted-foreground">
-          Черновик восстановлен
+          {t("draftRestored")}
         </p>
       )}
       {text.length > MAX * 0.8 && (

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
@@ -17,6 +18,7 @@ export const ACTION =
 
 /** 👍/👎 уходит в БД и в Langfuse (score user_feedback по trace_id ответа). */
 export function FeedbackButtons({ messageId }: { messageId: string }) {
+  const t = useTranslations("feedback");
   const feedback = useFeedback();
   const [score, setScore] = useState<1 | -1 | null>(null);
   const [commenting, setCommenting] = useState(false);
@@ -28,7 +30,7 @@ export function FeedbackButtons({ messageId }: { messageId: string }) {
       { messageId, score: value, comment: text || undefined },
       {
         onSuccess: () => {
-          if (text) toast.success("Спасибо за комментарий");
+          if (text) toast.success(t("thanks"));
         },
         onError: (e) => {
           setScore(null);
@@ -45,7 +47,7 @@ export function FeedbackButtons({ messageId }: { messageId: string }) {
           variant="ghost"
           size="icon-sm"
           className={ACTION}
-          aria-label="Полезный ответ"
+          aria-label={t("useful")}
           aria-pressed={score === 1}
           onClick={() => {
             setCommenting(false);
@@ -68,7 +70,7 @@ export function FeedbackButtons({ messageId }: { messageId: string }) {
           variant="ghost"
           size="icon-sm"
           className={ACTION}
-          aria-label="Неполезный ответ"
+          aria-label={t("notUseful")}
           aria-pressed={score === -1}
           onClick={() => {
             send(-1);
@@ -102,14 +104,14 @@ export function FeedbackButtons({ messageId }: { messageId: string }) {
           <Textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            placeholder="Что не так с ответом? (необязательно)"
+            placeholder={t("placeholder")}
             maxLength={2000}
             rows={2}
-            aria-label="Комментарий к оценке"
+            aria-label={t("commentLabel")}
           />
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={!comment.trim()}>
-              Отправить
+              {t("send")}
             </Button>
             <Button
               type="button"
@@ -117,7 +119,7 @@ export function FeedbackButtons({ messageId }: { messageId: string }) {
               variant="ghost"
               onClick={() => setCommenting(false)}
             >
-              Пропустить
+              {t("skip")}
             </Button>
           </div>
         </form>

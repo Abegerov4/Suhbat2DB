@@ -6,6 +6,7 @@ import type { ChartConfig } from "@/components/ui/chart";
 
 import type { ChartSpec, QueryResult } from "./api/types";
 import {
+  currentIntlLocale,
   columnTitle,
   isNumericType,
   isTemporalType,
@@ -83,7 +84,7 @@ function formatX(value: unknown, type: string): string {
     const d = new Date(value);
     if (!Number.isNaN(d.getTime())) {
       const monthStart = d.getUTCDate() === 1 && d.getUTCHours() === 0;
-      return d.toLocaleDateString("ru-RU", {
+      return d.toLocaleDateString(currentIntlLocale(), {
         timeZone: "UTC",
         ...(monthStart
           ? { month: "short", year: "numeric" }

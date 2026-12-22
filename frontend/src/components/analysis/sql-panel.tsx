@@ -1,16 +1,17 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Check, CircleX, Copy, Wrench } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { LEVEL_LABELS } from "@/components/analysis/validation-report";
 import type { Attempt } from "@/lib/turn";
 import { formatSql } from "@/lib/format-sql";
 import { HANG_CH, highlightSql } from "@/lib/highlight";
 
 export function SqlCode({ sql }: { sql: string }) {
+  const t = useTranslations("sql");
   const [html, setHtml] = useState<{ sql: string; html: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -40,7 +41,7 @@ export function SqlCode({ sql }: { sql: string }) {
         size="icon-sm"
         onClick={copy}
         className="absolute top-1.5 right-1.5"
-        aria-label={copied ? "Скопировано" : "Копировать SQL"}
+        aria-label={copied ? t("copied") : t("copy")}
       >
         {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
       </Button>
@@ -72,22 +73,22 @@ export function SqlCode({ sql }: { sql: string }) {
 
 /** SQL последней попытки и, если была самокоррекция, предыдущие попытки с причиной отказа. */
 export function SqlPanel({ attempts }: { attempts: Attempt[] }) {
+  const t = useTranslations("sql");
+  const tv = useTranslations("validation");
   const current = attempts.at(-1);
   if (!current) {
-    return (
-      <p className="text-sm text-muted-foreground">SQL ещё не сгенерирован.</p>
-    );
+    return <p className="text-sm text-muted-foreground">{t("none")}</p>;
   }
   const previous = attempts.slice(0, -1);
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <p className="text-sm font-medium">Итоговый запрос</p>
+          <p className="text-sm font-medium">{t("final")}</p>
           {attempts.length > 1 && (
             <Badge variant="secondary" className="gap-1">
               <Wrench className="size-3" aria-hidden />
-              попытка {current.attempt}
+              {t("attempt", { n: current.attempt })}
             </Badge>
           )}
         </div>
@@ -95,7 +96,7 @@ export function SqlPanel({ attempts }: { attempts: Attempt[] }) {
       </div>
       {previous.length > 0 && (
         <div className="flex flex-col gap-3">
-          <p className="text-sm font-medium">Самокоррекция</p>
+          <p className="text-sm font-medium">{t("selfCorrection")}</p>
           {previous.map((a) => {
             const failed = a.levels.find((l) => !l.passed);
             return (
@@ -109,16 +110,20 @@ export function SqlPanel({ attempts }: { attempts: Attempt[] }) {
                     aria-hidden
                   />
                   <span>
-                    Попытка {a.attempt} остановлена
+                    {failed
+                      ? t("stoppedAt", {
+                          n: a.attempt,
+                          level: tv(`levels.${failed.name}`),
+                        })
+                      : t("stopped", { n: a.attempt })}
                     {failed && (
                       <>
                         {" "}
-                        на уровне «{LEVEL_LABELS[failed.name]}»:{" "}
                         {failed.message}
                         {failed.hint && (
                           <span className="text-muted-foreground">
                             {" "}
-                            Подсказка: {failed.hint}
+                            {t("hint", { hint: failed.hint })}
                           </span>
                         )}
                       </>

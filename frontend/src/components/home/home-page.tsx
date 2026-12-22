@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Calendar, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -30,17 +31,14 @@ const PERIODS = [7, 14, 30] as const;
 const SALES_PERIODS = [30, 90, 180] as const;
 type Tab = "sales" | "db" | "agent";
 
-const TABS: [Tab, string][] = [
-  ["sales", "Продажи"],
-  ["db", "База данных"],
-  ["agent", "Работа агента"],
-];
+const TABS: Tab[] = ["sales", "db", "agent"];
 
 /**
  * Главная: вся команда видит продажи из самих данных. Устройство базы и работа
  * агента — отдельные вкладки только для администратора БД.
  */
 export function HomePage() {
+  const t = useTranslations("home");
   const me = useMe();
   const isAdmin = me.data?.role === "admin";
   const { resolvedTheme } = useTheme();
@@ -60,15 +58,14 @@ export function HomePage() {
   if (loaded && all.length === 0)
     return (
       <>
-        <SiteHeader title="Главная" />
+        <SiteHeader title={t("title")} />
         <div className="mx-auto mt-[7vh] flex max-w-sm flex-col items-start gap-2 rounded-2xl bg-card p-5">
-          <h2 className="text-lg font-semibold">Подключите первую базу</h2>
+          <h2 className="text-lg font-semibold">{t("firstDb")}</h2>
           <p className="mb-2 text-[13px] text-muted-foreground">
-            PostgreSQL и учётная запись только для чтения. После индексации
-            здесь появится обзор данных.
+            {t("firstDbText")}
           </p>
           <Button asChild>
-            <Link href="/datasources">Подключить базу</Link>
+            <Link href="/datasources">{t("connect")}</Link>
           </Button>
         </div>
       </>
@@ -77,13 +74,13 @@ export function HomePage() {
   return (
     <>
       <SiteHeader
-        title="Главная"
+        title={t("title")}
         description={
           active === "agent"
-            ? "Как агент отвечает команде и где останавливает SQL"
+            ? t("descriptions.agent")
             : active === "db" || noSales
-              ? "Что есть в базе и о чём можно спросить ассистента"
-              : "Продажи по данным выбранной базы"
+              ? t("descriptions.db")
+              : t("descriptions.sales")
         }
       >
         {active === "sales" && !noSales && (
@@ -107,10 +104,10 @@ export function HomePage() {
       {isAdmin && (
         <div
           role="tablist"
-          aria-label="Разделы главной"
+          aria-label={t("tabsLabel")}
           className="mb-4 inline-flex rounded-full bg-card p-1"
         >
-          {TABS.map(([key, label]) => (
+          {TABS.map((key) => (
             <button
               key={key}
               type="button"
@@ -122,7 +119,7 @@ export function HomePage() {
                 active === key && "bg-primary text-primary-foreground",
               )}
             >
-              {label}
+              {t(`tabs.${key}`)}
             </button>
           ))}
         </div>
@@ -155,14 +152,15 @@ function PeriodPicker({
   onChange: (days: number) => void;
   periods: readonly number[];
 }) {
+  const t = useTranslations("home");
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         className="group inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[13px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        aria-label={`Период: последние ${days} дней`}
+        aria-label={t("periodLabel", { count: days })}
       >
         <Calendar className="size-4" strokeWidth={1.5} aria-hidden />
-        Последние {days} дней
+        {t("period", { count: days })}
         <ChevronDown
           className="size-4 transition-transform group-data-[state=open]:rotate-180"
           strokeWidth={1.5}
@@ -176,7 +174,7 @@ function PeriodPicker({
         >
           {periods.map((p) => (
             <DropdownMenuRadioItem key={p} value={String(p)}>
-              Последние {p} дней
+              {t("period", { count: p })}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>

@@ -1,3 +1,4 @@
+import { LanguageSwitch } from "@/components/language-switch";
 import { AuthShowcase } from "@/components/auth-showcase";
 import { Logo } from "@/components/layout/logo";
 
@@ -9,7 +10,10 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <AuthShowcase />
       </aside>
 
-      <main className="flex flex-col items-center justify-center px-6 py-10 sm:px-[10%]">
+      <main className="relative flex flex-col items-center justify-center px-6 py-10 sm:px-[10%]">
+        <div className="absolute top-4 right-4">
+          <LanguageSwitch />
+        </div>
         <div className="flex w-full max-w-sm flex-col gap-8">
           <div className="flex items-center gap-2 font-semibold lg:hidden">
             <Logo className="size-8" />

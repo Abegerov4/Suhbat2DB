@@ -8,10 +8,11 @@ import {
   type ComponentPropsWithoutRef,
 } from "react";
 
+import { currentIntlLocale } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const format = (n: number, decimals: number) =>
-  new Intl.NumberFormat("ru-RU", {
+  new Intl.NumberFormat(currentIntlLocale(), {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   }).format(Number(n.toFixed(decimals)));

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Database,
   MoreHorizontal,
@@ -38,7 +39,7 @@ import {
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Datasource } from "@/lib/api/types";
-import { formatDateTime, plural } from "@/lib/format";
+import { formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
   useDatasources,
@@ -48,16 +49,14 @@ import {
 } from "@/lib/queries";
 
 export default function DatasourcesPage() {
+  const t = useTranslations("datasources");
   const me = useMe();
   const datasources = useDatasources();
   const isAdmin = me.data?.role === "admin";
 
   return (
     <>
-      <SiteHeader
-        title="Источники данных"
-        description="Базы PostgreSQL, к которым агент задаёт вопросы"
-      >
+      <SiteHeader title={t("title")} description={t("description")}>
         {isAdmin && <ConnectDialog />}
       </SiteHeader>
       <div className="flex flex-1 flex-col gap-4">
@@ -78,11 +77,9 @@ export default function DatasourcesPage() {
               <EmptyMedia variant="icon">
                 <Database aria-hidden />
               </EmptyMedia>
-              <EmptyTitle>Источников пока нет</EmptyTitle>
+              <EmptyTitle>{t("emptyTitle")}</EmptyTitle>
               <EmptyDescription>
-                {isAdmin
-                  ? "Подключите базу с ролью только для чтения."
-                  : "Попросите администратора подключить базу данных."}
+                {isAdmin ? t("emptyAdmin") : t("emptyAnalyst")}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -98,12 +95,6 @@ export default function DatasourcesPage() {
   );
 }
 
-const STATUS_LABEL: Record<Datasource["status"], string> = {
-  ready: "Готов к вопросам",
-  indexing: "Индексируется",
-  error: "Ошибка индексации",
-};
-
 function DatasourceCard({
   datasource: d,
   isAdmin,
@@ -111,6 +102,8 @@ function DatasourceCard({
   datasource: Datasource;
   isAdmin: boolean;
 }) {
+  const t = useTranslations("datasources");
+  const tc = useTranslations("common");
   const reindex = useReindex();
   const remove = useDeleteDatasource();
 
@@ -122,8 +115,10 @@ function DatasourceCard({
           <span className="truncate">{d.name}</span>
         </CardTitle>
         <CardDescription>
-          PostgreSQL · {d.tables_count ?? "—"}{" "}
-          {plural(d.tables_count ?? 0, ["таблица", "таблицы", "таблиц"])}
+          PostgreSQL ·{" "}
+          {d.tables_count === null || d.tables_count === undefined
+            ? "—"
+            : tc("tables", { count: d.tables_count })}
         </CardDescription>
         {isAdmin && (
           <CardAction>
@@ -132,7 +127,7 @@ function DatasourceCard({
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  aria-label={`Действия с «${d.name}»`}
+                  aria-label={t("actions", { name: d.name })}
                 >
                   <MoreHorizontal aria-hidden />
                 </Button>
@@ -142,32 +137,28 @@ function DatasourceCard({
                   disabled={d.status === "indexing"}
                   onSelect={() =>
                     reindex.mutate(d.id, {
-                      onSuccess: () => toast.success("Переиндексация запущена"),
+                      onSuccess: () => toast.success(t("reindexStarted")),
                       onError: (e) => toast.error(e.message),
                     })
                   }
                 >
                   <RefreshCw aria-hidden />
-                  Переиндексировать
+                  {t("reindex")}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   variant="destructive"
                   onSelect={() => {
-                    if (
-                      window.confirm(
-                        `Удалить «${d.name}»? Диалоги с этим источником тоже будут удалены.`,
-                      )
-                    ) {
+                    if (window.confirm(t("confirmDelete", { name: d.name }))) {
                       remove.mutate(d.id, {
-                        onSuccess: () => toast.success("Источник удалён"),
+                        onSuccess: () => toast.success(t("deleted")),
                         onError: (e) => toast.error(e.message),
                       });
                     }
                   }}
                 >
                   <Trash2 aria-hidden />
-                  Удалить
+                  {t("delete")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -177,7 +168,7 @@ function DatasourceCard({
       <CardContent className="flex flex-col gap-3 px-5">
         <dl className="flex flex-col text-[13px]">
           <div className="flex justify-between gap-3 py-1.5">
-            <dt className="text-muted-foreground">Статус</dt>
+            <dt className="text-muted-foreground">{t("status")}</dt>
             <dd className="flex items-center gap-2">
               <span
                 aria-hidden
@@ -190,12 +181,12 @@ function DatasourceCard({
                       : "bg-muted-foreground",
                 )}
               />
-              {STATUS_LABEL[d.status]}
+              {t(`statuses.${d.status}`)}
             </dd>
           </div>
           {d.indexed_at && (
             <div className="flex justify-between gap-3 border-t border-dashed py-1.5">
-              <dt className="text-muted-foreground">Схема прочитана</dt>
+              <dt className="text-muted-foreground">{t("schemaRead")}</dt>
               <dd className="tabular-nums">{formatDateTime(d.indexed_at)}</dd>
             </div>
           )}
@@ -214,7 +205,7 @@ function DatasourceCard({
         >
           <Link href={`/datasources/${d.id}`}>
             <TableProperties aria-hidden />
-            Схема
+            {t("schema")}
           </Link>
         </Button>
       </CardContent>
