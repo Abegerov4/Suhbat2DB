@@ -4,15 +4,20 @@
 2. Таблицы ранжируются по сумме обратных рангов их документов (таблица, столбцы, значения).
 3. Берутся top-N таблиц; каждая связывается с главной (первой по score) по всем кратчайшим
    путям графа внешних ключей — добавляются промежуточные таблицы для JOIN.
+4. По желанию (fk_expansion) добавляются соседи отобранных таблиц на один внешний ключ:
+   "out" — таблицы, на которые ссылаются отобранные; "both" — ещё и ссылающиеся на них.
+   Исправление 2 из анализа ошибок R1 (DIP-28), проверяется в PoC DIP-49.
 """
 
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
+from typing import Literal
 
 from app.agent.retrieval.store import Hit, SchemaStore, SearchMode
 from app.schemas.schema_snapshot import SchemaSnapshot, TableInfo
 
 TableKey = tuple[str, str]
+FkExpansion = Literal["none", "out", "both"]
 RRF_K = 60
 MAX_VALUES_PER_COLUMN = 12
 
@@ -24,6 +29,7 @@ class LinkedSchema:
     # (таблица, столбец) → значения, найденные по вопросу (value linking)
     matched_values: dict[tuple[str, str], list[str]] = field(default_factory=dict)
     added_for_joins: list[str] = field(default_factory=list)
+    added_by_fk: list[str] = field(default_factory=list)
 
     @property
     def table_names(self) -> list[str]:
@@ -70,6 +76,35 @@ def fk_graph(snapshot: SchemaSnapshot) -> dict[TableKey, set[TableKey]]:
                 graph[a].add(b)
                 graph[b].add(a)
     return graph
+
+
+def fk_references(snapshot: SchemaSnapshot) -> dict[TableKey, set[TableKey]]:
+    """Направленный граф: таблица → таблицы, на которые ссылаются её внешние ключи."""
+    graph: dict[TableKey, set[TableKey]] = defaultdict(set)
+    for t in snapshot.tables:
+        for c in t.columns:
+            if c.fk:
+                schema, table, _ = c.fk.split(".", 2)
+                if (schema, table) != (t.schema_name, t.name):
+                    graph[(t.schema_name, t.name)].add((schema, table))
+    return graph
+
+
+def fk_neighbours(
+    snapshot: SchemaSnapshot, selected: list[TableKey], mode: FkExpansion
+) -> list[TableKey]:
+    """Соседи отобранных таблиц на один внешний ключ, которых ещё нет в списке."""
+    if mode == "none":
+        return []
+    graph = fk_references(snapshot) if mode == "out" else fk_graph(snapshot)
+    seen = set(selected)
+    result: list[TableKey] = []
+    for key in selected:
+        for nxt in sorted(graph.get(key, ())):
+            if nxt not in seen:
+                seen.add(nxt)
+                result.append(nxt)
+    return result
 
 
 def bridges(
@@ -128,11 +163,13 @@ class SchemaLinker:
         top_tables: int = 5,
         candidates: int = 40,
         mode: SearchMode = "hybrid",
+        fk_expansion: FkExpansion = "none",
     ) -> None:
         self.store = store
         self.top_tables = top_tables
         self.candidates = candidates
         self.mode = mode
+        self.fk_expansion = fk_expansion
 
     async def link(self, question: str, snapshot: SchemaSnapshot) -> LinkedSchema:
         hits = await self.store.search(snapshot.datasource_id, question, self.candidates, self.mode)
@@ -149,6 +186,8 @@ class SchemaLinker:
                 if bridge not in included:
                     included.append(bridge)
                     added.append(bridge[1])
+        by_fk = fk_neighbours(snapshot, included, self.fk_expansion)
+        included.extend(by_fk)
 
         matched: dict[tuple[str, str], list[str]] = defaultdict(list)
         for hit in hits[:10]:
@@ -170,4 +209,5 @@ class SchemaLinker:
             timezone=snapshot.timezone,
             matched_values=dict(matched),
             added_for_joins=added,
+            added_by_fk=[k[1] for k in by_fk],
         )

@@ -1,0 +1,9 @@
+# Кандидат этапа 3 (PoC DIP-49): R1 (agent_haiku_v3) + соседи отобранных таблиц
+# на один внешний ключ (fk_expansion: out). Проверяется на новой held-out выборке.
+description: Агент на claude-haiku-5-5, R1 + расширение schema linking по внешним ключам
+fk_expansion: out
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: claude-haiku-5-5
+  explain: claude-haiku-5-5

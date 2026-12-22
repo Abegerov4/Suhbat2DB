@@ -54,6 +54,7 @@ class LangGraphAgentRunner:
             snapshot=SchemaSnapshot.model_validate(datasource.schema_snapshot),
             pool=pool,
             limits=Limits.from_settings(),
+            clarify_enabled=ctx.clarify_enabled,
         )
 
     def _config(self, ctx: RunContext, trace_id: str | None) -> RunnableConfig:

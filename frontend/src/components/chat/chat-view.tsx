@@ -292,6 +292,11 @@ export function ChatView({ sessionId }: { sessionId: string }) {
             {session?.title ?? "Диалог"}
           </p>
         </div>
+        {session?.clarify_enabled === false && (
+          <span className="inline-flex h-10 items-center rounded-full px-4 text-[13px] font-medium text-muted-foreground ring-1 ring-border">
+            Без уточнений
+          </span>
+        )}
         {datasource && (
           <span className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[13px] font-medium">
             <span

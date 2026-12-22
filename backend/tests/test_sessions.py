@@ -104,6 +104,26 @@ async def test_answer_stream_and_history(
     assert log is not None and log.status == QueryStatus.OK and log.row_count == 5
 
 
+async def test_study_condition_without_clarification(
+    client: AsyncClient, analyst_headers: dict[str, str]
+) -> None:
+    """DIP-50: сессия с clarify_enabled=false отвечает на неоднозначный вопрос без уточнения."""
+    datasource_id = await make_datasource()
+    r = await client.post(
+        "/api/sessions",
+        json={"datasource_id": datasource_id, "clarify_enabled": False},
+        headers=analyst_headers,
+    )
+    assert r.status_code == 201 and r.json()["clarify_enabled"] is False
+    events = await ask(client, analyst_headers, str(r.json()["id"]), "Продажи за прошлый квартал")
+    types = [t for t, _ in events]
+    assert "clarification" not in types and "result" in types
+    assert events[-1][1]["awaiting_clarification"] is False
+
+    [session] = (await client.get("/api/sessions", headers=analyst_headers)).json()
+    assert session["clarify_enabled"] is False
+
+
 async def test_clarification_flow(
     client: AsyncClient, analyst_headers: dict[str, str], session_id: str
 ) -> None:

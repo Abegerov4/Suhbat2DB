@@ -94,6 +94,8 @@ class DatasourceOut(ORMModel):
 class SessionCreate(BaseModel):
     datasource_id: uuid.UUID
     title: str | None = Field(default=None, max_length=200)
+    # условие пилотного исследования (DIP-50); в обычной работе уточнение включено
+    clarify_enabled: bool = True
 
 
 class SessionOut(ORMModel):
@@ -101,6 +103,7 @@ class SessionOut(ORMModel):
     datasource_id: uuid.UUID
     title: str
     pinned: bool = False
+    clarify_enabled: bool = True
     created_at: datetime
 
 

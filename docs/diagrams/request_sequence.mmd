@@ -6,7 +6,7 @@ sequenceDiagram
     participant API as FastAPI
     participant G as LangGraph graph
     participant Q as Qdrant
-    participant L as OpenAI
+    participant L as LLM (Claude Haiku 5.5)
     participant DB as target-db
     participant A as app-db
 
@@ -14,23 +14,23 @@ sequenceDiagram
     FE->>API: POST /sessions/{id}/messages
     API->>G: turn as an asyncio task, thread_id = session id
     API-->>FE: SSE stream
-    G->>L: guard_input (gpt-4.1-mini)
+    G->>L: guard_input
     G->>Q: schema_linking: hybrid search, JOIN paths
-    G->>L: detect_ambiguity (gpt-4.1)
+    G->>L: detect_ambiguity
     L-->>G: calendar or fiscal quarter?
     G->>A: checkpoint, interrupt()
     G-->>FE: clarification, done(awaiting_clarification)
     U->>FE: "fiscal (from 1 April)"
     FE->>API: POST /sessions/{id}/clarify
     API->>G: Command(resume=answer)
-    G->>L: generate_sql (gpt-4.1)
+    G->>L: generate_sql
     G->>G: validator, levels 1–3 (no database)
     G->>DB: level 4: EXPLAIN
     opt check failed
         G->>L: generate_sql + reason and hint (≤ 3 attempts)
     end
     G->>DB: level 5: SELECT in READ ONLY, timeout, LIMIT
-    G->>L: explain_and_visualize (gpt-4.1-mini, streaming)
+    G->>L: explain_and_visualize (streaming)
     G-->>FE: sql, validation, result, chart, answer
     API->>A: message and query log entry
     API-->>FE: done(message_id, trace_id)

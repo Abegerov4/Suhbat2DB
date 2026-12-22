@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { toast } from "sonner";
 
 import {
@@ -9,6 +10,7 @@ import {
   useChosenDatasource,
 } from "@/components/datasources/datasource-picker";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import type { Datasource } from "@/lib/api/types";
 import { setPendingQuestion } from "@/lib/pending-question";
 import { useCreateSession } from "@/lib/queries";
@@ -32,21 +34,53 @@ const SUGGESTIONS = [
   { title: "Вопрос с уточнением", question: EXAMPLES[2] },
 ];
 
+const CLARIFY_KEY = "suhbat2db:clarify-enabled";
+
+/**
+ * Уточняющие вопросы для новых диалогов (DIP-50). Выбор запоминается в браузере:
+ * в пилотном исследовании участник проходит серию задач в одном условии.
+ */
+function useClarifyPreference() {
+  const enabled = useSyncExternalStore(
+    subscribeClarify,
+    () => localStorage.getItem(CLARIFY_KEY) !== "off",
+    () => true,
+  );
+  function change(value: boolean) {
+    localStorage.setItem(CLARIFY_KEY, value ? "on" : "off");
+    window.dispatchEvent(new Event(CLARIFY_KEY));
+  }
+  return [enabled, change] as const;
+}
+
+function subscribeClarify(notify: () => void) {
+  window.addEventListener("storage", notify);
+  window.addEventListener(CLARIFY_KEY, notify);
+  return () => {
+    window.removeEventListener("storage", notify);
+    window.removeEventListener(CLARIFY_KEY, notify);
+  };
+}
+
 /** Главный экран «Диалогов»: выбрать источник и задать вопрос. */
 export function ChatHome() {
   const router = useRouter();
   const createSession = useCreateSession();
   const { all, datasource, ready, loaded, choose } = useChosenDatasource();
+  const [clarify, setClarify] = useClarifyPreference();
 
   function start(question: string) {
     if (!datasource || !ready) return;
-    createSession.mutate(datasource.id, {
-      onSuccess: (session) => {
-        setPendingQuestion(session.id, question);
-        router.push(`/chat/${session.id}`);
+    createSession.mutate(
+      { datasource_id: datasource.id, clarify_enabled: clarify },
+      {
+        onSuccess: (session) => {
+          setPendingQuestion(session.id, question);
+          router.push(`/chat/${session.id}`);
+        },
+        onError: (e) => toast.error(e.message),
       },
-      onError: (e) => toast.error(e.message),
-    });
+    );
   }
 
   if (loaded && all.length === 0) return <Onboarding />;
@@ -66,7 +100,7 @@ export function ChatHome() {
         </p>
         <p className="mt-2 max-w-md text-[13px] text-muted-foreground">
           {datasource
-            ? `${datasource.name} · ${READINESS[datasource.status].toLowerCase()}. Если вопрос можно понять по-разному, агент уточнит.`
+            ? `${datasource.name} · ${READINESS[datasource.status].toLowerCase()}. ${clarify ? "Если вопрос можно понять по-разному, агент уточнит." : "Агент отвечает сразу, без уточняющих вопросов."}`
             : "Загрузка источников данных"}
         </p>
       </div>
@@ -98,6 +132,12 @@ export function ChatHome() {
             disabled={!ready}
             placeholder={ready ? "Чем помочь?" : "Источник ещё не готов"}
           />
+        </StaggerItem>
+        <StaggerItem y={16}>
+          <label className="mt-3 flex w-fit cursor-pointer items-center gap-2.5 text-[13px] text-muted-foreground">
+            <Switch checked={clarify} onCheckedChange={setClarify} />
+            Уточняющие вопросы
+          </label>
         </StaggerItem>
       </Stagger>
     </div>

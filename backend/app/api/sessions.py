@@ -148,7 +148,10 @@ async def create_session(body: SessionCreate, db: DbSession, user: CurrentUser) 
     if datasource is None:
         raise not_found("datasource")
     session = ChatSession(
-        user_id=user.id, datasource_id=datasource.id, title=body.title or DEFAULT_TITLE
+        user_id=user.id,
+        datasource_id=datasource.id,
+        title=body.title or DEFAULT_TITLE,
+        clarify_enabled=body.clarify_enabled,
     )
     db.add(session)
     await db.commit()
@@ -232,7 +235,12 @@ async def send_message(
         session.title = question[:80]
     await db.commit()
 
-    ctx = RunContext(session_id=session_id, datasource_id=datasource.id, user_id=user.id)
+    ctx = RunContext(
+        session_id=session_id,
+        datasource_id=datasource.id,
+        user_id=user.id,
+        clarify_enabled=session.clarify_enabled,
+    )
     return EventSourceResponse(
         stream_turn(session_id, runner.run(ctx, question)), headers=SSE_HEADERS
     )
@@ -291,7 +299,12 @@ async def clarify(
     )
     await db.commit()
 
-    ctx = RunContext(session_id=session_id, datasource_id=session.datasource_id, user_id=user.id)
+    ctx = RunContext(
+        session_id=session_id,
+        datasource_id=session.datasource_id,
+        user_id=user.id,
+        clarify_enabled=session.clarify_enabled,
+    )
     return EventSourceResponse(
         stream_turn(session_id, runner.resume(ctx, clarification, body.answers)),
         headers=SSE_HEADERS,

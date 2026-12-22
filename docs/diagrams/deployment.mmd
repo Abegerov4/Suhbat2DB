@@ -10,6 +10,7 @@ flowchart TB
         end
         lfl["langfuse-local<br/>6 containers<br/><i>profile, optional</i>"]
     end
+    anthropic["Anthropic API"]
     openai["OpenAI API"]
     lf["Langfuse Cloud"]
 
@@ -17,6 +18,7 @@ flowchart TB
     be --> appdb
     be --> tdb
     be --> qd
+    be -->|HTTPS| anthropic
     be -->|HTTPS| openai
     be -.->|HTTPS| lf
     be -.-> lfl

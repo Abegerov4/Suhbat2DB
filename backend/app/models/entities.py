@@ -22,6 +22,7 @@ from sqlalchemy import (
     UniqueConstraint,
     false,
     func,
+    true,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -110,6 +111,8 @@ class ChatSession(UUIDPk, CreatedAt, Base):
     title: Mapped[str] = mapped_column(String(200))
     # избранный диалог закреплён в начале списка
     pinned: Mapped[bool] = mapped_column(default=False, server_default=false())
+    # условие пилотного исследования (DIP-50): False — агент отвечает без уточнения
+    clarify_enabled: Mapped[bool] = mapped_column(default=True, server_default=true())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

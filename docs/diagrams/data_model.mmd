@@ -1,0 +1,61 @@
+%% Data design of app-db (service data). Analysed data stays in target-db and is never copied.
+erDiagram
+    users ||--o{ datasources : "owns (admin)"
+    users ||--o{ chat_sessions : has
+    datasources ||--o{ chat_sessions : "asked about"
+    chat_sessions ||--o{ messages : contains
+    messages ||--o{ feedback : "rated by"
+    users ||--o{ feedback : gives
+    chat_sessions ||--o{ query_log : "SQL of"
+    chat_sessions ||--o| checkpoints : "LangGraph state (thread_id = session id)"
+
+    users {
+        uuid id PK
+        string email UK
+        string password_hash "argon2"
+        string role "admin | analyst"
+    }
+    datasources {
+        uuid id PK
+        uuid owner_id FK
+        bytes connection_encrypted "Fernet"
+        string status "indexing | ready | error"
+        json schema_snapshot
+    }
+    chat_sessions {
+        uuid id PK
+        uuid user_id FK
+        uuid datasource_id FK
+        string title
+        bool pinned
+        bool clarify_enabled "pilot condition, DIP-50"
+    }
+    messages {
+        uuid id PK
+        uuid session_id FK
+        string role "user | assistant"
+        text content
+        text sql
+        json validation_report
+        json clarification
+        string trace_id "Langfuse"
+    }
+    feedback {
+        uuid id PK
+        uuid message_id FK
+        uuid user_id FK
+        int score "+1 or -1"
+    }
+    query_log {
+        uuid id PK
+        uuid session_id FK
+        text sql
+        string status "ok | blocked | error"
+        int blocked_level
+        int duration_ms
+        int row_count
+    }
+    checkpoints {
+        string thread_id
+        json state "question, linked schema, clarification"
+    }

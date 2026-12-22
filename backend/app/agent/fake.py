@@ -148,7 +148,7 @@ class FakeAgentRunner:
             async for e in self._step(node):
                 yield e
 
-        if "продаж" in text:
+        if "продаж" in text and ctx.clarify_enabled:
             yield event("clarification", FAKE_CLARIFICATION)
             yield event("done", DoneEvent(awaiting_clarification=True))
             return

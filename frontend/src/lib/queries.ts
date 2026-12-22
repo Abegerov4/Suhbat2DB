@@ -160,8 +160,9 @@ export const useStats = (
 export function useCreateSession() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (datasource_id: string) =>
-      post<Session>("/sessions", { datasource_id }),
+    // clarify_enabled — условие пилотного исследования (DIP-50)
+    mutationFn: (body: { datasource_id: string; clarify_enabled: boolean }) =>
+      post<Session>("/sessions", body),
     onSuccess: (session) => {
       client.setQueryData<Session[]>(keys.sessions, (old) => [
         session,
