@@ -291,7 +291,7 @@ class AgentNodes:
     async def detect_ambiguity(
         self, state: AgentState, runtime: Runtime[AgentContext], config: RunnableConfig
     ) -> Update:
-        if not self.clarify_enabled:
+        if not self.clarify_enabled or not runtime.context.clarify_enabled:
             return {"route": "generate", "_detail": "Уточнение отключено"}
         if state.get("clarification_rounds", 0) >= self.max_clarification_rounds:
             return {"route": "generate", "_detail": "Лимит уточнений исчерпан"}

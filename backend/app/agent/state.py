@@ -94,3 +94,4 @@ class AgentContext:
     pool: Pool | None
     limits: Limits = field(default_factory=Limits)
     today: date = field(default_factory=date.today)
+    clarify_enabled: bool = True  # условие сессии (DIP-50); выключает узел уточнения

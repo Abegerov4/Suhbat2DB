@@ -13,6 +13,7 @@ class RunContext:
     session_id: uuid.UUID  # = thread_id графа LangGraph
     datasource_id: uuid.UUID
     user_id: uuid.UUID
+    clarify_enabled: bool = True  # условие пилотного исследования (DIP-50)
 
 
 class AgentRunner(Protocol):

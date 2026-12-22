@@ -787,6 +787,11 @@ export interface components {
             datasource_id: string;
             /** Title */
             title?: string | null;
+            /**
+             * Clarify Enabled
+             * @default true
+             */
+            clarify_enabled: boolean;
         };
         /** SessionOut */
         SessionOut: {
@@ -807,6 +812,11 @@ export interface components {
              * @default false
              */
             pinned: boolean;
+            /**
+             * Clarify Enabled
+             * @default true
+             */
+            clarify_enabled: boolean;
             /**
              * Created At
              * Format: date-time

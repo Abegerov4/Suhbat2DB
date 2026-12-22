@@ -1,5 +1,6 @@
 """Граф целиком: сценарная LLM, настоящие валидатор, тестовая целевая БД и Qdrant в памяти."""
 
+import dataclasses
 from typing import Any
 
 from langchain_core.messages import BaseMessage
@@ -199,6 +200,20 @@ async def test_clarification_rounds_are_limited(
     _events, interrupted = await run(graph, Command(resume=free), agent_context)
     assert interrupted is None  # второй раунд не запрашивается, хотя LLM снова «сомневается»
     assert "выручка без возвратов" in llm.prompts("generate_sql")[0]
+
+
+async def test_session_condition_disables_clarification(
+    store: SchemaStore, agent_context: AgentContext
+) -> None:
+    """Условие пилота (DIP-50): уточнение выключено для сессии, а не для всего агента."""
+    llm = FakeLLM(ambiguity=[AMBIGUOUS], generate_sql=[sql(GOOD_SQL)])
+    graph = make_graph(llm, store)
+    no_clarify = dataclasses.replace(agent_context, clarify_enabled=False)
+    events, interrupted = await run(graph, new_turn("Продажи по регионам"), no_clarify)
+
+    assert interrupted is None
+    assert llm.prompts("ambiguity") == []  # детектор не вызывался
+    assert of_type(events, "result")
 
 
 async def test_experiment_toggles(store: SchemaStore, agent_context: AgentContext) -> None:
