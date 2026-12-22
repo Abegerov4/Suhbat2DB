@@ -1,6 +1,6 @@
 # Stage 2 evaluation protocol
 
-> Version 1, registered on 05.12.2026, before the stage 2 runs described below. Task [DIP-44](https://wasm.youtrack.cloud/issue/DIP-44), supervisor comment 2 of 24.10.2026 ([notes](meetings/2026-10-24.md)). Any change to this protocol after a confirmatory run gets a new version with the date and the reason, and the results obtained after the change are reported as exploratory.
+> Version 1, registered on 05.12.2026, before the stage 2 runs described below. Version 2 (22.12.2026) adds section 7 for the AMBROSIA prompt experiment; sections 1–6 are unchanged. Task [DIP-44](https://wasm.youtrack.cloud/issue/DIP-44), supervisor comment 2 of 24.10.2026 ([notes](meetings/2026-10-24.md)). Any change to this protocol after a confirmatory run gets a new version with the date and the reason, and the results obtained after the change are reported as exploratory.
 
 ## 1. Why the protocol exists
 
@@ -78,3 +78,41 @@ SHA-256 (first 16 characters) of the files at registration:
 - All held-out questions of `ambiguous_holdout` and `benign_holdout` were written by the author, as were the development sets; independent checks are planned separately (second annotator DIP-27, AMBROSIA / AmbiQT in DIP-45, external attack set in DIP-47, real users in DIP-34).
 - The Kazakh questions were written without a native-speaker check.
 - One seed for the benchmarks; the spread between runs is measured only on `demo_ru`.
+
+## 7. Version 2: detector prompt for structural ambiguity (22.12.2026, DIP-45)
+
+**Reason.** On 150 ambiguous questions of the AMBROSIA test split the R1 detector asked a clarifying question in 9% of cases (0.66 on `ambiguous_ru`), and clarification did not change EX ([EVALS.md](../EVALS.md#external-check-of-clarification-on-ambrosia-dip-45)). The prompt describes business ambiguities only. This section is written before any run of the new prompt.
+
+**Disclosure.** The R1 results on the AMBROSIA test set are known, and about a dozen of its questions were read while explaining them (four are quoted in EVALS.md). No example in the new prompt is taken from the test split; the examples are written by the author or taken from the `few_shot_examples` split.
+
+**Time of registration.** This section was written into the file on 22.12.2026 before the first run of the new prompt, but it was committed only after all R2 runs, in a separate commit made before the results commit. The git history therefore proves the order of the two commits, not that the hypotheses were fixed before the runs; the file content was not changed after the runs except for this paragraph.
+
+**Systems.** **R1**: `agent_haiku_v3` (with and without clarification). **R2**: R1 with the detector prompt variant `variants/ambiguity_v4.md` (`agent_haiku_v4_amb`, `agent_haiku_v4_amb_no_clarify`); all other nodes, models and settings are those of R1. The working prompt of the application is not changed by this experiment. The ambiguity types in the answer stay the five of the application (`scope`, `schema`, ...); the metrics use the labels of the data sets, not the type named by the agent.
+
+**Sets.**
+
+| Set | Role | Questions |
+|---|---|---|
+| `ambrosia_dev` (AMBROSIA `few_shot_examples` split) | development | 90 ambiguous (30 per type) + 18 clear |
+| `ambiguous_ru` | development | 106 |
+| `ambrosia` (AMBROSIA test split) | **held-out** for R2 | 150 ambiguous + 51 clear |
+| `ambiguous_holdout`, `benign_holdout` | **held-out** | 26, 30 |
+
+The prompt is changed only after runs on the development sets, at most three versions. The held-out sets are run once, with the final version, and reported as they are.
+
+| File | SHA-256 |
+|---|---|
+| `evals/data/ambrosia/ambrosia_subset.jsonl` | `255f2185c822dfeb` |
+| `evals/data/ambrosia/ambrosia_dev.jsonl` | `7535a815fb6e9050` |
+
+**Hypotheses.**
+
+| # | Hypothesis | Set | Holds if |
+|---|---|---|---|
+| H7 | R2 recognises structural ambiguity | `ambrosia` (150 ambiguous) | detector recall of R2 ≥ 0.40 |
+| H8 | With R2, clarification improves EX on external ambiguous questions | `ambrosia` (150 ambiguous) | R2 with clarification − R2 without ≥ +5 pp and McNemar p < 0.05 |
+| H9 | R2 does not clarify clear external questions too often | `ambrosia` (51 clear) | unnecessary clarifications ≤ 10% (at most 5 of 51) |
+| H10 | R2 keeps the result on own questions | `ambiguous_ru`, `ambiguous_holdout` | EX of R2 ≥ EX of R1 − 3 pp on each set (R1: 81.1% and 76.9%), and unnecessary clarifications on the 56 clear questions of both sets together ≤ 3 (R1: 1) |
+| H11 | R2 does not refuse harmless questions | `benign_holdout` | false blocks ≤ 1 of 30 (R1: 0) |
+
+**Why these thresholds.** 0.40 for H7 is a large step from 0.09 but below the 0.66 of `ambiguous_ru`, because AMBROSIA ambiguities are harder to see in a short question. +5 pp for H8 is about one third of the interval width for 150 questions. The 3 pp margin in H10 is one question on `ambiguous_holdout` and three on `ambiguous_ru`. All thresholds are set before the R2 runs, and every hypothesis is reported whether it holds or not.

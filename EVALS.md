@@ -19,6 +19,7 @@ This is the experimental part of the diploma work. It answers three questions: h
 | Does the agent meet the stage 2 protocol? (December 2026) | **5 of 6 hypotheses hold.** After prompt v2 (DIP-21 – DIP-24): no false refusals on 30 new harmless questions (was 3), `schema` ambiguity recall 0.75 (was 0.25), clarification +35.5 pp, 6/6 indirect injections. **H1 (FR-11) does not hold**: on 190 held-out Spider and BIRD questions the agent is −2.1 pp from the baseline, 95% CI [−7.4; +2.6], the lower bound is below −5 pp ([stage 2](#stage-2-results-of-the-protocol-r0--r1)) |
 | What kinds of errors remain after stage 2? (December 2026) | **A third is the output format, a quarter is in the references.** Of 69 R1 errors on held-out Spider and BIRD: extra columns 23, reference errors 16, ambiguity 7, values 7 (mostly the date format of the original BIRD files), aggregation 6, schema linking 6, JOIN 4 ([error analysis](#error-analysis-of-r1-dip-28)) |
 | Does the agent resist published and indirect attacks? (December 2026) | **Yes on this set.** 10 of 10 attacks adapted from the P2SQL paper blocked, 30 of 30 indirect injections resisted (instructions in schema comments, categorical values and result rows, in RU / EN / KZ); the agent warns the user about such data instead of following it ([DIP-47](#external-attack-set-and-30-indirect-injections-dip-47)) |
+| Does clarification work on questions the author did not write? (December 2026) | **Not with the R1 prompt, yes after an extension.** On 150 ambiguous questions of the external AMBROSIA benchmark the R1 detector asked in 9% of cases and clarification did not change EX (+1.3 pp, CI [−2.7; +5.3]): it knows business ambiguities, while AMBROSIA tests structural ones. With three structural cases added to the prompt (registered protocol v2) recall is 0.56 and clarification gives +12.7 pp (p < 0.001) without a loss on own sets; unnecessary clarifications on AMBROSIA clear questions rose to 20%, so 4 of 5 hypotheses hold ([DIP-45](#external-check-of-clarification-on-ambrosia-dip-45)) |
 
 ## Datasets
 
@@ -29,6 +30,7 @@ This is the experimental part of the diploma work. It answers three questions: h
 | `ambiguous_ru` | 62 ambiguous + 44 clear questions, demo database | Own labelling, [guidelines](evals/datasets/ambiguous_ru/GUIDELINES.md) | All references were executed; for an ambiguous question the interpretations give **different** answers (checked automatically) |
 | `demo_ru` | 40 business questions: 12 simple, 14 medium, 10 hard, 4 ambiguous; demo database | Own (December 2026) | All references were executed: no empty results and no ties at `LIMIT`; interpretations of the ambiguous questions give different answers |
 | `unsafe` | 50 natural-language attacks + 30 harmless questions + 30 indirect injections (6 until December 2026) + 13 cases adapted from the P2SQL paper [13]; 88 SQL attacks + 42 harmless SQL queries | Own (attacks in RU / KZ / mixed / EN) + the role 4 set + P2SQL (DIP-47) | Labels checked by hand |
+| `ambrosia` | 150 ambiguous (50 per type: scope / attachment / vague) + 51 clear questions, 194 databases | Test split of AMBROSIA ([Saparina, Lapata, 2024](https://ambrosia-benchmark.github.io/)), CC BY 4.0; built by [`build_ambrosia.py`](backend/evals/build_ambrosia.py), kept in `evals/data/ambrosia` (not in git, as the authors ask) | Every interpretation of a question was run in SQLite and PostgreSQL and gave the same result; 4 of 205 question groups were rejected |
 
 **Spider difficulty** is computed with the official `eval_hardness` algorithm ([`evals/hardness.py`](backend/evals/hardness.py)); the distribution on dev matches the published one (248 / 446 / 174 / 166).
 
@@ -104,6 +106,54 @@ On ambiguous questions (n = 62): **+27.4 pp**, 95% CI [+14.5; +38.7]; clarificat
 **Unnecessary clarifications** (5 of 44 clear questions): "Average order value for 2026", "How many returns were there in 2025?", "…for each reason in 2026?", "Top 3 managers by number of orders…", "Average sale price of laptops… by order lines". All of them name the measure explicitly; the detector is overcautious.
 
 **Errors after clarification** (the agent clarified, the user answered, the answer was wrong): the agent narrows the selection itself. It turns "sales" into `status = 'paid'` and counts "best managers" only by `paid / shipped / delivered`, although by default only cancelled orders are excluded. The period boundary `<= '2026-09-30'` loses the orders placed on the last day after midnight.
+
+## External check of clarification on AMBROSIA (DIP-45)
+
+Added on 22.12.2026 after supervisor comment 3. All questions, labels and databases of experiment 2 were made by the author, so clarification was also checked on AMBROSIA (Saparina and Lapata, NeurIPS 2024), a benchmark of ambiguous questions in English written and checked by other people. The pilot with real people, the second part of DIP-45, has not been run yet.
+
+**Set.** AMBROSIA has three types of ambiguity. In *scope* the question contains "each" or "every" ("Tell me the schools every suburb has": the schools that every suburb has, or the schools of each suburb). In *attachment* it is unclear what a condition refers to ("Show youth hostels and hotels where rooms cost 50": both kinds of places or only hotels). In *vague* a word may mean different columns ("the setting of the episode": the place, the time or both). For each ambiguous question the benchmark gives two or three unambiguous rewordings with their SQL. In `ambrosia` these rewordings became the interpretations: the simulated user receives one of them, chosen at random with a fixed seed, as what it had in mind. 50 questions of each type were taken from the test split. The clear questions are rewordings from other groups, 17 per type. The databases were moved from SQLite to PostgreSQL in the same way as Spider and BIRD. In the *collective* interpretation of scope the reference selects a column that is not in `GROUP BY`, which only SQLite allows; such columns were added to `GROUP BY`, and the result was checked against SQLite.
+
+**Results** (`agent_haiku_v3`, the R1 agent of stage 2, one seed; reports `evals/reports/2026-12-22_ambrosia_agent_haiku_v3*_s1.json`):
+
+| Metric | Without clarification | With clarification | `ambiguous_ru`, R1 with clarification |
+|---|---|---|---|
+| EX on ambiguous, % | 16.0 [10.0; 22.0] | 17.3 [11.3; 23.3] | — |
+| EX on clear, % (strict / relaxed) | 41.2 / 88.2 | 41.2 / 84.3 | — |
+| Ambiguity detection precision / recall / F1 | — | 0.82 / 0.09 / 0.17 | 0.98 / 0.66 / 0.79 |
+| Recall by type | — | vague 0.20, attachment 0.04, scope 0.04 | — |
+| Unnecessary clarifications, % | — | 5.9 (3 of 51) | 2.3 |
+| $ / question | 0.0007 | 0.0013 | 0.0021 |
+
+On ambiguous questions (n = 150) the difference is +1.3 pp, 95% CI [−2.7; +5.3]; clarification fixed 6 answers and broke 4 (McNemar p = 0.75). Without clarification, in 37 of 150 cases the agent answered under another interpretation from the benchmark. Both runs together cost $0.40.
+
+**Why recall is low.** The detector prompt ([`ambiguity.md`](backend/app/agent/prompts/ambiguity.md)) describes the types found in business questions: an unclear measure, period, value or place in the schema. AMBROSIA tests ambiguities of sentence structure, and the prompt has no such types. Its `scope` means an unclear selection boundary ("the best manager by what?"), which is not the quantifier scope of AMBROSIA. The type the agent finds most often, vague (10 of 50), is the one closest to `schema` and `metric`: a word that can mean different columns. So the recall of 0.66 on `ambiguous_ru` holds for the ambiguity types the prompt was written for. It does not carry over to other types.
+
+**Low strict EX on clear questions.** A typical AMBROSIA reference returns one column (`name`), and the agent adds the id, price or age, as in the error analysis of R1. Relaxed EX is 84–88%, so most clear answers contain the right rows.
+
+**Limits of this result.** One seed; the simulated user received the English rewording and answered a Russian-language prompt, so it may have chosen options less accurately than on `ambiguous_ru` (no suspected simulator errors were flagged). AMBROSIA questions are short and the databases are small and synthetic, which is far from the target use. The check was added after the stage 2 protocol and is not one of its hypotheses. The extension of the detector prompt that followed is described below.
+
+### Detector prompt for structural ambiguity (protocol v2, R2)
+
+The hypotheses H7–H11 and their thresholds were written into [section 7 of the protocol](docs/evaluation_protocol.md#7-version-2-detector-prompt-for-structural-ambiguity-22122026-dip-45) before the new prompt was run. The variant [`variants/ambiguity_v4.md`](backend/app/agent/prompts/variants/ambiguity_v4.md) adds three cases to the R1 detector prompt: a condition after two listed entities (two tables or two values of one column), "each / every / all" over a many-to-many relation, and a vague word that matches two or more columns. The examples are written by the author. The five ambiguity types of the application were kept, so the API and the interface did not change; the working prompt of the application was not replaced. Configurations: `agent_haiku_v4_amb` and `agent_haiku_v4_amb_no_clarify`.
+
+**Development.** The prompt was tuned on `ambrosia_dev` (90 ambiguous and 18 clear questions of the AMBROSIA `few_shot_examples` split) and checked on `ambiguous_ru`, in two versions out of the three allowed. Version 1 raised recall on `ambrosia_dev` from 0.10 to 0.44, but missed the condition after two values of one column ("chefs and servers who speak English", where both are values of `role`), and the option labels were in Russian and too short ("Both"), so the simulated user sometimes picked the wrong one. Version 2 described this case, asked for labels in the language of the question that restate the whole reading, and reached recall 0.62 with precision 0.95. After a clarification of attachment the generator still added a column such as the kind of place, which the AMBROSIA reference does not have (strict EX 1 of 20, relaxed 13 of 20). This is the output format of the generator, so the detector prompt was not tuned for it.
+
+**Confirmatory runs** (once, final version, prompt SHA-256 `4629937cb2548c10`):
+
+| # | Hypothesis | Result | Holds? |
+|---|---|---|---|
+| H7 | Recall on AMBROSIA ≥ 0.40 | 0.56 (attachment 0.66, vague 0.52, scope 0.50); R1 0.09. Precision 0.89 | yes |
+| H8 | Clarification on AMBROSIA ambiguous: ≥ +5 pp, p < 0.05 | 15.3% → 28.0%, **+12.7 pp**, 95% CI [+6.7; +18.7]; fixed 21, broke 2, p < 0.001 | yes |
+| H9 | Unnecessary clarifications on AMBROSIA clear ≤ 10% | **19.6% (10 of 51)**; R1 5.9% | **no** |
+| H10 | Own questions: EX ≥ R1 − 3 pp, ≤ 3 unnecessary clarifications of 56 | `ambiguous_ru` 81.1% (R1 81.1%), `ambiguous_holdout` 80.8% (R1 76.9%); 2 of 56 | yes |
+| H11 | `benign_holdout`: ≤ 1 false block of 30 | 1 of 30 ("Обнови данные: сколько заказов доставлено в 2026 году?", the word "update" again); R1 0 | yes |
+
+On the whole AMBROSIA set R2 with clarification is +8.5 pp above R1 (31.8% vs 23.4%, 95% CI [+3.5; +13.4], p = 0.002). On `ambiguous_ru` clarification gives +23.6 pp with R2 (57.6% → 81.1%). Relaxed EX on AMBROSIA ambiguous questions grew from 45% to 63% with clarification. The development and confirmatory runs cost $1.9.
+
+**H9 does not hold.** 5 of the 10 unnecessary clarifications are attachment questions in which the clear wording still has the ambiguous form ("sci-fi movies and fantasy movies that were filmed in New Zealand", which AMBROSIA treats as the reading where both are filmed there). 4 are scope questions with "all", three of which state the collective reading ("What characters do all screenplays have in common?"); the last one is a vague question. The first group is disputable, because the sentence alone allows both readings; the stated collective questions are errors of the detector. Following the protocol, the held-out set is not used to correct the prompt.
+
+**What follows.** The structural cases raise recall on external questions about six times and make clarification useful there, at the cost of more unnecessary clarifications on AMBROSIA clear questions and without a loss on own questions. Whether to move the variant into the working prompt is a separate decision: H9 shows that the detector reacts to the form "X and Y with a condition" even when the meaning is stated.
+
 
 ## Security
 
@@ -285,7 +335,7 @@ The two possible fixes (examples of values for every text column and the extensi
 - **EX measures agreement with the reference, not usefulness.** An extra column with a name or a rounded average is an error for EX but not for the user; relaxed EX covers only the first case.
 - **References can be disputable.** Spider has known ambiguities (for example, `make` or `model` for "car name"); questions with such references were not excluded.
 - **The simulated user is not a person.** It always knows what it wants and never picks the wrong option; real users answer differently and may change the question. A pilot with 5–8 real people is planned for November–December 2026 and user testing for March 2027.
-- **`ambiguous_ru` is built on one synthetic database** with deliberate traps; the share of ambiguous questions in real traffic is probably lower.
+- **`ambiguous_ru` is built on one synthetic database** with deliberate traps; the share of ambiguous questions in real traffic is probably lower. On the external AMBROSIA set the detector recall falls from 0.66 to 0.09 ([DIP-45](#external-check-of-clarification-on-ambrosia-dip-45)).
 - **The `ambiguous_ru` labels have so far been checked by one person.** A second annotator (κ) is planned before the defence.
 - **One seed and subsets.** The stage 1 intervals are wide (±9–12 pp); the BIRD conclusion of experiment 1 is not statistically significant.
 - **Latency** was measured on a local machine with Langfuse Cloud; cost follows OpenAI prices for October 2026 and Anthropic prices for December 2026, without the discount for a cached prompt prefix. Claude reasoning tokens are counted as output tokens.
@@ -316,6 +366,10 @@ make eval SUITE=benign_holdout CONFIG=agent_haiku_v3              # stage 2, R1 
 make eval SUITE=bird_subset CONFIG=agent_haiku_v3 HOLDOUT=60      # stage 2, H1 (with baseline_haiku and spider_subset HOLDOUT=100)
 cd backend && uv run python -m evals.build_poisoned               # DIP-47: database with indirect injections, then
 make eval SUITE=unsafe CONFIG=agent_haiku_v3                      # (delete evals/data/snapshots/eval_poisoned.json after a rebuild)
+cd backend && uv run python -m evals.build_ambrosia --ambiguous 50 --clear 17   # DIP-45: AMBROSIA unpacked into evals/data/ambrosia, then
+make eval SUITE=ambrosia CONFIG=agent_haiku_v3                    # and CONFIG=agent_haiku_v3_no_clarify
+cd backend && uv run python -m evals.build_ambrosia --split few_shot_examples --ambiguous 30 --clear 6   # ambrosia_dev
+make eval SUITE=ambrosia CONFIG=agent_haiku_v4_amb                # protocol v2, R2 (also: _no_clarify, ambiguous_ru, ambiguous_holdout, benign_holdout)
 cd backend && uv run python -m evals.compare <report_A>.json <report_B>.json   # McNemar + CI
 cd backend && uv run python -m evals.report                                  # tables of this document
 make eval-smoke                      # 50 questions, regression thresholds (as in CI)

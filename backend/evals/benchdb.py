@@ -30,8 +30,20 @@ from evals.paths import BIRD, ROOT, SPIDER, target_url
 log = structlog.get_logger()
 
 SIMPLE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-# зарезервированные слова PostgreSQL, которые встречаются как имена в Spider/BIRD
-RESERVED = {"order", "user", "group", "end", "time", "year", "date", "from", "to", "table"}
+# зарезервированные слова PostgreSQL (имена в Spider/BIRD/AMBROSIA: order, user, cast, ...);
+# имя в кавычках нижним регистром равно имени без кавычек, так что лишние слова не мешают
+RESERVED = {
+    "order", "user", "group", "end", "time", "year", "date", "from", "to", "table",
+    "all", "analyse", "analyze", "and", "any", "array", "as", "asc", "asymmetric", "both",
+    "case", "cast", "check", "collate", "column", "constraint", "create", "current_catalog",
+    "current_date", "current_role", "current_time", "current_timestamp", "current_user",
+    "default", "deferrable", "desc", "distinct", "do", "else", "except", "false", "fetch",
+    "for", "foreign", "grant", "having", "in", "initially", "intersect", "into", "lateral",
+    "leading", "limit", "localtime", "localtimestamp", "not", "null", "offset", "on", "only",
+    "or", "placing", "primary", "references", "returning", "select", "session_user", "some",
+    "symmetric", "system_user", "then", "trailing", "true", "union", "unique", "using",
+    "variadic", "when", "where", "window", "with",
+}  # fmt: skip
 
 
 def pg_name(name: str) -> str:
@@ -263,12 +275,18 @@ async def grant_reader(conn: asyncpg.Connection, dbname: str, reader: str) -> No
 
 
 async def load(bench: str, db_id: str) -> dict[str, int]:
-    import os
-
     path = sqlite_path(bench, db_id)
     descriptions = read_bird_descriptions(path.parent) if bench == "bird" else {}
-    tables = read_sqlite(path, descriptions)
-    dbname = database_name(bench, db_id)
+    return await load_file(path, database_name(bench, db_id), descriptions)
+
+
+async def load_file(
+    path: Path, dbname: str, descriptions: dict[str, dict[str, str]] | None = None
+) -> dict[str, int]:
+    """SQLite-файл → отдельная БД PostgreSQL с ролью только для чтения."""
+    import os
+
+    tables = read_sqlite(path, descriptions or {})
     admin = await asyncpg.connect(target_url("postgres", admin=True))
     try:
         await create_database(admin, dbname)

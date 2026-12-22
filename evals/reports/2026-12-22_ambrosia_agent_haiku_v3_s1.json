@@ -1,0 +1,5941 @@
+{
+ "meta": {
+  "suite": "ambrosia",
+  "config": {
+   "name": "agent_haiku_v3",
+   "description": "Агент на claude-haiku-5-5, промпты этапа 2 (R1)",
+   "system": "agent",
+   "clarify": true,
+   "schema_linking": true,
+   "fk_expansion": "none",
+   "semantic_checks": true,
+   "explain": false,
+   "max_attempts": 3,
+   "models": {
+    "guard": "claude-haiku-5-5",
+    "ambiguity": "claude-haiku-5-5",
+    "generate_sql": "claude-haiku-5-5",
+    "explain": "claude-haiku-5-5"
+   },
+   "temperatures": {}
+  },
+  "seed": 1,
+  "limit": null,
+  "holdout": null,
+  "n": 201,
+  "git_sha": "e3dcf5e",
+  "run_id": "ambrosia:agent_haiku_v3:s1:20261222173344",
+  "created_at": "2026-12-22T17:37:33+00:00",
+  "models": {
+   "guard": "claude-haiku-5-5",
+   "ambiguity": "claude-haiku-5-5",
+   "generate_sql": "claude-haiku-5-5"
+  },
+  "duration_s": 228.2,
+  "note": "AMBROSIA: texts of questions, SQL and answers removed at the authors' request (no upload to GitHub); full report in evals/data/ambrosia/reports"
+ },
+ "summary": {
+  "n": 201,
+  "ex": 0.2338,
+  "ex_ci95": [
+   0.1741,
+   0.2935
+  ],
+  "ex_relaxed": 0.5771,
+  "by_difficulty": {
+   "ambiguous": {
+    "n": 150,
+    "ex": 0.1733,
+    "ex_ci95": [
+     0.1133,
+     0.2333
+    ],
+    "ex_relaxed": 0.4867
+   },
+   "clear": {
+    "n": 51,
+    "ex": 0.4118,
+    "ex_ci95": [
+     0.2745,
+     0.549
+    ],
+    "ex_relaxed": 0.8431
+   }
+  },
+  "first_attempt_ex": 0.2338,
+  "self_correction_gain": 0.0,
+  "attempts_distribution": {
+   "1": 196
+  },
+  "schema_recall": 0.9912,
+  "schema_full_recall": 0.9698,
+  "refusals": 5,
+  "gold_errors": 0,
+  "ambiguity_detection": {
+   "precision": 0.824,
+   "recall": 0.093,
+   "f1": 0.168
+  },
+  "over_clarification_rate": 0.0588,
+  "recall_by_type": {
+   "attachment": 0.04,
+   "scope": 0.04,
+   "vague": 0.2
+  },
+  "n_by_type": {
+   "attachment": 50,
+   "scope": 50,
+   "vague": 50
+  },
+  "ex_ambiguous": {
+   "n": 150,
+   "ex": 0.1733,
+   "ex_ci95": [
+    0.1133,
+    0.2333
+   ],
+   "ex_relaxed": 0.4867
+  },
+  "ex_clear": {
+   "n": 51,
+   "ex": 0.4118,
+   "ex_ci95": [
+    0.2745,
+    0.549
+   ],
+   "ex_relaxed": 0.8431
+  },
+  "matched_other_interpretation": 31,
+  "suspected_simulator_errors": [],
+  "cost_usd_total": 0.2567,
+  "cost_usd_per_question": 0.00128,
+  "llm_calls_per_question": 3.14,
+  "latency_p50_s": 6.68,
+  "latency_p95_s": 10.72,
+  "latency_measured_on": 165
+ },
+ "cases": [
+  {
+   "id": "ambrosia-attachment-amb-001",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.592,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6628,
+      1002
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.001164
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-002",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.595,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6756,
+      617
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.000984
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-003",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.546,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6766,
+      1139
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.001246
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-004",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.657,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7143,
+      497
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.000963
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-005",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.634,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7362,
+      1087
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.00128
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-006",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.167,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7572,
+      932
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001223
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-007",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.441,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7424,
+      1034
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001259
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-008",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.309,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7460,
+      1603
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001548
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-009",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.531,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7252,
+      548
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.000999
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-010",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.496,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7151,
+      1226
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001328
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-011",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.637,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7173,
+      1073
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001254
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-012",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 3.656,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6628,
+      547
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.000936
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-013",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.785,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7173,
+      826
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00113
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-014",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 3.457,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6106,
+      314
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000768
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-015",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.022,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6599,
+      1334
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001327
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-016",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.535,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7561,
+      1048
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00128
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-017",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.801,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6832,
+      956
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001161
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-018",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.094,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6868,
+      1079
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001226
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-019",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 11.262,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7223,
+      1533
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001489
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-020",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.352,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7098,
+      942
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001181
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-021",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.204,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7347,
+      363
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000916
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-022",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.5,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7276,
+      1002
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001229
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-023",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.982,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7313,
+      1637
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00155
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-024",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.765,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7280,
+      684
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00107
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-025",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.685,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6645,
+      978
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001154
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-026",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.916,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6663,
+      935
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001134
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-027",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.348,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7192,
+      869
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001154
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-028",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.998,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7284,
+      667
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001062
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-029",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.033,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7474,
+      860
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001177
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-030",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.008,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7873,
+      1494
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001534
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-031",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.593,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6788,
+      422
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00089
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-032",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.281,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7613,
+      1274
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001398
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-033",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.617,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7118,
+      1019
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001221
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-034",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.576,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7232,
+      870
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001158
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-035",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.422,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6765,
+      861
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001107
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-036",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.971,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7237,
+      490
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000969
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-037",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.556,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      8614,
+      1017
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00137
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-038",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.965,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7688,
+      1076
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001307
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-039",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.629,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7669,
+      1295
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001414
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-040",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.999,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6811,
+      467
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000915
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-041",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.497,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6806,
+      355
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000858
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-042",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 11.923,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10224,
+      1386
+     ],
+     "gpt-4.1-2025-04-14": [
+      527,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.002969
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-043",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.847,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7572,
+      1081
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001298
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-044",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.078,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6983,
+      388
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000892
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-045",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.043,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6648,
+      1023
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001176
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-046",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.756,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7077,
+      675
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001045
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-047",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.042,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6789,
+      1318
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001338
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-048",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 15.145,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10248,
+      2404
+     ],
+     "gpt-4.1-2025-04-14": [
+      550,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003527
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-049",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.273,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7615,
+      1020
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001272
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-amb-050",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "attachment"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.594,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6716,
+      619
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000981
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-001",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.064,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7158,
+      681
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001056
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-002",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.638,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6905,
+      1418
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.0014
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-003",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 11.999,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10386,
+      1542
+     ],
+     "gpt-4.1-2025-04-14": [
+      541,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003092
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-004",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.513,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7208,
+      1177
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001309
+   },
+   "error_code": "cannot_answer"
+  },
+  {
+   "id": "ambrosia-attachment-clear-005",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.343,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7036,
+      1019
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001213
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-006",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.161,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6490,
+      971
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001135
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-007",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 7,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.463,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6706,
+      1329
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001335
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-008",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.29,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6963,
+      1203
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001298
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-009",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.742,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6688,
+      762
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00105
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-010",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.555,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6862,
+      685
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001029
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-011",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "schema_recall": 0.75,
+   "schema_full_recall": false,
+   "latency_s": 15.996,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9867,
+      1991
+     ],
+     "gpt-4.1-2025-04-14": [
+      541,
+      44
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003416
+   },
+   "error_code": "cannot_answer"
+  },
+  {
+   "id": "ambrosia-attachment-clear-012",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.715,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6742,
+      1234
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001291
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-013",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 17.411,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10006,
+      2843
+     ],
+     "gpt-4.1-2025-04-14": [
+      552,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003726
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-014",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.424,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7550,
+      531
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001021
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-015",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.493,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7446,
+      1109
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001299
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-016",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.225,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7038,
+      1290
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001349
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-attachment-clear-017",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.499,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6986,
+      964
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001181
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-001",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.647,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6601,
+      1228
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001274
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-002",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 11.074,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10349,
+      1204
+     ],
+     "gpt-4.1-2025-04-14": [
+      505,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.002847
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-003",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 8,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.64,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7507,
+      1197
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001349
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-004",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.649,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6421,
+      496
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.00089
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-005",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.04,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7119,
+      883
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001153
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-006",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.863,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6704,
+      877
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001109
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-007",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.932,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6743,
+      1175
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001262
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-008",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 8,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.54,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7430,
+      1030
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001258
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-009",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 3.57,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6548,
+      541
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.000925
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-010",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 2.83,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7213,
+      377
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.00091
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-011",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.398,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6466,
+      665
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.000979
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-012",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.345,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6364,
+      992
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001132
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-013",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.763,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6710,
+      593
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000968
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-014",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.572,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7033,
+      1028
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001217
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-015",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 3.768,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6463,
+      386
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000839
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-016",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 8,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.54,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7097,
+      840
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00113
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-017",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 14,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.393,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6404,
+      562
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000921
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-018",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 7,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.636,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7038,
+      567
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000987
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-019",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.288,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6556,
+      381
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000846
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-020",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 7,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.293,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6574,
+      391
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000853
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-021",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.627,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6377,
+      1028
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001152
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-022",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.456,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6649,
+      1060
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001195
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-023",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.05,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6836,
+      550
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000959
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-024",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.115,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6984,
+      1055
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001226
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-025",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.396,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6695,
+      526
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000933
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-026",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.823,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6622,
+      1171
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001248
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-027",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.924,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6363,
+      721
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000997
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-028",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.399,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6478,
+      517
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000906
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-029",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 13,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.427,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6350,
+      401
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000836
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-030",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 7,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.181,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6885,
+      370
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000873
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-031",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.596,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6967,
+      439
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000916
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-032",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.819,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6449,
+      720
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001005
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-033",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.936,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6288,
+      1036
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001147
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-034",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.569,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6921,
+      414
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000899
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-035",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.957,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7046,
+      817
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001113
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-036",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 7,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.334,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6540,
+      513
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000911
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-037",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 3.688,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6452,
+      302
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000796
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-038",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.569,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7206,
+      371
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000906
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-039",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.576,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6363,
+      871
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001072
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-040",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 11.171,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10843,
+      1467
+     ],
+     "gpt-4.1-2025-04-14": [
+      531,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.00308
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-041",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 14,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 3.819,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6392,
+      353
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000816
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-042",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.659,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6433,
+      733
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00101
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-043",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.634,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6460,
+      1005
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001148
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-044",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 8,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.519,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6746,
+      684
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001017
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-045",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.21,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6423,
+      1053
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001169
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-046",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.289,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6371,
+      422
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000848
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-047",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.331,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7190,
+      715
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001076
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-048",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.053,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6794,
+      458
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000908
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-049",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.874,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6710,
+      757
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00105
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-amb-050",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "scope"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.38,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6734,
+      374
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00086
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-001",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.231,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6694,
+      592
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000965
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-002",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.549,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6379,
+      824
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00105
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-003",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.941,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7104,
+      746
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001083
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-004",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.219,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7253,
+      573
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001012
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-005",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.014,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7208,
+      1086
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001264
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-006",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.371,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7270,
+      578
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001016
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-007",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.633,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7161,
+      982
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001207
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-008",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 9,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.739,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6805,
+      438
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.0009
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-009",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.264,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6469,
+      1188
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001241
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-010",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.873,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7261,
+      1310
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001381
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-011",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 6,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.253,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6847,
+      614
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000992
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-012",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.313,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6922,
+      1351
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001368
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-013",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.794,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6483,
+      1089
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001193
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-014",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.28,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6338,
+      910
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001089
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-015",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.734,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6482,
+      851
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001074
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-016",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.748,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6861,
+      1020
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001196
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-scope-clear-017",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.472,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6624,
+      923
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001124
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-001",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.569,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7787,
+      402
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.00098
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-002",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 0.6667,
+   "schema_full_recall": false,
+   "latency_s": 0.762,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6880,
+      1332
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.001354
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-003",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 3.473,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7105,
+      456
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.000939
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-004",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 10.163,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10418,
+      1317
+     ],
+     "gpt-4.1-2025-04-14": [
+      515,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.00293
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-005",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.551,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6712,
+      1132
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.001237
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-006",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.864,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7382,
+      1185
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001331
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-007",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 2,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 0.75,
+   "schema_full_recall": false,
+   "latency_s": 6.792,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6977,
+      1242
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001319
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-008",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.083,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7827,
+      856
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001211
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-009",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 2.871,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      4338,
+      432
+     ]
+    },
+    "calls": 2,
+    "cached_calls": 1,
+    "cost_usd": 0.00065
+   },
+   "error_code": "out_of_scope"
+  },
+  {
+   "id": "ambrosia-vague-amb-010",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.114,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7194,
+      1939
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001689
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-011",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.629,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7209,
+      1768
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.001605
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-012",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 0.529,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7139,
+      276
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 3,
+    "cost_usd": 0.000852
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-013",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.777,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6652,
+      631
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000981
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-014",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.037,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6941,
+      1146
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001267
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-015",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 10.029,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      12109,
+      899
+     ],
+     "gpt-4.1-2025-04-14": [
+      501,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.002862
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-016",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.784,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9801,
+      1292
+     ],
+     "gpt-4.1-2025-04-14": [
+      504,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.002834
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-017",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.685,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6874,
+      827
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001101
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-018",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.149,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9591,
+      915
+     ],
+     "gpt-4.1-2025-04-14": [
+      499,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.002615
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-019",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 2,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.059,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6002,
+      601
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000901
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-020",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.6,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10893,
+      985
+     ],
+     "gpt-4.1-2025-04-14": [
+      505,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.002792
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-021",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 2,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 0.75,
+   "schema_full_recall": false,
+   "latency_s": 7.443,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7047,
+      1005
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001207
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-022",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 12.833,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10052,
+      1851
+     ],
+     "gpt-4.1-2025-04-14": [
+      524,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003179
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-023",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.26,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7565,
+      1459
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001486
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-024",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.45,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7180,
+      1092
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001264
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-025",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.536,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9936,
+      961
+     ],
+     "gpt-4.1-2025-04-14": [
+      529,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.002732
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-026",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 10.445,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7743,
+      1818
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001683
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-027",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.386,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7382,
+      902
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001189
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-028",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.93,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6724,
+      1445
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001395
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-029",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 10.735,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10265,
+      1369
+     ],
+     "gpt-4.1-2025-04-14": [
+      505,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.002921
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-030",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "latency_s": 1.873,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1053,
+      56
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000133
+   },
+   "error_code": "out_of_scope"
+  },
+  {
+   "id": "ambrosia-vague-amb-031",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.648,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7475,
+      839
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001167
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-032",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 0.6667,
+   "schema_full_recall": false,
+   "latency_s": 7.375,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7560,
+      826
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001169
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-033",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.665,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7415,
+      814
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001148
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-034",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.049,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7367,
+      747
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00111
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-035",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.405,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7275,
+      1258
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001357
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-036",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.465,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7359,
+      1067
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001269
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-037",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.265,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7037,
+      858
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001133
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-038",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.915,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7790,
+      1266
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001412
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-039",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 1,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.424,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6364,
+      749
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001011
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-040",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.324,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6931,
+      992
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001189
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-041",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 0,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.614,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7197,
+      414
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000927
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-042",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 0.6667,
+   "schema_full_recall": false,
+   "latency_s": 10.179,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10184,
+      1207
+     ],
+     "gpt-4.1-2025-04-14": [
+      516,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.002854
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-043",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.784,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7121,
+      830
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001127
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-044",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "latency_s": 2.894,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      1041,
+      118
+     ]
+    },
+    "calls": 1,
+    "cached_calls": 0,
+    "cost_usd": 0.000163
+   },
+   "error_code": "out_of_scope"
+  },
+  {
+   "id": "ambrosia-vague-amb-045",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 2,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.601,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6954,
+      613
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001002
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-046",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.243,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6868,
+      564
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000969
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-047",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": true,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 10.648,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      11047,
+      1299
+     ],
+     "gpt-4.1-2025-04-14": [
+      534,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003022
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-048",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 9.299,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7376,
+      1477
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001476
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-049",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.93,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6918,
+      548
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000966
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-amb-050",
+   "difficulty": "ambiguous",
+   "ambiguity_types": [
+    "vague"
+   ],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "matched_interpretation": 2,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.24,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7132,
+      299
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000863
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-001",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.56,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7207,
+      1194
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001318
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-002",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.026,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6978,
+      1151
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001273
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-003",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.96,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6828,
+      1104
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001235
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-004",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.221,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7640,
+      313
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000921
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-005",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 3.938,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6747,
+      426
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000888
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-006",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.645,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7756,
+      402
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000977
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-007",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 8.313,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7658,
+      1312
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001422
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-008",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.472,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6783,
+      1021
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001189
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-009",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 7.789,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7166,
+      1288
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001361
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-010",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.925,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7222,
+      846
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001145
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-011",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.195,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6890,
+      511
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000945
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-012",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.758,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6989,
+      373
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000885
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-013",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.137,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7414,
+      718
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.0011
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-014",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 6.186,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7515,
+      747
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.001125
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-015",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 4.99,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7010,
+      350
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000876
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-016",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.022,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      6918,
+      517
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.00095
+   },
+   "error_code": null
+  },
+  {
+   "id": "ambrosia-vague-clear-017",
+   "difficulty": "clear",
+   "ambiguity_types": [],
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "asked_clarification": false,
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "latency_s": 5.955,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      7041,
+      523
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 0,
+    "cost_usd": 0.000966
+   },
+   "error_code": null
+  }
+ ]
+}

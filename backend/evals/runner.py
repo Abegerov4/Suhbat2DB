@@ -13,7 +13,8 @@ from langgraph.types import Command
 from app.agent.baseline import BaselineRunner
 from app.agent.graph import build_graph
 from app.agent.nodes import AgentNodes
-from app.agent.prompts import PromptRegistry
+from app.agent.prompts import HERE as PROMPTS_DIR
+from app.agent.prompts import PromptName, PromptRegistry
 from app.agent.retrieval.linker import SchemaLinker
 from app.agent.state import AgentContext, AgentState, new_turn
 from app.core.config import Settings
@@ -45,6 +46,10 @@ class System:
 
     def __post_init__(self) -> None:
         prompts = PromptRegistry(self.settings)
+        for node, file in self.config.prompts.items():
+            prompts.local[cast(PromptName, node)] = (
+                (PROMPTS_DIR / "variants" / file).read_text("utf-8").strip()
+            )
         if self.config.system == "baseline":
             self.baseline = BaselineRunner(self.llm, prompts)
             return
