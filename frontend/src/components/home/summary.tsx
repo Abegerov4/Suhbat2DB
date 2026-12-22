@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { useCountUp } from "@/hooks/use-count-up";
 import { BADGE_DELAY, DUR, EASE_OUT, STAGGER } from "@/lib/motion-tokens";
 
+import { formatOneDecimal } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** Цвета сегментов категориальной полосы: по порядку палитры графиков. */
@@ -51,7 +52,7 @@ export function delta(current: number, previous: number) {
   return {
     tone: (pct >= 0 ? "good" : "bad") as Tone,
     icon: pct >= 0 ? ArrowUpRight : ArrowDownRight,
-    text: `${pct >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(1).replace(".", ",")}%`,
+    text: `${pct >= 0 ? "+" : "−"}${formatOneDecimal(Math.abs(pct))}%`,
   };
 }
 

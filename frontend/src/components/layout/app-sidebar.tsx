@@ -6,6 +6,7 @@ import {
   CircleHelp,
   Database,
   House,
+  Languages,
   LogOut,
   Menu,
   Monitor,
@@ -25,6 +26,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
 import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
 
 import {
@@ -48,10 +50,17 @@ import {
 import type { Session } from "@/lib/api/types";
 import { noSubscribe } from "@/lib/draft";
 import { useMe, useSessions, useTeam } from "@/lib/queries";
-import { initials, ROLE_LABEL } from "@/lib/roles";
+import { initials } from "@/lib/roles";
 import { DUR, EASE_OUT, STAGGER } from "@/lib/motion-tokens";
 import { toggleThemeWithWipe } from "@/lib/theme-wipe";
 import { cn } from "@/lib/utils";
+import {
+  LOCALE_NAMES,
+  LOCALES,
+  setLocale,
+  useLocale,
+  type Locale,
+} from "@/i18n/locale";
 
 import { HelpDialog } from "./help-dialog";
 import { Logo } from "./logo";
@@ -60,26 +69,26 @@ import { SessionItem } from "./session-item";
 
 const SECTIONS: {
   href: string;
-  label: string;
+  label: "home" | "assistant" | "datasources" | "team";
   icon: LucideIcon;
   match: (p: string) => boolean;
 }[] = [
-  { href: "/", label: "Главная", icon: House, match: (p) => p === "/" },
+  { href: "/", label: "home", icon: House, match: (p) => p === "/" },
   {
     href: "/chat",
-    label: "AI-ассистент",
+    label: "assistant",
     icon: Sparkles,
     match: (p) => p.startsWith("/chat"),
   },
   {
     href: "/datasources",
-    label: "Источники данных",
+    label: "datasources",
     icon: Database,
     match: (p) => p.startsWith("/datasources"),
   },
   {
     href: "/team",
-    label: "Команда",
+    label: "team",
     icon: Users,
     match: (p) => p.startsWith("/team"),
   },
@@ -88,10 +97,13 @@ const SECTIONS: {
 /** На страницах ассистента панель показывает историю чатов вместо разделов. */
 const isAssistant = (p: string | null) => Boolean(p?.startsWith("/chat"));
 
-const THEMES: { value: string; label: string; icon: LucideIcon }[] = [
-  { value: "light", label: "Светлая", icon: Sun },
-  { value: "dark", label: "Тёмная", icon: Moon },
-  { value: "system", label: "Как в системе", icon: Monitor },
+const THEMES: {
+  value: "light" | "dark" | "system";
+  icon: LucideIcon;
+}[] = [
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
+  { value: "system", icon: Monitor },
 ];
 
 const COLLAPSED_KEY = "suhbat2db.sidebar-collapsed";
@@ -129,6 +141,7 @@ const itemClass =
 
 /** Боковая панель на компьютере: разделы, история диалогов, команда и настройки. */
 export function AppSidebar() {
+  const t = useTranslations("nav");
   const stored = useSyncExternalStore(noSubscribe, readCollapsed, () => false);
   const [toggled, setToggled] = useState<boolean | null>(null);
   const collapsed = toggled ?? stored;
@@ -148,7 +161,7 @@ export function AppSidebar() {
   return (
     <>
       <aside
-        aria-label="Навигация"
+        aria-label={t("navigation")}
         className={cn(
           "sticky top-7 hidden h-[calc(100svh-56px)] shrink-0 flex-col rounded-2xl bg-card p-3 md:flex",
           collapsed ? "w-16" : "w-60",
@@ -169,6 +182,7 @@ export function AppSidebar() {
 
 /** Телефон: строка с логотипом, панель открывается слева. */
 export function MobileBar() {
+  const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState(false);
   const [help, setHelp] = useState(false);
@@ -178,7 +192,7 @@ export function MobileBar() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Открыть меню"
+        aria-label={t("openMenu")}
         className="flex size-10 items-center justify-center rounded-[10px] bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Menu className="size-4.5" strokeWidth={1.5} aria-hidden />
@@ -186,8 +200,8 @@ export function MobileBar() {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" className="w-72 gap-0 p-3">
           <SheetHeader className="sr-only">
-            <SheetTitle>Меню</SheetTitle>
-            <SheetDescription>Разделы, история и команда</SheetDescription>
+            <SheetTitle>{t("menu")}</SheetTitle>
+            <SheetDescription>{t("menuDescription")}</SheetDescription>
           </SheetHeader>
           <SidebarBody
             onNavigate={() => setOpen(false)}
@@ -248,6 +262,7 @@ function SidebarBody({
   onSearch: () => void;
   onHelp: () => void;
 }) {
+  const t = useTranslations("nav");
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div
@@ -261,7 +276,7 @@ function SidebarBody({
           <button
             type="button"
             onClick={onToggle}
-            aria-label={collapsed ? "Развернуть панель" : "Свернуть панель"}
+            aria-label={collapsed ? t("expand") : t("collapse")}
             className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             {collapsed ? (
@@ -299,14 +314,14 @@ function SidebarBody({
           type="button"
           onClick={onHelp}
           className={itemClass}
-          title={collapsed ? "Справка" : undefined}
+          title={collapsed ? t("help") : undefined}
         >
           <CircleHelp
             className="size-4 shrink-0"
             strokeWidth={1.5}
             aria-hidden
           />
-          {collapsed ? <span className="sr-only">Справка</span> : "Справка"}
+          {collapsed ? <span className="sr-only">{t("help")}</span> : t("help")}
         </button>
         <SettingsMenu collapsed={collapsed} />
       </div>
@@ -390,11 +405,12 @@ function Nav({
   onNavigate?: () => void;
   onSearch: () => void;
 }) {
+  const t = useTranslations("nav");
   const assistant = isAssistant(pathname);
   const search = (
     <NavItem
       icon={Search}
-      label="Поиск"
+      label={t("search")}
       collapsed={collapsed}
       onClick={onSearch}
       extra={<Kbd className="ml-auto">⌘K</Kbd>}
@@ -402,7 +418,7 @@ function Nav({
   );
   return (
     <>
-      <nav aria-label="Разделы">
+      <nav aria-label={t("sections")}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={assistant ? "assistant" : "sections"}
@@ -419,14 +435,14 @@ function Nav({
               <>
                 <NavItem
                   icon={ArrowLeft}
-                  label="Назад"
+                  label={t("back")}
                   href="/"
                   collapsed={collapsed}
                   onClick={onNavigate}
                 />
                 <NavItem
                   icon={SquarePen}
-                  label="Новый чат"
+                  label={t("newChat")}
                   href="/chat"
                   collapsed={collapsed}
                   onClick={onNavigate}
@@ -471,15 +487,17 @@ function Sections({
   collapsed: boolean;
   onNavigate?: () => void;
 }) {
+  const t = useTranslations("nav");
   return SECTIONS.map((s) => {
     const active = pathname !== null && s.match(pathname);
+    const label = t(s.label);
     return (
       <motion.div key={s.href} variants={NAV_ITEM}>
         <Link
           href={s.href}
           onClick={onNavigate}
           aria-current={active ? "page" : undefined}
-          title={collapsed ? s.label : undefined}
+          title={collapsed ? label : undefined}
           className={cn(
             itemClass,
             "relative isolate",
@@ -487,7 +505,7 @@ function Sections({
           )}
         >
           <s.icon className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
-          {collapsed ? <span className="sr-only">{s.label}</span> : s.label}
+          {collapsed ? <span className="sr-only">{label}</span> : label}
           {active && <ActivePill />}
         </Link>
       </motion.div>
@@ -495,17 +513,17 @@ function Sections({
   });
 }
 
-type Group = "Избранное" | "Сегодня" | "Вчера" | "Последние 7 дней" | "Ранее";
+type Group = "pinned" | "today" | "yesterday" | "week" | "earlier";
 
 function dayGroup(iso: string): Group {
   const d = new Date(iso).getTime();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const day = 86_400_000;
-  if (d >= today.getTime()) return "Сегодня";
-  if (d >= today.getTime() - day) return "Вчера";
-  if (d >= today.getTime() - 7 * day) return "Последние 7 дней";
-  return "Ранее";
+  if (d >= today.getTime()) return "today";
+  if (d >= today.getTime() - day) return "yesterday";
+  if (d >= today.getTime() - 7 * day) return "week";
+  return "earlier";
 }
 
 /** История диалогов: сначала избранное, дальше по дням, как в ленте ассистента. */
@@ -516,13 +534,14 @@ function History({
   pathname: string | null;
   onNavigate?: () => void;
 }) {
+  const t = useTranslations("nav.history");
   const sessions = useSessions();
   const list = sessions.data?.slice(0, 30) ?? [];
   if (!list.length) return null;
   // избранное всегда наверху, даже если закреплённых больше 30 дней
   const groups = new Map<Group, Session[]>();
   const pinned = sessions.data?.filter((s) => s.pinned) ?? [];
-  if (pinned.length) groups.set("Избранное", pinned);
+  if (pinned.length) groups.set("pinned", pinned);
   for (const s of list) {
     if (s.pinned) continue;
     const g = dayGroup(s.created_at);
@@ -530,7 +549,7 @@ function History({
   }
   return (
     <motion.section
-      aria-label="История диалогов"
+      aria-label={t("label")}
       className="flex flex-col gap-3"
       initial="hidden"
       animate="shown"
@@ -541,7 +560,7 @@ function History({
     >
       {[...groups].map(([title, items]) => (
         <motion.div key={title} variants={NAV_ITEM}>
-          <p className="mb-1 px-3 text-xs text-muted-foreground">{title}</p>
+          <p className="mb-1 px-3 text-xs text-muted-foreground">{t(title)}</p>
           <ul className="flex flex-col gap-0.5">
             {items.map((s) => (
               <SessionItem
@@ -560,6 +579,8 @@ function History({
 
 /** Команда видна всем; у администратора БД — меню управления составом. */
 function TeamCard({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useTranslations("nav");
+  const tRole = useTranslations("roles");
   const team = useTeam();
   const me = useMe();
   const isAdmin = me.data?.role === "admin";
@@ -573,12 +594,12 @@ function TeamCard({ onNavigate }: { onNavigate?: () => void }) {
     >
       <div className="mb-2 flex items-center justify-between">
         <h2 id="sidebar-team" className="text-[13px] font-semibold">
-          Команда
+          {t("team")}
         </h2>
         {isAdmin && (
           <DropdownMenu>
             <DropdownMenuTrigger
-              aria-label="Настроить команду"
+              aria-label={t("teamSettings")}
               className="flex size-6 items-center justify-center rounded-md text-muted-foreground ring-1 ring-border transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <MoreHorizontal className="size-3.5" aria-hidden />
@@ -587,13 +608,13 @@ function TeamCard({ onNavigate }: { onNavigate?: () => void }) {
               <DropdownMenuItem asChild>
                 <Link href="/team?manage=1" onClick={onNavigate}>
                   <Users aria-hidden />
-                  Управлять командой
+                  {t("manageTeam")}
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/team?manage=1&add=1" onClick={onNavigate}>
                   <SquarePen aria-hidden />
-                  Добавить сотрудника
+                  {t("addMember")}
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -617,7 +638,7 @@ function TeamCard({ onNavigate }: { onNavigate?: () => void }) {
                 {m.full_name ?? m.email}
               </span>
               <span className="block truncate text-[11px] text-muted-foreground">
-                {m.position ?? ROLE_LABEL[m.role]}
+                {m.position ?? tRole(m.role)}
               </span>
             </span>
           </li>
@@ -628,13 +649,16 @@ function TeamCard({ onNavigate }: { onNavigate?: () => void }) {
         onClick={onNavigate}
         className="mt-2 block rounded text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
       >
-        Вся команда · {members.length}
+        {t("wholeTeam", { count: members.length })}
       </Link>
     </section>
   );
 }
 
 function SettingsMenu({ collapsed }: { collapsed: boolean }) {
+  const t = useTranslations("nav");
+  const tRole = useTranslations("roles");
+  const locale = useLocale();
   const me = useMe();
   const { theme, setTheme } = useTheme();
   const client = useQueryClient();
@@ -651,10 +675,14 @@ function SettingsMenu({ collapsed }: { collapsed: boolean }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         className={itemClass}
-        title={collapsed ? "Настройки" : undefined}
+        title={collapsed ? t("settings") : undefined}
       >
         <Settings className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
-        {collapsed ? <span className="sr-only">Настройки</span> : "Настройки"}
+        {collapsed ? (
+          <span className="sr-only">{t("settings")}</span>
+        ) : (
+          t("settings")
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent side="right" align="end" className="w-64">
         {me.data && (
@@ -669,29 +697,44 @@ function SettingsMenu({ collapsed }: { collapsed: boolean }) {
             )}
             <span className="mt-1 block text-xs text-muted-foreground">
               {/* должность точнее роли; роль — если должность не указана */}
-              {me.data.position ?? ROLE_LABEL[me.data.role]}
+              {me.data.position ?? tRole(me.data.role)}
             </span>
           </DropdownMenuLabel>
         )}
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-xs text-muted-foreground">
-          Тема оформления
+          {t("theme")}
         </DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={theme}
           onValueChange={(v) => toggleThemeWithWipe(v, setTheme)}
         >
-          {THEMES.map((t) => (
-            <DropdownMenuRadioItem key={t.value} value={t.value}>
-              <t.icon aria-hidden />
-              {t.label}
+          {THEMES.map((item) => (
+            <DropdownMenuRadioItem key={item.value} value={item.value}>
+              <item.icon aria-hidden />
+              {t(`themes.${item.value}`)}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-xs text-muted-foreground">
+          {t("language")}
+        </DropdownMenuLabel>
+        <DropdownMenuRadioGroup
+          value={locale}
+          onValueChange={(v) => setLocale(v as Locale)}
+        >
+          {LOCALES.map((l) => (
+            <DropdownMenuRadioItem key={l} value={l}>
+              <Languages aria-hidden />
+              {LOCALE_NAMES[l]}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => void logout()}>
           <LogOut aria-hidden />
-          Выйти
+          {t("logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

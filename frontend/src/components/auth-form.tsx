@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -14,24 +15,7 @@ import { apiFetch, ApiError } from "@/lib/api/client";
 
 type Mode = "login" | "register";
 
-const TEXT = {
-  login: {
-    title: "С возвращением",
-    description: "Войдите, чтобы задавать вопросы к данным",
-    submit: "Войти",
-    switchText: "Нет аккаунта?",
-    switchLink: "Зарегистрироваться",
-    switchHref: "/register",
-  },
-  register: {
-    title: "Регистрация",
-    description: "Новый аккаунт получает роль аналитика",
-    submit: "Создать аккаунт",
-    switchText: "Уже есть аккаунт?",
-    switchLink: "Войти",
-    switchHref: "/login",
-  },
-} as const;
+const SWITCH_HREF = { login: "/register", register: "/login" } as const;
 
 /** Только относительный путь внутри приложения: защита от open redirect. */
 function safeNext(next: string | null): string {
@@ -49,7 +33,7 @@ async function login(email: string, password: string) {
     throw new ApiError(
       response.status,
       body.error?.code ?? "http_error",
-      body.error?.message ?? "Не удалось войти",
+      body.error?.message ?? "login_failed",
     );
   }
 }
@@ -73,7 +57,15 @@ function RequiredMark() {
 }
 
 export function AuthForm({ mode }: { mode: Mode }) {
-  const text = TEXT[mode];
+  const t = useTranslations("auth");
+  const text = {
+    title: t(`${mode}.title`),
+    description: t(`${mode}.description`),
+    submit: t(`${mode}.submit`),
+    switchText: t(`${mode}.switchText`),
+    switchLink: t(`${mode}.switchLink`),
+    switchHref: SWITCH_HREF[mode],
+  };
   const params = useSearchParams();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -100,9 +92,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
       setError(
         e instanceof ApiError
           ? e.code === "validation_error"
-            ? "Проверьте email и длину пароля (не меньше 8 символов)"
-            : e.message
-          : "Сервер недоступен",
+            ? t("validation")
+            : e.message === "login_failed"
+              ? t("loginFailed")
+              : e.message
+          : t("serverDown"),
       );
       setPending(false);
     }
@@ -145,7 +139,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         <div className="flex flex-col gap-2">
           <BoxReveal delay={0.15}>
             <Label htmlFor="password">
-              Пароль <RequiredMark />
+              {t("password")} <RequiredMark />
             </Label>
           </BoxReveal>
           <BoxReveal delay={0.17}>
@@ -157,9 +151,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 autoComplete={
                   mode === "login" ? "current-password" : "new-password"
                 }
-                placeholder={
-                  mode === "register" ? "Не меньше 8 символов" : undefined
-                }
+                placeholder={mode === "register" ? t("minLength") : undefined}
                 minLength={8}
                 maxLength={128}
                 required
@@ -169,7 +161,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-pressed={showPassword}
-                title={showPassword ? "Скрыть символы" : "Показать символы"}
+                title={showPassword ? t("hide") : t("show")}
                 className="absolute inset-y-0 right-0 flex items-center rounded-md px-3 text-muted-foreground transition hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 {showPassword ? (
@@ -178,7 +170,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   <EyeOff className="size-5" aria-hidden />
                 )}
                 <span className="sr-only">
-                  {showPassword ? "Скрыть символы" : "Показать символы"}
+                  {showPassword ? t("hide") : t("show")}
                 </span>
               </button>
             </div>

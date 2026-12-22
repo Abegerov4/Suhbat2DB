@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Check, Copy, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -21,6 +22,7 @@ export function AnswerActions({
   messageId?: string;
   onRegenerate?: () => void;
 }) {
+  const t = useTranslations("answer");
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {
@@ -28,7 +30,7 @@ export function AnswerActions({
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      toast.error("Не удалось скопировать");
+      toast.error(t("copyFailed"));
     }
   }
   return (
@@ -43,7 +45,7 @@ export function AnswerActions({
           variant="ghost"
           size="icon-sm"
           className={ACTION}
-          aria-label="Копировать ответ"
+          aria-label={t("copy")}
           onClick={() => void copy()}
         >
           {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
@@ -55,7 +57,7 @@ export function AnswerActions({
           variant="ghost"
           size="icon-sm"
           className={ACTION}
-          aria-label="Ответить заново"
+          aria-label={t("regenerate")}
           onClick={onRegenerate}
         >
           <RefreshCw aria-hidden />

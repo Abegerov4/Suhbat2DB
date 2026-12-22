@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Columns3,
   Link2,
@@ -21,7 +22,6 @@ import {
   isNumericType,
   isTemporalType,
   percent,
-  plural,
 } from "@/lib/format";
 import { useSchema } from "@/lib/queries";
 
@@ -48,6 +48,8 @@ const TOP = SEGMENT.length;
 
 /** Обзор базы для всей команды: что в ней есть и о чём можно спросить ассистента. */
 export function DbOverview({ datasource }: { datasource?: Datasource }) {
+  const t = useTranslations("db");
+  const tc = useTranslations("common");
   const ready = datasource?.status === "ready";
   const schema = useSchema(datasource?.id ?? "", ready);
 
@@ -66,20 +68,17 @@ export function DbOverview({ datasource }: { datasource?: Datasource }) {
     return (
       <Alert>
         <AlertTitle>
-          {datasource.status === "indexing"
-            ? "База индексируется"
-            : "Не удалось проиндексировать базу"}
+          {datasource.status === "indexing" ? t("indexing") : t("indexFailed")}
         </AlertTitle>
         <AlertDescription>
-          {datasource.error ??
-            "Обзор появится, когда система прочитает схему базы."}
+          {datasource.error ?? t("indexingText")}
         </AlertDescription>
       </Alert>
     );
   if (schema.isError)
     return (
       <Alert variant="destructive">
-        <AlertTitle>Не удалось загрузить схему</AlertTitle>
+        <AlertTitle>{t("schemaFailed")}</AlertTitle>
         <AlertDescription>{schema.error.message}</AlertDescription>
       </Alert>
     );
@@ -90,53 +89,57 @@ export function DbOverview({ datasource }: { datasource?: Datasource }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <Summary label="Сводка по базе">
+      <Summary label={t("summary")}>
         <Stat
-          label="Таблиц"
-          period="доступно ассистенту"
+          label={t("tables")}
+          period={t("tablesPeriod")}
           value={s.tables}
           format={formatNumber}
-          badge={{ icon: Table2, text: "проиндексированы" }}
-          note={[`${s.described} из ${s.tables}`, "с описанием"]}
+          badge={{ icon: Table2, text: t("indexed") }}
+          note={[
+            t("ofTotal", { n: s.described, total: s.tables }),
+            t("described"),
+          ]}
         />
         <Stat
-          label="Строк"
-          period="оценка PostgreSQL"
+          label={t("rows")}
+          period={t("rowsPeriod")}
           value={s.rows}
           format={formatCompact}
           badge={{
             icon: Rows3,
-            text: `${percent(rows(largest[0]), s.rows)}% в одной`,
+            text: t("inOne", { value: percent(rows(largest[0]), s.rows) }),
           }}
-          note={[largest[0]?.name ?? "—", "— самая большая", true]}
+          note={[largest[0]?.name ?? "—", t("largest"), true]}
         />
         <Stat
-          label="Столбцов"
-          period="во всех таблицах"
+          label={t("columns")}
+          period={t("columnsPeriod")}
           value={s.columns}
           format={formatNumber}
           badge={{
             icon: Columns3,
-            text: `≈${Math.round(s.columns / Math.max(1, s.tables))} на таблицу`,
+            text: t("perTable", {
+              n: Math.round(s.columns / Math.max(1, s.tables)),
+            }),
           }}
-          note={[`${s.numeric} числовых`, `и ${s.temporal} с датой`]}
+          note={[
+            t("numeric", { count: s.numeric }),
+            t("temporal", { count: s.temporal }),
+          ]}
         />
         <Stat
-          label="Связей"
-          period="внешних ключей"
+          label={t("links")}
+          period={t("linksPeriod")}
           value={s.links}
           format={formatNumber}
           badge={{
             icon: Link2,
-            text: `${s.linked} ${plural(s.linked, ["таблица", "таблицы", "таблиц"])}`,
+            text: tc("tables", { count: s.linked }),
           }}
           note={[
             `${s.tables - s.linked}`,
-            plural(s.tables - s.linked, [
-              "таблица без ссылок",
-              "таблицы без ссылок",
-              "таблиц без ссылок",
-            ]),
+            t("unlinked", { count: s.tables - s.linked }),
           ]}
         />
       </Summary>
@@ -147,23 +150,29 @@ export function DbOverview({ datasource }: { datasource?: Datasource }) {
           className="rounded-2xl bg-card p-5"
         >
           <h2 id="largest-title" className="text-[15px] text-muted-foreground">
-            Крупнейшие таблицы
+            {t("largestTitle")}
           </h2>
           <p className="mt-4 text-[13px]">
-            Больше всего строк в таблице{" "}
-            <span className="font-mono">{largest[0]?.name}</span> —{" "}
-            {percent(rows(largest[0]), s.rows)}% всех данных
+            {t.rich("largestText", {
+              name: largest[0]?.name ?? "",
+              value: percent(rows(largest[0]), s.rows),
+              mono: (chunks) => <span className="font-mono">{chunks}</span>,
+            })}
           </p>
           <div className="mt-5 flex justify-between text-xs text-muted-foreground">
             <span>0</span>
-            <span className="tabular-nums">{formatCompact(s.rows)} строк</span>
+            <span className="tabular-nums">
+              {t("rowsCount", { value: formatCompact(s.rows) })}
+            </span>
           </div>
           <div className="mt-2">
             <CategoryBar
-              label="Доли таблиц в общем числе строк"
+              label={t("rowsShare")}
               total={s.rows}
               format={formatCompact}
-              items={segments(largest, s.rows).map((seg) => ({
+              items={segments(largest, s.rows, (count) =>
+                t("others", { count }),
+              ).map((seg) => ({
                 name: seg.name,
                 value: seg.rows,
                 color: seg.color,
@@ -178,17 +187,17 @@ export function DbOverview({ datasource }: { datasource?: Datasource }) {
           className="rounded-2xl bg-card p-5"
         >
           <h2 id="source-title" className="text-[15px] text-muted-foreground">
-            Об источнике
+            {t("source")}
           </h2>
           <dl className="mt-4 flex flex-col text-[13px]">
             {(
               [
-                ["Название", datasource.name],
-                ["СУБД", "PostgreSQL"],
-                ["Доступ", "только чтение"],
-                ["Часовой пояс", snapshot.timezone ?? "не указан"],
+                [t("name"), datasource.name],
+                [t("dbms"), "PostgreSQL"],
+                [t("access"), t("readOnly")],
+                [t("timezone"), snapshot.timezone ?? t("notSet")],
                 [
-                  "Схема прочитана",
+                  t("schemaRead"),
                   datasource.indexed_at
                     ? formatDateTime(datasource.indexed_at)
                     : "—",
@@ -212,11 +221,10 @@ export function DbOverview({ datasource }: { datasource?: Datasource }) {
         className="rounded-2xl bg-card p-5"
       >
         <h2 id="tables-title" className="text-[15px] text-muted-foreground">
-          Что есть в базе
+          {t("whatInside")}
         </h2>
         <p className="mt-1 text-[13px]">
-          {s.tables} {plural(s.tables, ["таблица", "таблицы", "таблиц"])}.
-          Спросите ассистента о любой из них
+          {t("whatInsideText", { count: s.tables })}
         </p>
         <ul className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {snapshot.tables.map((t) => (
@@ -229,7 +237,11 @@ export function DbOverview({ datasource }: { datasource?: Datasource }) {
 }
 
 /** Таблицы по убыванию строк: шесть крупнейших отдельно, остальные одним сегментом. */
-function segments(largest: TableInfo[], total: number) {
+function segments(
+  largest: TableInfo[],
+  total: number,
+  othersLabel: (count: number) => string,
+) {
   const head = largest.slice(0, TOP).map((t, i) => ({
     name: t.name,
     rows: rows(t),
@@ -241,7 +253,7 @@ function segments(largest: TableInfo[], total: number) {
     ? [
         ...head,
         {
-          name: `Остальные ${largest.length - TOP}`,
+          name: othersLabel(largest.length - TOP),
           rows: rest,
           color: "bg-chart-muted",
           other: true,
@@ -251,9 +263,10 @@ function segments(largest: TableInfo[], total: number) {
 }
 
 function TableCard({ table }: { table: TableInfo }) {
+  const t = useTranslations("db");
   const router = useRouter();
   function ask() {
-    saveDraft("new", `Покажи 10 строк из таблицы ${table.name}`);
+    saveDraft("new", t("askDraft", { name: table.name }));
     router.push("/chat");
   }
   return (
@@ -263,7 +276,7 @@ function TableCard({ table }: { table: TableInfo }) {
           {table.name}
         </span>
         <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-          {formatCompact(rows(table))} строк
+          {t("rowsCount", { value: formatCompact(rows(table)) })}
         </span>
       </div>
       {table.comment && (
@@ -293,7 +306,7 @@ function TableCard({ table }: { table: TableInfo }) {
         onClick={ask}
       >
         <MessageSquareText aria-hidden />
-        Спросить
+        {t("ask")}
       </Button>
     </li>
   );

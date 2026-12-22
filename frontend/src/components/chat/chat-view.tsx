@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
 import {
   useEffect,
@@ -102,6 +103,7 @@ function buildRows(
 }
 
 export function ChatView({ sessionId }: { sessionId: string }) {
+  const t = useTranslations("chat");
   const messages = useMessages(sessionId);
   const sessions = useSessions();
   const datasources = useDatasources();
@@ -191,7 +193,7 @@ export function ChatView({ sessionId }: { sessionId: string }) {
     >
       <section
         ref={scroller}
-        aria-label="Переписка"
+        aria-label={t("conversation")}
         // запас по бокам: рамка выбранной карточки и фокус кнопок рисуются
         // снаружи элемента, а прокручиваемая лента обрезает всё за своим краем
         className="-mx-2 min-h-0 flex-1 overflow-y-auto px-2"
@@ -210,8 +212,7 @@ export function ChatView({ sessionId }: { sessionId: string }) {
           )}
           {empty && (
             <p className="py-4 text-[13px] text-muted-foreground">
-              О чём спросить данные? Напишите вопрос или выберите пример в
-              панели слева.
+              {t("empty")}
             </p>
           )}
           {rows.map((row) =>
@@ -258,9 +259,9 @@ export function ChatView({ sessionId }: { sessionId: string }) {
             disabled={awaiting || Boolean(notReady)}
             placeholder={
               awaiting
-                ? "Сначала ответьте на уточнение выше"
+                ? t("answerClarificationFirst")
                 : notReady
-                  ? "Источник данных ещё не готов"
+                  ? t("notReady")
                   : undefined
             }
           />
@@ -286,15 +287,15 @@ export function ChatView({ sessionId }: { sessionId: string }) {
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-[1_1_280px]">
           <h1 className="text-[28px] leading-tight font-medium tracking-[-0.02em] md:text-[32px]">
-            AI-ассистент
+            {t("title")}
           </h1>
           <p className="mt-1 truncate text-[13px] text-muted-foreground">
-            {session?.title ?? "Диалог"}
+            {session?.title ?? t("dialogue")}
           </p>
         </div>
         {session?.clarify_enabled === false && (
           <span className="inline-flex h-10 items-center rounded-full px-4 text-[13px] font-medium text-muted-foreground ring-1 ring-border">
-            Без уточнений
+            {t("noClarify")}
           </span>
         )}
         {datasource && (
@@ -348,7 +349,7 @@ export function ChatView({ sessionId }: { sessionId: string }) {
             {split && (
               <motion.section
                 key="panel"
-                aria-label="Панель анализа"
+                aria-label={t("analysisPanel")}
                 className="h-full overflow-hidden rounded-2xl bg-card"
                 initial={{ opacity: 0, x: 24 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -371,10 +372,8 @@ export function ChatView({ sessionId }: { sessionId: string }) {
             className="gap-0 p-0 data-[side=bottom]:h-svh"
           >
             <SheetHeader className="sr-only">
-              <SheetTitle>Анализ ответа</SheetTitle>
-              <SheetDescription>
-                График, таблица, SQL и проверка
-              </SheetDescription>
+              <SheetTitle>{t("analysisTitle")}</SheetTitle>
+              <SheetDescription>{t("analysisDescription")}</SheetDescription>
             </SheetHeader>
             {panel}
           </SheetContent>

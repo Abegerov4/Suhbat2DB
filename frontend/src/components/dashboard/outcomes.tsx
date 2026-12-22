@@ -1,12 +1,18 @@
+import { useTranslations } from "next-intl";
 import type { Stats } from "@/lib/api/types";
 import { formatDuration, formatNumber, percent } from "@/lib/format";
 
 /** Чем закончились ходы агента: одна полоса долей и подписи под ней. */
 export function Outcomes({ stats }: { stats: Stats }) {
+  const t = useTranslations("outcomes");
   const parts = [
-    { label: "Ответы с данными", value: stats.answered, color: "bg-brand" },
-    { label: "Уточнения", value: stats.clarifications, color: "bg-chart-4" },
-    { label: "Отказы", value: stats.refused, color: "bg-chart-8" },
+    { label: t("answered"), value: stats.answered, color: "bg-brand" },
+    {
+      label: t("clarifications"),
+      value: stats.clarifications,
+      color: "bg-chart-4",
+    },
+    { label: t("refused"), value: stats.refused, color: "bg-chart-8" },
   ];
   const total = parts.reduce((t, p) => t + p.value, 0);
   return (
@@ -15,7 +21,7 @@ export function Outcomes({ stats }: { stats: Stats }) {
       className="rounded-2xl bg-card p-5"
     >
       <h2 id="outcomes-title" className="text-[15px] text-muted-foreground">
-        Исходы ответов
+        {t("title")}
       </h2>
       <div className="mt-5 flex h-2 gap-1" aria-hidden>
         {total ? (
@@ -62,6 +68,7 @@ export function Outcomes({ stats }: { stats: Stats }) {
 
 /** Отзывы пользователей и скорость выполнения запросов. */
 export function Quality({ stats }: { stats: Stats }) {
+  const t = useTranslations("outcomes");
   const votes = stats.feedback_up + stats.feedback_down;
   return (
     <section
@@ -69,25 +76,28 @@ export function Quality({ stats }: { stats: Stats }) {
       className="rounded-2xl bg-card p-5"
     >
       <h2 id="quality-title" className="text-[15px] text-muted-foreground">
-        Качество ответов
+        {t("quality")}
       </h2>
       <dl className="mt-4 flex flex-col text-[13px]">
         {(
           [
             [
-              "Полезные ответы",
+              t("useful"),
               votes ? `${percent(stats.feedback_up, votes)}%` : "—",
             ],
-            ["Отзывов", formatNumber(votes)],
+            [t("votes"), formatNumber(votes)],
             [
-              "Среднее время запроса",
+              t("avgTime"),
               stats.avg_duration_ms === null
                 ? "—"
                 : formatDuration(stats.avg_duration_ms),
             ],
             [
-              "Готовых источников",
-              `${stats.datasources_ready} из ${stats.datasources}`,
+              t("readySources"),
+              t("ofTotal", {
+                n: stats.datasources_ready,
+                total: stats.datasources,
+              }),
             ],
           ] as const
         ).map(([label, value]) => (

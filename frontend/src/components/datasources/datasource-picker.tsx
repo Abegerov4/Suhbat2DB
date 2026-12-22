@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Check, ChevronDown, Plus } from "lucide-react";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
@@ -54,12 +55,13 @@ export function DatasourcePicker({
   datasource?: Datasource;
   onChoose: (id: string) => void;
 }) {
+  const t = useTranslations("datasources");
   if (!datasource) return <Skeleton className="h-10 w-56 rounded-full" />;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         className="group inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[13px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        aria-label={`Источник данных: ${datasource.name}`}
+        aria-label={t("pickerLabel", { name: datasource.name })}
       >
         <span
           aria-hidden
@@ -97,7 +99,7 @@ export function DatasourcePicker({
         <DropdownMenuItem asChild>
           <Link href="/datasources">
             <Plus aria-hidden />
-            Подключить базу
+            {t("connectDb")}
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>

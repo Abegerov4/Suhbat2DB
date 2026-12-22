@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Ban,
   ChartColumn,
@@ -23,8 +24,7 @@ import {
   ChainOfThoughtStep,
 } from "@/components/ai-elements/chain-of-thought";
 import type { NodeName } from "@/lib/api/types";
-import { plural } from "@/lib/format";
-import { STEP_LABELS, type StepState } from "@/lib/turn";
+import type { StepState } from "@/lib/turn";
 
 const NODE_ICONS: Record<NodeName, LucideIcon> = {
   guard_input: ShieldCheck,
@@ -42,21 +42,23 @@ const NODE_ICONS: Record<NodeName, LucideIcon> = {
 const TABLES_PREFIX = "Таблицы: ";
 
 /** Короткие статусы для ленты: подробный ход работы — в панели анализа. */
-const PHASE: Record<NodeName, string> = {
-  guard_input: "Ищу нужные данные",
-  schema_linking: "Ищу нужные данные",
-  detect_ambiguity: "Ищу нужные данные",
-  clarify: "Готовлю уточнение",
-  generate_sql: "Проверяю запрос",
-  validate_sql: "Проверяю запрос",
-  self_correct: "Проверяю запрос",
-  execute: "Готовлю ответ",
-  explain_and_visualize: "Готовлю ответ",
-  refuse: "Готовлю ответ",
+/** Крупный этап для строки «Думаю»: шаги графа сгруппированы по смыслу. */
+const PHASE: Record<NodeName, "search" | "clarify" | "check" | "answer"> = {
+  guard_input: "search",
+  schema_linking: "search",
+  detect_ambiguity: "search",
+  clarify: "clarify",
+  generate_sql: "check",
+  validate_sql: "check",
+  self_correct: "check",
+  execute: "answer",
+  explain_and_visualize: "answer",
+  refuse: "answer",
 };
 
 /** «Думаю» в ленте чата, пока ответ не начал приходить; ниже — текущий этап. */
 export function AgentThinking({ steps }: { steps: StepState[] }) {
+  const t = useTranslations("agent");
   const current = steps.at(-1);
   return (
     <p
@@ -66,9 +68,9 @@ export function AgentThinking({ steps }: { steps: StepState[] }) {
       <span className="flex size-6 items-center justify-center rounded-md ring-1 ring-border">
         <Sparkles className="size-3.5" strokeWidth={1.5} aria-hidden />
       </span>
-      <span className="text-shimmer font-medium">Думаю</span>
+      <span className="text-shimmer font-medium">{t("thinking")}</span>
       <span className="text-muted-foreground">
-        · {current ? PHASE[current.node] : "Ищу нужные данные"}
+        · {t(`phases.${current ? PHASE[current.node] : "search"}`)}
       </span>
     </p>
   );
@@ -85,12 +87,12 @@ export function AgentTrace({
   steps: StepState[];
   defaultOpen: boolean;
 }) {
+  const t = useTranslations("agent");
   if (steps.length === 0) return null;
   return (
     <ChainOfThought defaultOpen={defaultOpen}>
       <ChainOfThoughtHeader>
-        Ход работы агента · {steps.length}{" "}
-        {plural(steps.length, ["шаг", "шага", "шагов"])}
+        {t("trace", { count: steps.length })}
       </ChainOfThoughtHeader>
       <ChainOfThoughtContent>
         {steps.map((step, i) => {
@@ -101,7 +103,7 @@ export function AgentTrace({
             <ChainOfThoughtStep
               key={`${step.node}-${i}`}
               icon={NODE_ICONS[step.node]}
-              label={STEP_LABELS[step.node]}
+              label={t(`steps.${step.node}`)}
               status={step.status === "running" ? "active" : "complete"}
               description={tables ? undefined : step.detail}
             >

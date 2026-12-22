@@ -1,0 +1,573 @@
+{
+  "roles": {
+    "admin": "Database admin",
+    "analyst": "Analyst"
+  },
+  "nav": {
+    "navigation": "Navigation",
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "menuDescription": "Sections, history and team",
+    "expand": "Expand panel",
+    "collapse": "Collapse panel",
+    "help": "Help",
+    "search": "Search",
+    "sections": "Sections",
+    "back": "Back",
+    "newChat": "New chat",
+    "home": "Home",
+    "assistant": "AI assistant",
+    "datasources": "Data sources",
+    "team": "Team",
+    "teamSettings": "Team settings",
+    "manageTeam": "Manage team",
+    "addMember": "Add member",
+    "wholeTeam": "Whole team · {count}",
+    "settings": "Settings",
+    "theme": "Theme",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": "Language",
+    "logout": "Log out",
+    "history": {
+      "label": "Chat history",
+      "pinned": "Pinned",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "Last 7 days",
+      "earlier": "Earlier"
+    }
+  },
+  "composer": {
+    "placeholder": "How can I help?",
+    "label": "Question about your data",
+    "assistant": "AI assistant",
+    "stop": "Stop the answer",
+    "send": "Send",
+    "draftRestored": "Draft restored"
+  },
+  "clarification": {
+    "types": {
+      "metric": "metric",
+      "temporal": "period",
+      "value": "value",
+      "schema": "data",
+      "scope": "scope"
+    },
+    "own": "Your own answer…",
+    "ownFor": "Your own answer for “{span}”",
+    "continue": "Continue",
+    "received": "Clarification received"
+  },
+  "errors": {
+    "agent": "Agent error",
+    "retry": "Retry",
+    "kinds": {
+      "refused": "Request refused",
+      "unsafe_input": "Unsafe request",
+      "unsafe_sql": "SQL blocked by validation",
+      "out_of_scope": "The question is not about the data",
+      "max_attempts": "Could not build a valid SQL query",
+      "cannot_answer": "The data has no answer",
+      "no_connection": "The database is unavailable",
+      "connection_lost": "The connection was lost",
+      "cancelled": "Answer stopped"
+    },
+    "connectionLost": "The connection to the server was lost before the answer finished"
+  },
+  "feedback": {
+    "thanks": "Thanks for the comment",
+    "useful": "Helpful answer",
+    "notUseful": "Not helpful",
+    "placeholder": "What is wrong with the answer? (optional)",
+    "commentLabel": "Comment on the rating",
+    "send": "Send",
+    "skip": "Skip"
+  },
+  "answer": {
+    "openTable": "Open table",
+    "checkingSql": "Checking SQL…",
+    "sqlNotRun": "SQL was not run",
+    "openInPanel": "Open in the analysis panel",
+    "copyFailed": "Could not copy",
+    "copy": "Copy answer",
+    "regenerate": "Answer again"
+  },
+  "split": {
+    "label": "Chat width",
+    "hint": "Drag to change the width. Double-click to split evenly"
+  },
+  "chatHome": {
+    "title": "AI assistant",
+    "heading": "What would you like to know about your data?",
+    "readiness": {
+      "ready": "ready for questions",
+      "indexing": "indexing",
+      "error": "indexing error"
+    },
+    "withClarify": "If a question can be read in more than one way, the agent will ask.",
+    "withoutClarify": "The agent answers right away, without clarifying questions.",
+    "loading": "Loading data sources",
+    "notReady": "The source is not ready yet",
+    "clarifySwitch": "Clarifying questions",
+    "suggestions": {
+      "regions": {
+        "title": "Revenue by region",
+        "question": "Top 5 regions by revenue in 2025"
+      },
+      "dynamics": {
+        "title": "Sales trend",
+        "question": "Monthly revenue trend in 2026"
+      },
+      "clarify": {
+        "title": "Question with clarification",
+        "question": "Show sales for last quarter"
+      }
+    },
+    "onboarding": {
+      "need": "To ask your first question, you need a data source.",
+      "title": "Connect your database",
+      "text": "PostgreSQL and a read-only account. The system checks every query before it runs.",
+      "connect": "Connect database"
+    }
+  },
+  "chat": {
+    "conversation": "Conversation",
+    "empty": "What should we ask the data? Type a question or pick an example in the left panel.",
+    "answerClarificationFirst": "First answer the clarification above",
+    "notReady": "The data source is not ready yet",
+    "title": "AI assistant",
+    "dialogue": "Chat",
+    "noClarify": "No clarification",
+    "analysisPanel": "Analysis panel",
+    "analysisTitle": "Answer analysis",
+    "analysisDescription": "Chart, table, SQL and validation"
+  },
+  "agent": {
+    "thinking": "Thinking",
+    "phases": {
+      "search": "Looking for the right data",
+      "clarify": "Preparing a clarification",
+      "check": "Checking the query",
+      "answer": "Preparing the answer"
+    },
+    "trace": "Agent steps · {count, plural, one {# step} other {# steps}}",
+    "steps": {
+      "guard_input": "Checking the request",
+      "schema_linking": "Finding the right tables",
+      "detect_ambiguity": "Checking for ambiguity",
+      "clarify": "Preparing a clarification",
+      "generate_sql": "Generating SQL",
+      "validate_sql": "Validating SQL",
+      "self_correct": "Fixing SQL",
+      "execute": "Running the query",
+      "explain_and_visualize": "Preparing the answer",
+      "refuse": "Preparing a refusal"
+    }
+  },
+  "session": {
+    "renameFailed": "Could not rename the chat",
+    "pinFailed": "Could not update pinned chats",
+    "deleteFailed": "Could not delete the chat",
+    "title": "Chat name",
+    "actions": "Actions for “{title}”",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "rename": "Rename",
+    "delete": "Delete",
+    "confirmTitle": "Delete chat?",
+    "confirmText": "“{title}” and all its answers will be deleted. This cannot be undone.",
+    "cancel": "Cancel"
+  },
+  "search": {
+    "title": "Search chats",
+    "description": "Searches chat names, questions and agent answers",
+    "placeholder": "Find by chat name or text",
+    "label": "Find a chat",
+    "results": "Found chats",
+    "pinned": "Pinned",
+    "searching": "Searching…",
+    "nothing": "No chats found"
+  },
+  "help": {
+    "title": "How Suhbat2DB works",
+    "intro": "The agent answers questions about the connected database and never changes the data.",
+    "step1": "Ask a question in plain words",
+    "step1Text": "For example, about revenue by region for a year.",
+    "step2": "Clarify if the question is ambiguous",
+    "step2Text": "The agent will offer options from the database schema.",
+    "step3": "Check the answer",
+    "step3Text": "SQL passes five levels of validation; the report opens in the analysis panel."
+  },
+  "service": {
+    "ok": "Service connected",
+    "down": "No connection to the server"
+  },
+  "common": {
+    "rows": "{count, plural, one {# row} other {# rows}}",
+    "columns": "{count, plural, one {# column} other {# columns}}",
+    "tables": "{count, plural, one {# table} other {# tables}}",
+    "days": "{count, plural, one {# day} other {# days}}"
+  },
+  "validation": {
+    "title": "SQL validation",
+    "byLevel": "SQL validation by level",
+    "generated": "Generated",
+    "levels": {
+      "syntax": "Syntax",
+      "readonly_policy": "Read only",
+      "schema": "Schema",
+      "explain": "Plan (EXPLAIN)",
+      "execution": "Execution"
+    },
+    "hints": {
+      "syntax": "The PostgreSQL parser can read the SQL",
+      "readonly_policy": "SELECT only: no data changes, system catalogs or dangerous functions",
+      "schema": "Tables and columns exist, types in conditions match",
+      "explain": "Cost estimate and a check for Cartesian products before running",
+      "execution": "READ ONLY transaction, timeout and row limit"
+    },
+    "states": {
+      "passed": "passed",
+      "failed": "failed",
+      "blocked": "blocked",
+      "skipped": "not checked",
+      "waiting": "waiting"
+    }
+  },
+  "sql": {
+    "copied": "Copied",
+    "copy": "Copy SQL",
+    "none": "SQL has not been generated yet.",
+    "final": "Final query",
+    "attempt": "attempt {n}",
+    "selfCorrection": "Self-correction",
+    "stopped": "Attempt {n} was stopped",
+    "stoppedAt": "Attempt {n} was stopped at “{level}”:",
+    "hint": "Hint: {hint}"
+  },
+  "analysis": {
+    "emptyTitle": "Analysis panel",
+    "emptyText": "The chart, result table, SQL and its validation report will appear here. Ask a question or pick an answer in the chat.",
+    "close": "Close table",
+    "result": "Result",
+    "selfCorrection": "self-correction: {count, plural, one {# attempt} other {# attempts}}",
+    "copyTable": "Copy table",
+    "copyFailed": "Could not copy",
+    "csv": "Download CSV",
+    "regenerate": "Answer again",
+    "tabs": {
+      "table": "Table",
+      "total": "Total",
+      "chart": "Chart",
+      "check": "Validation"
+    }
+  },
+  "chart": {
+    "hidden": "Not shown on the chart because of a different scale: {names}. The values are in the table"
+  },
+  "table": {
+    "noRows": "The query returned no rows.",
+    "truncated": "Showing the first {count} rows: the row limit was reached. Narrow the question or add an aggregation.",
+    "page": "Page {current} of {pages}",
+    "prev": "Previous page",
+    "next": "Next page"
+  },
+  "team": {
+    "title": "Team",
+    "manageDescription": "Manage mode: add members, change positions and roles",
+    "description": "Members who ask questions about the data, and their roles",
+    "add": "Add member",
+    "done": "Done",
+    "configure": "Manage team",
+    "loadFailed": "Could not load the team",
+    "members": "Members",
+    "columns": {
+      "member": "Member",
+      "role": "Role",
+      "status": "Status",
+      "questions": "Questions",
+      "last": "Last chat",
+      "actions": "Actions"
+    },
+    "you": "you",
+    "status": {
+      "none": "No chats",
+      "active": "Active",
+      "idle": "Inactive for 7+ days"
+    },
+    "actionsFor": "Actions: {name}",
+    "edit": "Edit",
+    "remove": "Remove from team",
+    "summary": "<b>{members}</b> {members, plural, one {member} other {members}}, {admins} of them {admins, plural, one {database admin} other {database admins}}",
+    "rights": "Role permissions",
+    "adminRights": "Connects databases, runs reindexing and deletes sources. Adds members and changes their positions and roles. Makes sure the database account is read-only.",
+    "analystRights": "Asks questions about connected sources and sees their own chats and the team. No role can change the data: every SQL query is checked and runs read-only.",
+    "saved": "Changes saved",
+    "added": "Member added",
+    "editTitle": "Edit member",
+    "addDescription": "The member will sign in with a temporary password that you give them.",
+    "fields": {
+      "name": "Full name",
+      "position": "Position",
+      "positionPlaceholder": "For example, sales analyst",
+      "role": "Role",
+      "password": "Temporary password"
+    },
+    "ownRole": "Your own role can only be changed by another database admin",
+    "cancel": "Cancel",
+    "save": "Save",
+    "addShort": "Add",
+    "removeTitle": "Remove {name}?",
+    "removeText": "The member will lose access and their chats will be deleted. Databases they connected will move to you.",
+    "removed": "Member removed",
+    "delete": "Delete"
+  },
+  "sales": {
+    "vsPrevious": "{count, plural, one {vs the previous # day} other {vs the previous # days}}",
+    "revenue": "Revenue",
+    "summary": "Sales summary",
+    "lastDays": "{count, plural, one {last # day} other {last # days}}",
+    "orders": "Orders",
+    "ordersPeriod": "excluding cancelled",
+    "avgCheck": "Average order",
+    "avgCheckPeriod": "revenue per order",
+    "newCustomers": "New customers",
+    "newCustomersPeriod": "signed up",
+    "monthly": "Revenue by month",
+    "lastMonth": "Last month:",
+    "dataUntil": "data up to {date}",
+    "channelsTitle": "Sales channels",
+    "channelsShare": "Channel shares of revenue",
+    "channels": {
+      "online": "Online",
+      "store": "Store"
+    },
+    "paymentsTitle": "Payment methods",
+    "paymentsShare": "Payment method shares",
+    "payments": {
+      "card": "Card",
+      "kaspi_qr": "Kaspi QR",
+      "cash": "Cash",
+      "bank_transfer": "Bank transfer"
+    },
+    "returns": "Returns:",
+    "returnsShare": "{value}% of revenue",
+    "categoriesTitle": "Product categories",
+    "topCategory": "The top category by revenue is “<b>{name}</b>”",
+    "categoriesShare": "Category shares of revenue",
+    "others": "Other {count}",
+    "regions": "Regions",
+    "regionsHint": "by customer address",
+    "topProducts": "Top 5 products",
+    "topProductsHint": "{count, plural, one {By revenue for the last # day} other {By revenue for the last # days}}",
+    "product": "Product",
+    "category": "Category",
+    "sold": "Units sold"
+  },
+  "db": {
+    "indexing": "The database is being indexed",
+    "indexFailed": "Could not index the database",
+    "indexingText": "The overview will appear once the system reads the database schema.",
+    "schemaFailed": "Could not load the schema",
+    "summary": "Database summary",
+    "tables": "Tables",
+    "tablesPeriod": "available to the assistant",
+    "indexed": "indexed",
+    "ofTotal": "{n} of {total}",
+    "described": "with a description",
+    "rows": "Rows",
+    "rowsPeriod": "PostgreSQL estimate",
+    "inOne": "{value}% in one",
+    "largest": "is the largest",
+    "columns": "Columns",
+    "columnsPeriod": "across all tables",
+    "perTable": "≈{n} per table",
+    "numeric": "{count} numeric",
+    "temporal": "and {count} with a date",
+    "links": "Links",
+    "linksPeriod": "foreign keys",
+    "unlinked": "{count, plural, one {table without links} other {tables without links}}",
+    "largestTitle": "Largest tables",
+    "largestText": "The table with the most rows is <mono>{name}</mono>: {value}% of all data",
+    "rowsCount": "{value} rows",
+    "rowsShare": "Table shares of all rows",
+    "others": "Other {count}",
+    "source": "About the source",
+    "name": "Name",
+    "dbms": "DBMS",
+    "access": "Access",
+    "readOnly": "read only",
+    "timezone": "Time zone",
+    "notSet": "not set",
+    "schemaRead": "Schema read",
+    "whatInside": "What is in the database",
+    "whatInsideText": "{count, plural, one {# table} other {# tables}}. Ask the assistant about any of them",
+    "askDraft": "Show 10 rows from the {name} table",
+    "ask": "Ask"
+  },
+  "home": {
+    "title": "Home",
+    "firstDb": "Connect your first database",
+    "firstDbText": "PostgreSQL and a read-only account. After indexing, a data overview will appear here.",
+    "connect": "Connect database",
+    "descriptions": {
+      "agent": "How the agent answers the team and where it stops SQL",
+      "db": "What is in the database and what you can ask the assistant",
+      "sales": "Sales from the selected database"
+    },
+    "tabsLabel": "Home sections",
+    "tabs": {
+      "sales": "Sales",
+      "db": "Database",
+      "agent": "Agent activity"
+    },
+    "periodLabel": "Period: {count, plural, one {last # day} other {last # days}}",
+    "period": "{count, plural, one {Last # day} other {Last # days}}",
+    "loadFailed": "Could not load the summary"
+  },
+  "activity": {
+    "questions": "Questions",
+    "answered": "Answers with data",
+    "questionsCount": "{count, plural, one {# question} other {# questions}}",
+    "answeredCount": "{count, plural, one {# answer with data} other {# answers with data}}",
+    "title": "Questions and answers",
+    "noActivity": "{count, plural, one {No activity in the past # day} other {No activity in the past # days}}",
+    "change": {
+      "questions": {
+        "none": "Questions: nothing to compare with",
+        "same": "Questions: the same",
+        "more": "Questions up {value}%",
+        "less": "Questions down {value}%"
+      },
+      "answered": {
+        "none": "answers with data: nothing to compare with",
+        "same": "answers with data: the same",
+        "more": "answers with data up {value}%",
+        "less": "answers with data down {value}%"
+      }
+    }
+  },
+  "outcomes": {
+    "answered": "Answers with data",
+    "clarifications": "Clarifications",
+    "refused": "Refusals",
+    "title": "Answer outcomes",
+    "quality": "Answer quality",
+    "useful": "Helpful answers",
+    "votes": "Ratings",
+    "avgTime": "Average query time",
+    "readySources": "Ready sources",
+    "ofTotal": "{n} of {total}"
+  },
+  "stats": {
+    "questions": "Questions asked",
+    "questionsHint": "{count, plural, one {in # chat} other {in # chats}}",
+    "answered": "Answers with data",
+    "answeredHint": "{value}% of agent turns",
+    "clarifications": "Clarifications",
+    "clarificationsHint": "the agent asked about an ambiguous question",
+    "blocked": "SQL blocked",
+    "blockedHint": "of {total} checked queries",
+    "more": "{count, plural, one {Up {value}% in # day} other {Up {value}% in # days}}",
+    "less": "{count, plural, one {Down {value}% in # day} other {Down {value}% in # days}}"
+  },
+  "start": {
+    "title": "Start your first chat",
+    "text": "A demo database with sales in Kazakhstan is already connected. Open the assistant and ask about the data in your own words.",
+    "steps": {
+      "ask": {
+        "title": "Ask a question",
+        "text": "In plain words: “revenue by region in 2025”."
+      },
+      "clarify": {
+        "title": "Answer the clarification",
+        "text": "If a question can be read in more than one way, the agent will ask."
+      },
+      "check": {
+        "title": "Check the result",
+        "text": "Chart, table, SQL and a five-level validation report."
+      }
+    }
+  },
+  "datasources": {
+    "title": "Data sources",
+    "description": "PostgreSQL databases the agent asks questions about",
+    "emptyTitle": "No sources yet",
+    "emptyAdmin": "Connect a database with a read-only role.",
+    "emptyAnalyst": "Ask an admin to connect a database.",
+    "actions": "Actions for “{name}”",
+    "reindexStarted": "Reindexing started",
+    "reindex": "Reindex",
+    "confirmDelete": "Delete “{name}”? Chats with this source will be deleted too.",
+    "deleted": "Source deleted",
+    "delete": "Delete",
+    "status": "Status",
+    "statuses": {
+      "ready": "Ready for questions",
+      "indexing": "Indexing",
+      "error": "Indexing error"
+    },
+    "badge": {
+      "ready": "Ready",
+      "indexing": "Indexing",
+      "error": "Error"
+    },
+    "schemaRead": "Schema read",
+    "schema": "Schema",
+    "pickerLabel": "Data source: {name}",
+    "connectDb": "Connect database"
+  },
+  "schema": {
+    "title": "Schema",
+    "titleWith": "Schema: {name}",
+    "timezone": "time zone {tz}",
+    "searchPlaceholder": "Table, column or description",
+    "searchLabel": "Search the schema",
+    "indexing": "The schema is still being indexed…",
+    "indexError": "Indexing error: {error}",
+    "nothing": "Nothing found",
+    "nothingText": "No tables or columns match “{query}”. Try another word.",
+    "rowsApprox": "~{value} rows",
+    "column": "Column",
+    "type": "Type",
+    "comment": "Description"
+  },
+  "connect": {
+    "connect": "Connect",
+    "connected": "“{name}” is connected, indexing the schema",
+    "title": "Connect PostgreSQL",
+    "description": "You need a read-only role: its permissions are checked on connect, and the connection string is stored encrypted.",
+    "failed": "Could not connect",
+    "name": "Name",
+    "namePlaceholder": "Sales",
+    "url": "Connection string",
+    "urlHint": "A role without INSERT, UPDATE, DELETE, CREATE and TEMP privileges"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome back",
+      "description": "Sign in to ask questions about your data",
+      "submit": "Sign in",
+      "switchText": "No account?",
+      "switchLink": "Sign up"
+    },
+    "register": {
+      "title": "Sign up",
+      "description": "A new account gets the analyst role",
+      "submit": "Create account",
+      "switchText": "Already have an account?",
+      "switchLink": "Sign in"
+    },
+    "validation": "Check the email and the password length (at least 8 characters)",
+    "loginFailed": "Could not sign in",
+    "serverDown": "The server is unavailable",
+    "password": "Password",
+    "minLength": "At least 8 characters",
+    "hide": "Hide characters",
+    "show": "Show characters"
+  }
+}

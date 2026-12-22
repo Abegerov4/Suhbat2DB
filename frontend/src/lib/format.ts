@@ -1,18 +1,57 @@
-const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
-const compact = new Intl.NumberFormat("ru-RU", {
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
-const dateTime = new Intl.DateTimeFormat("ru-RU", {
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-});
-const day = new Intl.DateTimeFormat("ru-RU", {
-  day: "numeric",
-  month: "short",
-});
+/**
+ * Форматтеры зависят от языка интерфейса. Язык выставляет I18nProvider до
+ * отрисовки страницы; по умолчанию — русский (так же рендерит сервер).
+ */
+let intlLocale = "ru-RU";
+let cache: ReturnType<typeof makeFormatters> | null = null;
+
+function makeFormatters(locale: string) {
+  return {
+    number: new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }),
+    compact: new Intl.NumberFormat(locale, {
+      notation: "compact",
+      maximumFractionDigits: 1,
+    }),
+    dateTime: new Intl.DateTimeFormat(locale, {
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+    day: new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }),
+    date: new Intl.DateTimeFormat(locale),
+    month: new Intl.DateTimeFormat(locale, { month: "short" }),
+  };
+}
+
+const fmt = () => (cache ??= makeFormatters(intlLocale));
+
+/** Текущий код Intl: для форматтеров с особыми опциями. */
+export const currentIntlLocale = () => intlLocale;
+
+/** Число с одним знаком после запятой: «21,0» / «21.0». */
+export const formatOneDecimal = (n: number) =>
+  n.toLocaleString(intlLocale, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+
+export function setFormatLocale(locale: string) {
+  if (locale === intlLocale) return;
+  intlLocale = locale;
+  cache = null;
+}
+
+/** Короткие слова, которые нужны форматтерам без доступа к переводам. */
+const WORDS: Record<
+  string,
+  { yes: string; no: string; ms: string; s: string }
+> = {
+  "ru-RU": { yes: "да", no: "нет", ms: "мс", s: "с" },
+  "kk-KZ": { yes: "иә", no: "жоқ", ms: "мс", s: "с" },
+  "en-US": { yes: "yes", no: "no", ms: "ms", s: "s" },
+};
+const words = () => WORDS[intlLocale] ?? WORDS["ru-RU"];
 
 const NUMERIC_TYPES =
   /^(int|smallint|bigint|integer|numeric|decimal|real|double|float|money)/i;
@@ -26,9 +65,9 @@ export function formatCell(value: unknown, type: string): string {
   if (value === null || value === undefined) return "—";
   if (isNumericType(type)) {
     const n = Number(value);
-    return Number.isFinite(n) ? number.format(n) : String(value);
+    return Number.isFinite(n) ? fmt().number.format(n) : String(value);
   }
-  if (typeof value === "boolean") return value ? "да" : "нет";
+  if (typeof value === "boolean") return value ? words().yes : words().no;
   if (typeof value === "object") return JSON.stringify(value);
   return String(value);
 }
@@ -72,20 +111,35 @@ export function formatValue(value: unknown, column: Column): string {
   if (value === null || value === undefined) return "—";
   if (isNumericColumn(column)) {
     const n = Number(value);
-    if (Number.isFinite(n)) return withUnit(number.format(n), column.unit);
+    if (Number.isFinite(n))
+      return withUnit(fmt().number.format(n), column.unit);
   }
   return formatCell(value, column.type);
 }
 
-export const formatNumber = (n: number) => number.format(n);
+export const formatNumber = (n: number) => fmt().number.format(n);
 export const formatCompact = (n: number) =>
-  Math.abs(n) >= 10_000 ? compact.format(n) : number.format(n);
+  Math.abs(n) >= 10_000 ? fmt().compact.format(n) : fmt().number.format(n);
 
-export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
-export const formatDay = (iso: string) => day.format(new Date(iso));
+export const formatDateTime = (iso: string) =>
+  fmt().dateTime.format(new Date(iso));
+export const formatDay = (iso: string) => fmt().day.format(new Date(iso));
+export const formatDate = (iso: string) => fmt().date.format(new Date(iso));
+
+/** Месяц из «2026-03»: «мар 26», «Mar 26». */
+export function formatMonth(ym: string): string {
+  const [y, m] = ym.split("-").map(Number);
+  const name = fmt()
+    .month.format(new Date(y, m - 1, 1))
+    .replace(/\.$/, "");
+  return `${name} ${String(y).slice(2)}`;
+}
 
 export function formatDuration(ms: number): string {
-  return ms < 1000 ? `${ms} мс` : `${(ms / 1000).toFixed(1)} с`;
+  const w = words();
+  return ms < 1000
+    ? `${ms} ${w.ms}`
+    : `${(ms / 1000).toLocaleString(intlLocale, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} ${w.s}`;
 }
 
 export const percent = (part: number, total: number) =>

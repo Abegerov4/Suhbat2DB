@@ -1,11 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 
 import { cn } from "@/lib/utils";
 
 /** Доступность бэкенда: точка + подпись (цвет — не единственный признак). */
 export function ServiceStatus({ className }: { className?: string }) {
+  const t = useTranslations("service");
   const health = useQuery({
     queryKey: ["health"],
     queryFn: async () => {
@@ -33,7 +35,7 @@ export function ServiceStatus({ className }: { className?: string }) {
           ok ? "bg-status-good" : "bg-status-critical",
         )}
       />
-      {ok ? "Сервис подключён" : "Нет связи с сервером"}
+      {ok ? t("ok") : t("down")}
     </span>
   );
 }

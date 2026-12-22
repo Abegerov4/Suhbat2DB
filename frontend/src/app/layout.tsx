@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Manrope } from "next/font/google";
 
+import { SplashScreen } from "@/components/brand/splash-screen";
 import { Providers } from "@/components/providers";
 
 import "./globals.css";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
+        <SplashScreen />
         <Providers>{children}</Providers>
       </body>
     </html>

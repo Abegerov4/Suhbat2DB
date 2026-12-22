@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   BarChart3,
   Check,
@@ -28,7 +29,7 @@ import {
 } from "@/components/ui/empty";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { countOf, formatDuration, ROWS } from "@/lib/format";
+import { formatDuration } from "@/lib/format";
 import { toCsv, toTsv } from "@/lib/chart";
 import { lastAttempt, type Turn } from "@/lib/turn";
 
@@ -64,6 +65,7 @@ export function AnalysisPanel({
   turn,
   ...rest
 }: Omit<PanelProps, "turn"> & { turn: Turn | null }) {
+  const t = useTranslations("analysis");
   if (!turn) {
     return (
       <Empty className="h-full">
@@ -71,11 +73,8 @@ export function AnalysisPanel({
           <EmptyMedia variant="icon">
             <BarChart3 aria-hidden />
           </EmptyMedia>
-          <EmptyTitle>Панель анализа</EmptyTitle>
-          <EmptyDescription>
-            Здесь появятся график, таблица результата, SQL и отчёт его проверки.
-            Задайте вопрос или выберите ответ в чате.
-          </EmptyDescription>
+          <EmptyTitle>{t("emptyTitle")}</EmptyTitle>
+          <EmptyDescription>{t("emptyText")}</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -85,6 +84,8 @@ export function AnalysisPanel({
 }
 
 function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
+  const t = useTranslations("analysis");
+  const tc = useTranslations("common");
   const [copied, setCopied] = useState(false);
   const [tab, setTab] = useState<Tab | null>(null);
   const active = tab ?? defaultTab(turn);
@@ -102,19 +103,19 @@ function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
             size="icon-sm"
             className={ACTION}
             onClick={onClose}
-            aria-label="Закрыть таблицу"
+            aria-label={t("close")}
           >
             <X aria-hidden />
           </Button>
         )}
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-lg font-semibold">
-            {turn.chart?.title || question || "Результат"}
+            {turn.chart?.title || question || t("result")}
           </h2>
           <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             {turn.result && (
               <>
-                <span>{countOf(turn.result.row_count, ROWS)}</span>
+                <span>{tc("rows", { count: turn.result.row_count })}</span>
                 <span aria-hidden>·</span>
                 <span>{formatDuration(turn.result.duration_ms)}</span>
               </>
@@ -122,7 +123,7 @@ function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
             {turn.attempts.length > 1 && (
               <Badge variant="secondary" className="gap-1">
                 <Wrench className="size-3" aria-hidden />
-                самокоррекция: {turn.attempts.length} попытки
+                {t("selfCorrection", { count: turn.attempts.length })}
               </Badge>
             )}
           </p>
@@ -134,7 +135,7 @@ function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
                 variant="ghost"
                 size="icon-sm"
                 className={ACTION}
-                aria-label="Копировать таблицу"
+                aria-label={t("copyTable")}
                 onClick={() => {
                   navigator.clipboard
                     .writeText(toTsv(turn.result!))
@@ -142,7 +143,7 @@ function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
                       setCopied(true);
                       setTimeout(() => setCopied(false), 1500);
                     })
-                    .catch(() => toast.error("Не удалось скопировать"));
+                    .catch(() => toast.error(t("copyFailed")));
                 }}
               >
                 {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
@@ -151,7 +152,7 @@ function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
                 variant="ghost"
                 size="icon-sm"
                 className={ACTION}
-                aria-label="Скачать CSV"
+                aria-label={t("csv")}
                 onClick={() => downloadCsv(turn)}
               >
                 <Download aria-hidden />
@@ -166,7 +167,7 @@ function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
               variant="ghost"
               size="icon-sm"
               className={ACTION}
-              aria-label="Ответить заново"
+              aria-label={t("regenerate")}
               onClick={onRegenerate}
             >
               <RefreshCw aria-hidden />
@@ -191,11 +192,11 @@ function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
           <TabsList>
             <TabsTrigger value="table" disabled={!turn.result}>
               <Table2 aria-hidden />
-              Таблица
+              {t("tabs.table")}
             </TabsTrigger>
             <TabsTrigger value="chart" disabled={!hasChart && !single}>
               <BarChart3 aria-hidden />
-              {single ? "Итог" : "График"}
+              {single ? t("tabs.total") : t("tabs.chart")}
             </TabsTrigger>
             <TabsTrigger value="sql" disabled={!attempt}>
               <Code2 aria-hidden />
@@ -203,7 +204,7 @@ function PanelBody({ turn, question, onClose, onRegenerate }: PanelProps) {
             </TabsTrigger>
             <TabsTrigger value="validation" disabled={!attempt}>
               <ShieldCheck aria-hidden />
-              Проверка
+              {t("tabs.check")}
             </TabsTrigger>
           </TabsList>
         </div>

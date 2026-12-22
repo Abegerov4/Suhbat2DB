@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   ArrowDown,
   ArrowUp,
@@ -23,9 +24,6 @@ import {
 import type { QueryResult } from "@/lib/api/types";
 import { toCsv } from "@/lib/chart";
 import {
-  COLUMNS,
-  countOf,
-  ROWS,
   columnTitle,
   formatDuration,
   formatNumber,
@@ -52,6 +50,8 @@ export function ResultTable({
   result: QueryResult;
   filename?: string;
 }) {
+  const t = useTranslations("table");
+  const tc = useTranslations("common");
   const [sort, setSort] = useState<Sort>(null);
   const [page, setPage] = useState(0);
 
@@ -91,17 +91,15 @@ export function ResultTable({
   }
 
   if (result.row_count === 0) {
-    return (
-      <p className="text-sm text-muted-foreground">Запрос не вернул строк.</p>
-    );
+    return <p className="text-sm text-muted-foreground">{t("noRows")}</p>;
   }
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted-foreground">
-          {countOf(result.row_count, ROWS)} ·{" "}
-          {countOf(result.columns.length, COLUMNS)} ·{" "}
+          {tc("rows", { count: result.row_count })} ·{" "}
+          {tc("columns", { count: result.columns.length })} ·{" "}
           {formatDuration(result.duration_ms)}
         </p>
         <Button variant="outline" size="sm" onClick={download}>
@@ -115,8 +113,7 @@ export function ResultTable({
             className="mt-px size-3.5 shrink-0 text-status-warning"
             aria-hidden
           />
-          Показаны первые {formatNumber(result.row_count)} строк: сработал лимит
-          выдачи. Уточните вопрос или добавьте агрегацию.
+          {t("truncated", { count: formatNumber(result.row_count) })}
         </p>
       )}
       {/* таблица прокручивается внутри карточки, а не всей страницей */}
@@ -192,15 +189,13 @@ export function ResultTable({
       </div>
       {pages > 1 && (
         <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
-          <span>
-            Страница {current + 1} из {pages}
-          </span>
+          <span>{t("page", { current: current + 1, pages })}</span>
           <Button
             variant="outline"
             size="icon-sm"
             onClick={() => setPage(current - 1)}
             disabled={current === 0}
-            aria-label="Предыдущая страница"
+            aria-label={t("prev")}
           >
             <ChevronLeft aria-hidden />
           </Button>
@@ -209,7 +204,7 @@ export function ResultTable({
             size="icon-sm"
             onClick={() => setPage(current + 1)}
             disabled={current >= pages - 1}
-            aria-label="Следующая страница"
+            aria-label={t("next")}
           >
             <ChevronRight aria-hidden />
           </Button>

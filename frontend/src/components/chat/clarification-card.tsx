@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { CircleHelp } from "lucide-react";
 import { useState } from "react";
 
@@ -11,14 +12,6 @@ import type {
   ClarificationRequest,
 } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
-
-const TYPE_LABEL = {
-  metric: "показатель",
-  temporal: "период",
-  value: "значение",
-  schema: "данные",
-  scope: "охват",
-} as const;
 
 type Choice = { optionId?: string; freeText?: string };
 
@@ -35,6 +28,7 @@ export function ClarificationCard({
   active: boolean;
   onSubmit: (answers: ClarificationAnswer[], summary: string) => void;
 }) {
+  const t = useTranslations("clarification");
   const [choices, setChoices] = useState<Record<string, Choice>>({});
   const complete = request.ambiguities.every(
     (a) => choices[a.id]?.optionId || choices[a.id]?.freeText?.trim(),
@@ -78,7 +72,7 @@ export function ClarificationCard({
             <legend className="mb-2 flex flex-wrap items-center gap-2 text-sm">
               «{a.span}»
               <Badge variant="outline" className="font-normal">
-                {TYPE_LABEL[a.type]}
+                {t(`types.${a.type}`)}
               </Badge>
             </legend>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -108,8 +102,8 @@ export function ClarificationCard({
               })}
             </div>
             <Input
-              placeholder="Свой вариант…"
-              aria-label={`Свой вариант для «${a.span}»`}
+              placeholder={t("own")}
+              aria-label={t("ownFor", { span: a.span })}
               maxLength={500}
               value={choice.freeText ?? ""}
               onChange={(e) =>
@@ -125,10 +119,10 @@ export function ClarificationCard({
       })}
       {active ? (
         <Button onClick={submit} disabled={!complete} className="self-start">
-          Продолжить
+          {t("continue")}
         </Button>
       ) : (
-        <p className="text-xs text-muted-foreground">Уточнение получено</p>
+        <p className="text-xs text-muted-foreground">{t("received")}</p>
       )}
     </div>
   );

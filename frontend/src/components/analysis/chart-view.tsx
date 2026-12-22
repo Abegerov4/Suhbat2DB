@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useId, useMemo } from "react";
 import {
   Area,
@@ -86,6 +87,7 @@ export function ChartView({
   spec: ChartSpec;
   className?: string;
 }) {
+  const t = useTranslations("chart");
   const data = useMemo(() => toChartData(result, spec), [result, spec]);
   const gradientId = `fill-${useId().replace(/:/g, "")}`;
   if (!data) return null;
@@ -375,9 +377,9 @@ export function ChartView({
     <div>
       {chart}
       <p className="mt-2 text-center text-xs text-muted-foreground">
-        Не показано на графике из-за другой шкалы:{" "}
-        {hidden.map((k) => String(data.config[k].label)).join(", ")} — значения
-        есть в таблице
+        {t("hidden", {
+          names: hidden.map((k) => String(data.config[k].label)).join(", "),
+        })}
       </p>
     </div>
   );

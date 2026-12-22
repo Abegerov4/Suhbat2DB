@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { I18nProvider } from "@/i18n/provider";
 import { ApiError } from "@/lib/api/client";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -35,15 +36,17 @@ export function Providers({ children }: { children: React.ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
-      <QueryClientProvider client={client}>
-        {/* при системной настройке «уменьшить движение» анимации motion отключаются */}
-        <MotionConfig reducedMotion="user">
-          <TooltipProvider delayDuration={200}>
-            {children}
-            <Toaster richColors closeButton position="top-right" />
-          </TooltipProvider>
-        </MotionConfig>
-      </QueryClientProvider>
+      <I18nProvider>
+        <QueryClientProvider client={client}>
+          {/* при системной настройке «уменьшить движение» анимации motion отключаются */}
+          <MotionConfig reducedMotion="user">
+            <TooltipProvider delayDuration={200}>
+              {children}
+              <Toaster richColors closeButton position="top-right" />
+            </TooltipProvider>
+          </MotionConfig>
+        </QueryClientProvider>
+      </I18nProvider>
     </ThemeProvider>
   );
 }

@@ -24,7 +24,11 @@ export function Logo({
         <mask id={mask}>
           <rect x="0" y="0" width="512" height="512" fill="#fff" />
           <g fill="none" stroke="#000" strokeLinecap="round">
-            <path strokeWidth="11.5" d="M114 180 C151 242 372 242 410 180" />
+            <path
+              strokeWidth="11.5"
+              strokeLinecap="butt"
+              d="M115 180 A149 68 0 0 0 409 180"
+            />
             <path strokeWidth="11" d="M113 271 C157 321 365 321 411 271" />
           </g>
           <g fill="#000">

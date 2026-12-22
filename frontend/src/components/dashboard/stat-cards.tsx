@@ -1,9 +1,10 @@
+import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp } from "lucide-react";
 
 import { AnimatedNumber } from "@/components/motion/animated-number";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { DailyActivity, Stats } from "@/lib/api/types";
-import { formatNumber, percent, plural } from "@/lib/format";
+import { formatNumber, percent } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 type Metric = "questions" | "answered" | "clarifications";
@@ -16,32 +17,35 @@ type Stat = {
   metric?: Metric;
 };
 
-function toStats(s: Stats): Stat[] {
+function toStats(
+  s: Stats,
+  t: ReturnType<typeof useTranslations<"stats">>,
+): Stat[] {
   const turns = s.answered + s.clarifications + s.refused;
   const queries = s.queries_ok + s.queries_blocked + s.queries_failed;
   return [
     {
-      label: "Вопросов задано",
+      label: t("questions"),
       value: s.questions,
-      hint: `в ${s.sessions} ${plural(s.sessions, ["диалоге", "диалогах", "диалогах"])}`,
+      hint: t("questionsHint", { count: s.sessions }),
       metric: "questions",
     },
     {
-      label: "Ответов с данными",
+      label: t("answered"),
       value: s.answered,
-      hint: `${percent(s.answered, turns)}% ходов агента`,
+      hint: t("answeredHint", { value: percent(s.answered, turns) }),
       metric: "answered",
     },
     {
-      label: "Уточнений",
+      label: t("clarifications"),
       value: s.clarifications,
-      hint: "агент переспросил неоднозначный вопрос",
+      hint: t("clarificationsHint"),
       metric: "clarifications",
     },
     {
-      label: "SQL заблокировано",
+      label: t("blocked"),
       value: s.queries_blocked,
-      hint: `из ${formatNumber(queries)} проверенных запросов`,
+      hint: t("blockedHint", { total: formatNumber(queries) }),
     },
   ];
 }
@@ -79,6 +83,7 @@ export function StatCards({
   previous?: DailyActivity[];
   days: number;
 }) {
+  const t = useTranslations("stats");
   if (!stats) {
     return (
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -90,7 +95,7 @@ export function StatCards({
   }
   return (
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      {toStats(stats).map((stat) => {
+      {toStats(stats, t).map((stat) => {
         const before =
           stat.metric && previous
             ? previous.reduce((t, d) => t + d[stat.metric!], 0)
@@ -132,7 +137,10 @@ export function StatCards({
             </p>
             <p className="mt-4 text-[13px]">
               {delta !== null
-                ? `${delta >= 0 ? "Больше" : "Меньше"} на ${Math.abs(delta)}% за ${days} ${plural(days, ["день", "дня", "дней"])}`
+                ? t(delta >= 0 ? "more" : "less", {
+                    value: Math.abs(delta),
+                    count: days,
+                  })
                 : stat.hint}
             </p>
           </section>

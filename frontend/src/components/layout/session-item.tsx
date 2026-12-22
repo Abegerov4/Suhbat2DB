@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { MoreHorizontal, Pencil, Pin, PinOff, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -39,6 +40,7 @@ export function SessionItem({
   active: boolean;
   onNavigate?: () => void;
 }) {
+  const t = useTranslations("session");
   const router = useRouter();
   const update = useUpdateSession();
   const remove = useDeleteSession();
@@ -55,14 +57,14 @@ export function SessionItem({
     if (!next || next === session.title) return;
     update.mutate(
       { id: session.id, title: next },
-      { onError: () => toast.error("Не удалось переименовать диалог") },
+      { onError: () => toast.error(t("renameFailed")) },
     );
   }
 
   function togglePin() {
     update.mutate(
       { id: session.id, pinned: !session.pinned },
-      { onError: () => toast.error("Не удалось изменить избранное") },
+      { onError: () => toast.error(t("pinFailed")) },
     );
   }
 
@@ -77,7 +79,7 @@ export function SessionItem({
         toast.error(
           error instanceof Error && error.message
             ? error.message
-            : "Не удалось удалить диалог",
+            : t("deleteFailed"),
         ),
     });
   }
@@ -87,7 +89,7 @@ export function SessionItem({
       <li>
         <input
           autoFocus
-          aria-label="Название диалога"
+          aria-label={t("title")}
           defaultValue={session.title}
           maxLength={200}
           onFocus={(e) => e.currentTarget.select()}
@@ -122,7 +124,7 @@ export function SessionItem({
       </Link>
       <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
         <DropdownMenuTrigger
-          aria-label={`Действия с диалогом «${session.title}»`}
+          aria-label={t("actions", { title: session.title })}
           className={cn(
             "absolute right-1 flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-background/60 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring",
             // на телефоне наведения нет — кнопка видна всегда
@@ -143,7 +145,7 @@ export function SessionItem({
         >
           <DropdownMenuItem onSelect={togglePin}>
             {session.pinned ? <PinOff aria-hidden /> : <Pin aria-hidden />}
-            {session.pinned ? "Убрать из избранного" : "В избранное"}
+            {session.pinned ? t("unpin") : t("pin")}
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={() => {
@@ -152,7 +154,7 @@ export function SessionItem({
             }}
           >
             <Pencil aria-hidden />
-            Переименовать
+            {t("rename")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
@@ -160,7 +162,7 @@ export function SessionItem({
             onSelect={() => setConfirming(true)}
           >
             <Trash2 aria-hidden />
-            Удалить
+            {t("delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -168,22 +170,21 @@ export function SessionItem({
       <Dialog open={confirming} onOpenChange={setConfirming}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Удалить диалог?</DialogTitle>
+            <DialogTitle>{t("confirmTitle")}</DialogTitle>
             <DialogDescription>
-              «{session.title}» и все ответы в нём будут удалены. Это нельзя
-              отменить.
+              {t("confirmText", { title: session.title })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirming(false)}>
-              Отмена
+              {t("cancel")}
             </Button>
             <Button
               variant="destructive"
               onClick={confirmDelete}
               disabled={remove.isPending}
             >
-              Удалить
+              {t("delete")}
             </Button>
           </DialogFooter>
         </DialogContent>

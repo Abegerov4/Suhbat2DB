@@ -1,7 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
-import { LEVEL_LABELS } from "@/components/analysis/validation-report";
 import type { LevelName, Stats } from "@/lib/api/types";
 import { formatNumber, percent } from "@/lib/format";
 import { DUR, EASE_OUT, STAGGER } from "@/lib/motion-tokens";
@@ -12,12 +12,15 @@ import { cn } from "@/lib/utils";
  * дошло до каждого уровня и сколько выполнено.
  */
 export function ValidationSummary({ stats }: { stats: Stats }) {
+  const t = useTranslations("validation");
   const total = stats.queries_ok + stats.queries_blocked + stats.queries_failed;
   // до уровня k доходят все запросы, кроме остановленных на уровнях раньше него
   const stages = [
-    { label: "Сгенерировано", count: total },
+    { label: t("generated"), count: total },
     ...stats.blocked_by_level.map((b, i) => ({
-      label: LEVEL_LABELS[b.name as LevelName] ?? b.name,
+      label: t.has(`levels.${b.name}`)
+        ? t(`levels.${b.name as LevelName}`)
+        : b.name,
       count:
         total -
         stats.blocked_by_level.slice(0, i + 1).reduce((t, x) => t + x.count, 0),

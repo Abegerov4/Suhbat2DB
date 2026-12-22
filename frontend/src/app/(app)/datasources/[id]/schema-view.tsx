@@ -1,6 +1,14 @@
 "use client";
 
-import { ChevronRight, KeyRound, Link2, Search, Table2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import {
+  ChevronRight,
+  KeyRound,
+  Link2,
+  Search,
+  SearchX,
+  Table2,
+} from "lucide-react";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -8,6 +16,13 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import {
   Collapsible,
   CollapsibleContent,
@@ -24,11 +39,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { TableInfo } from "@/lib/api/types";
-import { formatCompact, plural } from "@/lib/format";
+import { formatCompact } from "@/lib/format";
 import { useDatasources, useSchema } from "@/lib/queries";
 
 /** Обозреватель схемы: то, что агент видит при поиске таблиц (schema linking). */
 export function SchemaView() {
+  const t = useTranslations("schema");
+  const tc = useTranslations("common");
   const { id } = useParams<{ id: string }>();
   const datasources = useDatasources();
   const datasource = datasources.data?.find((d) => d.id === id);
@@ -54,10 +71,12 @@ export function SchemaView() {
   return (
     <>
       <SiteHeader
-        title={datasource ? `Схема: ${datasource.name}` : "Схема"}
+        title={
+          datasource ? t("titleWith", { name: datasource.name }) : t("title")
+        }
         description={
           schema.data
-            ? `${schema.data.tables.length} ${plural(schema.data.tables.length, ["таблица", "таблицы", "таблиц"])}${schema.data.timezone ? ` · часовой пояс ${schema.data.timezone}` : ""}`
+            ? `${tc("tables", { count: schema.data.tables.length })}${schema.data.timezone ? ` · ${t("timezone", { tz: schema.data.timezone })}` : ""}`
             : undefined
         }
       />
@@ -70,8 +89,8 @@ export function SchemaView() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Таблица, столбец или описание"
-            aria-label="Поиск по схеме"
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchLabel")}
             className="pl-8"
           />
         </div>
@@ -79,8 +98,8 @@ export function SchemaView() {
           <Alert>
             <AlertDescription>
               {datasource.status === "indexing"
-                ? "Схема ещё индексируется…"
-                : `Ошибка индексации: ${datasource.error}`}
+                ? t("indexing")
+                : t("indexError", { error: datasource.error ?? "" })}
             </AlertDescription>
           </Alert>
         )}
@@ -95,6 +114,19 @@ export function SchemaView() {
               <Skeleton key={i} className="h-14 rounded-xl" />
             ))}
           </div>
+        )}
+        {schema.isSuccess && query.trim() && tables.length === 0 && (
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <SearchX aria-hidden />
+              </EmptyMedia>
+              <EmptyTitle>{t("nothing")}</EmptyTitle>
+              <EmptyDescription>
+                {t("nothingText", { query: query.trim() })}
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         )}
         <div className="flex flex-col gap-3">
           {tables.map((t) => (
@@ -111,6 +143,8 @@ export function SchemaView() {
 }
 
 function TableCard({ table, open }: { table: TableInfo; open: boolean }) {
+  const t = useTranslations("schema");
+  const tc = useTranslations("common");
   return (
     <Collapsible defaultOpen={open} key={String(open)} asChild>
       <Card className="gap-0 py-0">
@@ -135,9 +169,8 @@ function TableCard({ table, open }: { table: TableInfo; open: boolean }) {
             )}
           </span>
           <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">
-            {table.columns.length}{" "}
-            {plural(table.columns.length, ["столбец", "столбца", "столбцов"])} ·
-            ~{formatCompact(table.row_estimate)} строк
+            {tc("columns", { count: table.columns.length })} ·{" "}
+            {t("rowsApprox", { value: formatCompact(table.row_estimate) })}
           </span>
         </CollapsibleTrigger>
         <CollapsibleContent>
@@ -145,9 +178,9 @@ function TableCard({ table, open }: { table: TableInfo; open: boolean }) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Столбец</TableHead>
-                  <TableHead>Тип</TableHead>
-                  <TableHead>Описание</TableHead>
+                  <TableHead>{t("column")}</TableHead>
+                  <TableHead>{t("type")}</TableHead>
+                  <TableHead>{t("comment")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
