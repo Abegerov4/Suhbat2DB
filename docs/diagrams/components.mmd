@@ -1,5 +1,5 @@
 %% Component diagram (C4, level 2). The same diagram is in ARCHITECTURE.md §1
-flowchart LR
+flowchart TB
     browser["Browser"]
 
     subgraph FE["frontend · Next.js 16"]
@@ -22,7 +22,8 @@ flowchart LR
     appdb[("app-db · PostgreSQL<br/>users, sessions,<br/>log, checkpoints")]
     targetdb[("target-db · PostgreSQL<br/>analysed data")]
     qdrant[("Qdrant<br/>schema and<br/>example index")]
-    openai["OpenAI API"]
+    anthropic["Anthropic API<br/>Claude Haiku 5.5"]
+    openai["OpenAI API<br/>embeddings, fallback"]
     lf["Langfuse Cloud"]
 
     browser -->|HTTPS| ui
@@ -38,7 +39,9 @@ flowchart LR
     ds --> qdrant
     ds -->|"introspection"| targetdb
     val -->|"EXPLAIN, SELECT<br/>role s2d_reader"| targetdb
-    llmc --> openai
+    llmc --> anthropic
+    llmc -.->|fallback| openai
+    linker -->|"query embeddings"| openai
     chat --> appdb
     graph_ -->|checkpoints| appdb
     graph_ -.->|traces| lf

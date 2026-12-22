@@ -6,7 +6,7 @@ flowchart TB
     system["<b>Suhbat2DB</b><br/>web platform for conversational data analysis:<br/>clarifies ambiguous questions,<br/>generates and validates SQL,<br/>explains and visualises the result"]
 
     target[("Analysed database<br/>PostgreSQL<br/><i>read-only role</i>")]
-    llm["LLM provider<br/>OpenAI API<br/><i>generation, classification,<br/>embeddings</i>"]
+    llm["LLM providers<br/>Anthropic API: Claude Haiku 5.5<br/>OpenAI API: embeddings, fallback LLM"]
     langfuse["Langfuse Cloud<br/><i>traces, cost,<br/>prompt versions</i>"]
 
     analyst -->|"questions, clarification answers,<br/>answer ratings (HTTPS)"| system
