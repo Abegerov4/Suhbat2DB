@@ -1,6 +1,6 @@
 # Role 7. Evals
 
-**Status: 🟡 stage 1 completed, stage 2 partly** (25.12.2026). Stage 1 (October 2026, for the pre-defence): datasets, runner, metrics, smoke eval in CI, experiments 1–2 and security on subsets with one seed. Results: [EVALS.md](../../EVALS.md). Stage 2 (December 2026): the protocol hypotheses, the analysis of 69 errors, the external attack set and the check on AMBROSIA are done; experiments 3–5, the full samples, a second seed and κ of a second annotator are not.
+**Status: 🟡 stage 1 completed, stage 2 partly** (25.12.2026). Stage 1 (October 2026, for the pre-defence): datasets, runner, metrics, smoke eval in CI, experiments 1–2 and security on subsets with one seed. Results: [EVALS.md](../../EVALS.md). Stage 2 (December 2026): the protocol hypotheses, the analysis of 69 errors, the external attack set, the check on AMBROSIA, the full samples and a second seed are done; experiments 3–5 and κ of a second annotator are not.
 
 **Aim:** to show reproducibly whether the agent is better than the baseline, whether it detects ambiguity correctly and whether it blocks 100% of unsafe queries. The results of this role form the experimental chapter of the diploma.
 **Depends on:** 7a on role 2 (demo and benchmark databases); 7b on roles 4 and 5.

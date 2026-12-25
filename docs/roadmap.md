@@ -33,6 +33,7 @@ Section 2 lists the completed work with dates confirmed by commits, and section 
 | 22.12.2026 | External check of clarification on AMBROSIA and the detector prompt experiment (first part of DIP-45) | `08b403d`, `723dc32` |
 | 22.12.2026 | Foreign-key expansion in schema linking as a proof of concept, clarification switch per session for the pilot (DIP-49, DIP-50) | `cf54080`, `5d2c436` |
 | 22.12.2026 | Kazakh and English interface languages (DIP-55) | `9786f42` |
+| 25.12.2026 | Full samples of Spider and BIRD with a second seed (part of DIP-26) | [EVALS.md](../EVALS.md#full-samples-and-a-second-seed-25122026) |
 
 The first commit added the plan by roles and the contracts between components, and the following commits added roles 1–6, implemented according to this plan. Since 22.10.2026 the work has been organised through YouTrack tasks, branches and pull requests.
 
@@ -40,13 +41,13 @@ In the plan of the justification document, the prototype (MVP) was scheduled for
 
 ## 3. Plan: October 2026 – May 2027
 
-Status on 25.12.2026. Behind the plan: the interviews (DIP-19, due 08.11), the second annotator (DIP-27, due 30.11) and the pilot with real people (second part of DIP-45, due 20.12). New dates have to be agreed with the supervisor. The full samples, the second seed and experiments 3–5 (DIP-26) are due on 27.12 and have not been run.
+Status on 25.12.2026. Behind the plan: the interviews (DIP-19, due 08.11), the second annotator (DIP-27, due 30.11) and the pilot with real people (second part of DIP-45, due 20.12). New dates have to be agreed with the supervisor. Experiments 3–5 (DIP-26) are due on 27.12 and have not been run.
 
 | Period | Work | Result | Requirements | Status |
 |---|---|---|---|---|
 | 25.10 – 08.11.2026 | Comments from pre-defence 1; at least 5 interviews with the primary group (DIP-19); refinement of the requirements based on them | Interview notes, requirements v2 | — | Partly: comments processed, interviews not held |
 | 09.11 – 30.11.2026 | Evaluation protocol fixed in writing before stage 2: primary metric, hypotheses, thresholds, held-out questions (DIP-44). Labelling by a second person and Cohen's κ (DIP-27, moved from December). Prompt v2: false refusals, defaults during clarification, "schema" ambiguity, protection of the explanation against injection. Draft of chapter 1 (review) | `docs/evaluation_protocol.md`, `EVALS.md` v2, chapter 1 | FR-11, FR-16, NFR-02, NFR-07 | Partly: done in December except the second annotator and κ |
-| 01.12 – 27.12.2026 | Stage 2 evaluation: full samples Spider 200 and BIRD 150, a second seed, experiments 3–5, classification of 30–50 errors. Clarification on an external benchmark (AMBROSIA or AmbiQT) and a pilot with 5–8 real people (DIP-45). External attack set and 30 indirect injections (DIP-47) | Full `EVALS.md` | FR-11, NFR-01, NFR-07 | Partly: done are the protocol hypotheses, the error classification, AMBROSIA and the external attacks |
+| 01.12 – 27.12.2026 | Stage 2 evaluation: full samples Spider 200 and BIRD 150, a second seed, experiments 3–5, classification of 30–50 errors. Clarification on an external benchmark (AMBROSIA or AmbiQT) and a pilot with 5–8 real people (DIP-45). External attack set and 30 indirect injections (DIP-47) | Full `EVALS.md` | FR-11, NFR-01, NFR-07 | Partly: done are the protocol hypotheses, the error classification, AMBROSIA, the external attacks, the full samples and the second seed; experiments 3–5 and the pilot are not |
 | January 2027 | Chapter 2 (design); preparation for and holding of pre-defence 2 | Tag `pre-defense-2` | — | Planned |
 | February 2027 | Chapter 3 (implementation); optionally an MCP server with the validator tools | Draft of chapter 3 | FR-17 | Planned |
 | March 2027 | User testing with real users (moved before chapter 4 after the supervisor's comment 3); chapter 4 (experiments), including the negative result of stage 1; abstract for a student conference on experiment 2 | Draft of chapters 1–4 | — | Planned |
@@ -57,7 +58,7 @@ Status on 25.12.2026. Behind the plan: the interviews (DIP-19, due 08.11), the s
 
 | # | Risk | Likelihood | Impact | Measure | Status |
 |---|---|---|---|---|---|
-| R1 | The agent does not outperform the baseline on strict EX | High (happened in stages 1 and 2) | High: one of the hypotheses is not confirmed | Error analysis, relaxed EX, prompt v2 checked on held-out questions; an honest description of the negative result | Active: the gap narrowed to −2.1 pp, but FR-11 is not met |
+| R1 | The agent does not outperform the baseline on strict EX | High (happened in stages 1 and 2) | High: one of the hypotheses is not confirmed | Error analysis, relaxed EX, prompt v2 checked on held-out questions; an honest description of the negative result | Active: −2.1 pp on held-out questions, −3.7 pp on the full samples with two seeds; FR-11 is not met |
 | R2 | The LLM API becomes unavailable or more expensive | Medium | High | Fallback provider (Anthropic), response cache in the evaluation, a stub for tests and e2e | Under control |
 | R3 | Budget for the experiments | Medium | Medium | LLM cache, subsets in stage 1, stage 2 estimate (≈ $9) | Under control |
 | R4 | The simulated user distorts the effect of clarification | Medium | Medium | A judge on a strong model, review of "suspicious" answers, a pilot with 5–8 people and user testing in March | Active |
