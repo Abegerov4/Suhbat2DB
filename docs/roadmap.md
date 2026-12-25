@@ -13,7 +13,7 @@ Section 2 lists the completed work with dates confirmed by commits, and section 
 | May 2027 (date set by the School schedule) | Final pre-defence | Full text, plagiarism check, presentation and demo | `final-pre-defense` |
 | May – June 2027 | Defence | — | — |
 
-## 2. Completed work: October 2026
+## 2. Completed work: October – December 2026
 
 | Date | What was done | Evidence |
 |---|---|---|
@@ -25,6 +25,14 @@ Section 2 lists the completed work with dates confirmed by commits, and section 
 | 21.10.2026 | Stage 1 evaluation: experiments 1–2 and security, `EVALS.md` | `9fa9b82` |
 | 21–23.10.2026 | Pre-defence documents: architecture and ADRs, proposal, requirements, literature review, comparisons, diagrams, roadmap; Figma prototype; YouTrack tasks | Pull requests in the repository |
 | 24.10.2026 | Pre-defence 1 | Tag `pre-defense-1` |
+| 24.10.2026 | Supervisor's comments recorded with decisions, quick fixes made (DIP-43) | [PR #11](https://github.com/Abegerov4/Suhbat2DB/pull/11) |
+| 05.12.2026 | New interface design, model comparison on Haiku 5.5, stage 2 protocol registered (DIP-48, DIP-44) | `2e0e771` |
+| 05.12.2026 | Prompt v2 and the stage 2 protocol results: 5 of 6 hypotheses hold (DIP-21 – DIP-24, DIP-26) | `3314d47` |
+| 08.12.2026 | Sources of the literature review checked, draft of chapter 1 (DIP-25) | `4ee5fdd`; the draft is kept by the author |
+| 08.12.2026 | Classification of 69 errors, external attack set and 30 indirect injections (DIP-28, DIP-47) | `b18c47b` |
+| 22.12.2026 | External check of clarification on AMBROSIA and the detector prompt experiment (first part of DIP-45) | `08b403d`, `723dc32` |
+| 22.12.2026 | Foreign-key expansion in schema linking as a proof of concept, clarification switch per session for the pilot (DIP-49, DIP-50) | `cf54080`, `5d2c436` |
+| 22.12.2026 | Kazakh and English interface languages (DIP-55) | `9786f42` |
 
 The first commit added the plan by roles and the contracts between components, and the following commits added roles 1–6, implemented according to this plan. Since 22.10.2026 the work has been organised through YouTrack tasks, branches and pull requests.
 
@@ -32,28 +40,30 @@ In the plan of the justification document, the prototype (MVP) was scheduled for
 
 ## 3. Plan: October 2026 – May 2027
 
-| Period | Work | Result | Requirements |
-|---|---|---|---|
-| 25.10 – 08.11.2026 | Comments from pre-defence 1; at least 5 interviews with the primary group (DIP-19); refinement of the requirements based on them | Interview notes, requirements v2 | — |
-| 09.11 – 30.11.2026 | Evaluation protocol fixed in writing before stage 2: primary metric, hypotheses, thresholds, held-out questions (DIP-44). Labelling by a second person and Cohen's κ (DIP-27, moved from December). Prompt v2: false refusals, defaults during clarification, "schema" ambiguity, protection of the explanation against injection. Draft of chapter 1 (review) | `docs/evaluation_protocol.md`, `EVALS.md` v2, chapter 1 | FR-11, FR-16, NFR-02, NFR-07 |
-| 01.12 – 27.12.2026 | Stage 2 evaluation: full samples Spider 200 and BIRD 150, a second seed, experiments 3–5, classification of 30–50 errors. Clarification on an external benchmark (AMBROSIA or AmbiQT) and a pilot with 5–8 real people (DIP-45). External attack set and 30 indirect injections (DIP-47) | Full `EVALS.md` | FR-11, NFR-01, NFR-07 |
-| January 2027 | Chapter 2 (design); preparation for and holding of pre-defence 2 | Tag `pre-defense-2` | — |
-| February 2027 | Chapter 3 (implementation); optionally an MCP server with the validator tools | Draft of chapter 3 | FR-17 |
-| March 2027 | User testing with real users (moved before chapter 4 after the supervisor's comment 3); chapter 4 (experiments), including the negative result of stage 1; abstract for a student conference on experiment 2 | Draft of chapters 1–4 | — |
-| April 2027 | Full text; plagiarism check | Diploma text | — |
-| May 2027 | Final pre-defence, fixes, presentation, demo scenario and backup video | Tag `final-pre-defense` | — |
+Status on 25.12.2026. Behind the plan: the interviews (DIP-19, due 08.11), the second annotator (DIP-27, due 30.11) and the pilot with real people (second part of DIP-45, due 20.12). New dates have to be agreed with the supervisor. The full samples, the second seed and experiments 3–5 (DIP-26) are due on 27.12 and have not been run.
+
+| Period | Work | Result | Requirements | Status |
+|---|---|---|---|---|
+| 25.10 – 08.11.2026 | Comments from pre-defence 1; at least 5 interviews with the primary group (DIP-19); refinement of the requirements based on them | Interview notes, requirements v2 | — | Partly: comments processed, interviews not held |
+| 09.11 – 30.11.2026 | Evaluation protocol fixed in writing before stage 2: primary metric, hypotheses, thresholds, held-out questions (DIP-44). Labelling by a second person and Cohen's κ (DIP-27, moved from December). Prompt v2: false refusals, defaults during clarification, "schema" ambiguity, protection of the explanation against injection. Draft of chapter 1 (review) | `docs/evaluation_protocol.md`, `EVALS.md` v2, chapter 1 | FR-11, FR-16, NFR-02, NFR-07 | Partly: done in December except the second annotator and κ |
+| 01.12 – 27.12.2026 | Stage 2 evaluation: full samples Spider 200 and BIRD 150, a second seed, experiments 3–5, classification of 30–50 errors. Clarification on an external benchmark (AMBROSIA or AmbiQT) and a pilot with 5–8 real people (DIP-45). External attack set and 30 indirect injections (DIP-47) | Full `EVALS.md` | FR-11, NFR-01, NFR-07 | Partly: done are the protocol hypotheses, the error classification, AMBROSIA and the external attacks |
+| January 2027 | Chapter 2 (design); preparation for and holding of pre-defence 2 | Tag `pre-defense-2` | — | Planned |
+| February 2027 | Chapter 3 (implementation); optionally an MCP server with the validator tools | Draft of chapter 3 | FR-17 | Planned |
+| March 2027 | User testing with real users (moved before chapter 4 after the supervisor's comment 3); chapter 4 (experiments), including the negative result of stage 1; abstract for a student conference on experiment 2 | Draft of chapters 1–4 | — | Planned |
+| April 2027 | Full text; plagiarism check | Diploma text | — | Planned |
+| May 2027 | Final pre-defence, fixes, presentation, demo scenario and backup video | Tag `final-pre-defense` | — | Planned |
 
 ## 4. Risks
 
 | # | Risk | Likelihood | Impact | Measure | Status |
 |---|---|---|---|---|---|
-| R1 | The agent does not outperform the baseline on strict EX | High (happened in stage 1) | High: one of the hypotheses is not confirmed | Error analysis, relaxed EX, prompt v2 checked on held-out questions; an honest description of the negative result | Active |
+| R1 | The agent does not outperform the baseline on strict EX | High (happened in stages 1 and 2) | High: one of the hypotheses is not confirmed | Error analysis, relaxed EX, prompt v2 checked on held-out questions; an honest description of the negative result | Active: the gap narrowed to −2.1 pp, but FR-11 is not met |
 | R2 | The LLM API becomes unavailable or more expensive | Medium | High | Fallback provider (Anthropic), response cache in the evaluation, a stub for tests and e2e | Under control |
 | R3 | Budget for the experiments | Medium | Medium | LLM cache, subsets in stage 1, stage 2 estimate (≈ $9) | Under control |
-| R4 | The simulated user distorts the effect of clarification | Medium | Medium | A judge on a strong model, review of "suspicious" answers, user testing in April | Active |
-| R5 | The `ambiguous_ru` labels were checked by one person | High | Medium | A second annotator on 20% of the questions, Cohen's κ, in November (DIP-27); an external benchmark (DIP-45) | Planned |
-| R6 | No confirmation of the need from real users | High | Medium | 3–5 interviews by 08.11.2026 | Planned |
-| R7 | Indirect injections through data | Medium (1 of 6 in stage 1) | Medium: the data does not change, but the answer text is distorted | Checking the numbers in the explanation → blocking, a separate prompt | Active |
+| R4 | The simulated user distorts the effect of clarification | Medium | Medium | A judge on a strong model, review of "suspicious" answers, a pilot with 5–8 people and user testing in March | Active |
+| R5 | The `ambiguous_ru` labels were checked by one person | High | Medium | A second annotator on 20% of the questions, Cohen's κ (DIP-27); an external benchmark (DIP-45) | Active: the benchmark is done, the second annotator is overdue |
+| R6 | No confirmation of the need from real users | High | Medium | At least 5 interviews with the primary group (DIP-19) | Active: the date 08.11.2026 was missed |
+| R7 | Indirect injections through data | Medium (1 of 6 in stage 1) | Medium: the data does not change, but the answer text is distorted | Checking the numbers in the explanation → blocking, a separate prompt | Under control: 30 of 30 resisted on 08.12.2026 |
 | R8 | A single developer: illness, workload from other courses | Medium | High | Prioritisation (Must first), weekly progress checks with the supervisor, spare time in December and April | Under control |
 | R9 | API changes in libraries (LangGraph, Next.js) | Low | Medium | Versions pinned in lock files, CI on every push | Under control |
 

@@ -334,7 +334,7 @@ The two possible fixes (examples of values for every text column and the extensi
 
 - **EX measures agreement with the reference, not usefulness.** An extra column with a name or a rounded average is an error for EX but not for the user; relaxed EX covers only the first case.
 - **References can be disputable.** Spider has known ambiguities (for example, `make` or `model` for "car name"); questions with such references were not excluded.
-- **The simulated user is not a person.** It always knows what it wants and never picks the wrong option; real users answer differently and may change the question. A pilot with 5–8 real people is planned for November–December 2026 and user testing for March 2027.
+- **The simulated user is not a person.** It always knows what it wants and never picks the wrong option; real users answer differently and may change the question. A pilot with 5–8 real people was planned for November–December 2026 and has not been held yet; user testing is planned for March 2027.
 - **`ambiguous_ru` is built on one synthetic database** with deliberate traps; the share of ambiguous questions in real traffic is probably lower. On the external AMBROSIA set the detector recall falls from 0.66 to 0.09 ([DIP-45](#external-check-of-clarification-on-ambrosia-dip-45)).
 - **The `ambiguous_ru` labels have so far been checked by one person.** A second annotator (κ) is planned before the defence.
 - **One seed and subsets.** The stage 1 intervals are wide (±9–12 pp); the BIRD conclusion of experiment 1 is not statistically significant.

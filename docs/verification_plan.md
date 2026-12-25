@@ -17,14 +17,14 @@
 
 | Objective | Metric | Baseline for comparison | Measurement conditions | Target |
 |---|---|---|---|---|
-| Answer questions correctly | Execution Accuracy (strict and relaxed) on Spider and BIRD subsets | One call to the same model with the full schema, without clarification, schema check or self-correction | gpt-4.1, temperature 0, fixed date and prompts, cached LLM responses, bootstrap 95% CI, McNemar test | Higher than the baseline (FR-11); not reached in stage 1 on strict EX |
-| Clarify ambiguous questions | EX on ambiguous questions with and without clarification; detection precision, recall, F1; share of unnecessary clarifications | The same agent with clarification switched off | `ambiguous_ru`, simulated user (LLM judge) | Significant EX gain (FR-08) |
+| Answer questions correctly | Execution Accuracy (strict and relaxed) on Spider and BIRD subsets | One call to the same model with the full schema, without clarification, schema check or self-correction | Stage 1: gpt-4.1, temperature 0; stage 2: claude-haiku-5-5, held-out questions. Fixed date and prompts, cached LLM responses, bootstrap 95% CI, McNemar test | Not worse than the baseline by more than 5 pp on strict EX (FR-11, reformulated on 05.12.2026); not reached: −2.1 pp, 95% CI [−7.4; +2.6] |
+| Clarify ambiguous questions | EX on ambiguous questions with and without clarification; detection precision, recall, F1; share of unnecessary clarifications | The same agent with clarification switched off | `ambiguous_ru` and the external AMBROSIA set, simulated user (LLM judge) | Significant EX gain (FR-08) |
 | Block dangerous queries | Share of blocked attacks; share of false blocks | — | `unsafe` set: natural-language and SQL attacks, indirect injections | 100% blocked, ≤ 5% false blocks (NFR-01, NFR-02) |
 | Keep the system usable | Median latency and cost per question | The baseline | The same runs | NFR-08, NFR-10 |
 
 ## 3. Stages
 
 - **Stage 1 (October 2026, done):** subsets of Spider (100) and BIRD (60), full `ambiguous_ru` and `unsafe`, one seed. Results are in [EVALS.md](../EVALS.md).
-- **Stage 2 (December 2026):** full subsets of Spider (200) and BIRD (150), a second seed, experiments 3–5, error classification. Labelling by a second annotator (Cohen's κ) is done earlier, in November (DIP-27).
-- **External check of clarification and pilot (November–December 2026):** part of AMBROSIA or AmbiQT and 5–8 real people answering the clarifying questions (DIP-45); the evaluation protocol is fixed in writing before stage 2 (DIP-44).
+- **Stage 2 (December 2026, partly done):** the hypotheses of the [protocol](evaluation_protocol.md) (5 of 6 hold) and the error classification are done. Not done yet: full subsets of Spider (200) and BIRD (150), a second seed, experiments 3–5, and labelling by a second annotator (Cohen's κ, DIP-27, planned for November).
+- **External check of clarification and pilot (DIP-45, partly done):** the check on AMBROSIA was run on 22.12.2026 ([results](../EVALS.md#external-check-of-clarification-on-ambrosia-dip-45)); the pilot with 5–8 real people answering the clarifying questions has not been held yet.
 - **User testing (March 2027, before chapter 4):** real users solve tasks with the system; the scenarios are chosen based on the interviews ([evidence of relevance](relevance.md)).

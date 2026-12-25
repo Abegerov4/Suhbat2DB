@@ -49,7 +49,7 @@ Objectives:
 ## 4. Expected results
 
 - A web platform with clarification and SQL validation modules that is deployed with one command.
-- Datasets: subsets of Spider and BIRD, an own set of ambiguous questions in Russian `ambiguous_ru`, and an attack set `unsafe`.
+- Datasets: subsets of Spider, BIRD and AMBROSIA, an own set of ambiguous questions in Russian `ambiguous_ru`, and an attack set `unsafe`.
 - An experimental evaluation with confidence intervals and significance tests: execution accuracy, quality of ambiguity detection, shares of blocked attacks and false blocks, cost and latency ([EVALS.md](../EVALS.md)).
 - The diploma text and, as planned with the supervisor, an abstract for a student research conference.
 
@@ -63,7 +63,7 @@ The novelty of the work is that explicit ambiguity detection with a clarificatio
 | Read-only access to data | Data modification, ETL, building data marts |
 | Questions in Russian (main language) and in Kazakh and English: questions in Kazakh are in scope and must not be refused (FR-16, DIP-21), but prompts and datasets are not optimised for Kazakh separately | Voice input; a separate Kazakh dataset |
 | Web interface, `admin` and `analyst` roles | Mobile application, SSO, multi-tenancy |
-| LLMs through an API (OpenAI, Anthropic as the fallback provider) | Fine-tuning an own model |
+| LLMs through an API (Anthropic in the working version, OpenAI as the alternative and fallback provider) | Fine-tuning an own model |
 | Demo database, the Spider and BIRD benchmarks | Work with real personal data ([data flow](data_flow.md)) |
 | Tracing in Langfuse | Production operation, SLA |
 

@@ -1,6 +1,6 @@
 # Supervisor feedback
 
-> Status on 24.10.2026. Meeting notes are kept in `docs/meetings/YYYY-MM-DD.md` by the [template](templates/supervisor_meeting.md); the meeting after pre-defence 1: [2026-10-24](meetings/2026-10-24.md). Each comment that requires action becomes a YouTrack task, and the table below links it to the commit or pull request that addresses it.
+> Status on 25.12.2026. Meeting notes are kept in `docs/meetings/YYYY-MM-DD.md` by the [template](templates/supervisor_meeting.md); the meeting after pre-defence 1: [2026-10-24](meetings/2026-10-24.md). Each comment that requires action becomes a YouTrack task, and the table below links it to the commit or pull request that addresses it.
 
 ## 1. Reviews so far
 
