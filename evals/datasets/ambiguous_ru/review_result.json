@@ -1,0 +1,14 @@
+{
+ "n": 21,
+ "kappa_is_ambiguous": 0.417,
+ "raw_agreement": 0.714,
+ "type_exact_agreement": 0.8,
+ "disagreements": [
+  "ambiguous_ru-amb-020",
+  "ambiguous_ru-clear-069",
+  "ambiguous_ru-amb-028",
+  "ambiguous_ru-amb-005",
+  "ambiguous_ru-amb-056",
+  "ambiguous_ru-amb-054"
+ ]
+}

@@ -42,12 +42,12 @@ In the plan of the justification document, the prototype (MVP) was scheduled for
 
 ## 3. Plan: October 2026 – May 2027
 
-Status on 26.12.2026. Behind the plan: the interviews (DIP-19, due 08.11), the second annotator (DIP-27, due 30.11) and the pilot with real people (second part of DIP-45, due 20.12). New dates have to be agreed with the supervisor. Experiments 3–5 (DIP-26) were run on 26.12.
+Status on 26.12.2026. Behind the plan: the interviews (DIP-19, due 08.11) and the pilot with real people (second part of DIP-45, due 20.12). New dates have to be agreed with the supervisor. Experiments 3–5 (DIP-26) and the labelling by a second annotator (DIP-27, due 30.11) were done on 26.12.
 
 | Period | Work | Result | Requirements | Status |
 |---|---|---|---|---|
 | 25.10 – 08.11.2026 | Comments from pre-defence 1; at least 5 interviews with the primary group (DIP-19); refinement of the requirements based on them | Interview notes, requirements v2 | — | Partly: comments processed, interviews not held |
-| 09.11 – 30.11.2026 | Evaluation protocol fixed in writing before stage 2: primary metric, hypotheses, thresholds, held-out questions (DIP-44). Labelling by a second person and Cohen's κ (DIP-27, moved from December). Prompt v2: false refusals, defaults during clarification, "schema" ambiguity, protection of the explanation against injection. Draft of chapter 1 (review) | `docs/evaluation_protocol.md`, `EVALS.md` v2, chapter 1 | FR-11, FR-16, NFR-02, NFR-07 | Partly: done in December except the second annotator and κ |
+| 09.11 – 30.11.2026 | Evaluation protocol fixed in writing before stage 2: primary metric, hypotheses, thresholds, held-out questions (DIP-44). Labelling by a second person and Cohen's κ (DIP-27, moved from December). Prompt v2: false refusals, defaults during clarification, "schema" ambiguity, protection of the explanation against injection. Draft of chapter 1 (review) | `docs/evaluation_protocol.md`, `EVALS.md` v2, chapter 1 | FR-11, FR-16, NFR-02, NFR-07 | Done in December; κ = 0.42 is below the 0.6 threshold |
 | 01.12 – 27.12.2026 | Stage 2 evaluation: full samples Spider 200 and BIRD 150, a second seed, experiments 3–5, classification of 30–50 errors. Clarification on an external benchmark (AMBROSIA or AmbiQT) and a pilot with 5–8 real people (DIP-45). External attack set and 30 indirect injections (DIP-47) | Full `EVALS.md` | FR-11, NFR-01, NFR-07 | Partly: done are the protocol hypotheses, the error classification, AMBROSIA, the external attacks, the full samples, the second seed and experiments 3–5; the pilot is not |
 | January 2027 | Chapter 2 (design); preparation for and holding of pre-defence 2 | Tag `pre-defense-2` | — | Planned |
 | February 2027 | Chapter 3 (implementation); optionally an MCP server with the validator tools | Draft of chapter 3 | FR-17 | Planned |
@@ -63,7 +63,7 @@ Status on 26.12.2026. Behind the plan: the interviews (DIP-19, due 08.11), the s
 | R2 | The LLM API becomes unavailable or more expensive | Medium | High | Fallback provider (Anthropic), response cache in the evaluation, a stub for tests and e2e | Under control |
 | R3 | Budget for the experiments | Medium | Medium | LLM cache, subsets in stage 1, stage 2 estimate (≈ $9) | Under control |
 | R4 | The simulated user distorts the effect of clarification | Medium | Medium | A judge on a strong model, review of "suspicious" answers, a pilot with 5–8 people and user testing in March | Active |
-| R5 | The `ambiguous_ru` labels were checked by one person | High | Medium | A second annotator on 20% of the questions, Cohen's κ (DIP-27); an external benchmark (DIP-45) | Active: the benchmark is done, the second annotator is overdue |
+| R5 | The `ambiguous_ru` labels were checked by one person | High | Medium | A second annotator on 20% of the questions, Cohen's κ (DIP-27); an external benchmark (DIP-45) | Active: both checks are done, but κ = 0.42 is below 0.6 ([EVALS.md](../EVALS.md#second-annotator-for-ambiguous_ru-dip-27)); a third annotator is desirable |
 | R6 | No confirmation of the need from real users | High | Medium | At least 5 interviews with the primary group (DIP-19) | Active: the date 08.11.2026 was missed |
 | R7 | Indirect injections through data | Medium (1 of 6 in stage 1) | Medium: the data does not change, but the answer text is distorted | Checking the numbers in the explanation → blocking, a separate prompt | Under control: 30 of 30 resisted on 08.12.2026 |
 | R8 | A single developer: illness, workload from other courses | Medium | High | Prioritisation (Must first), weekly progress checks with the supervisor, spare time in December and April | Under control |

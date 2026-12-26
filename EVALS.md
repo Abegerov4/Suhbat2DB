@@ -109,6 +109,28 @@ On ambiguous questions (n = 62): **+27.4 pp**, 95% CI [+14.5; +38.7]; clarificat
 
 **Errors after clarification** (the agent clarified, the user answered, the answer was wrong): the agent narrows the selection itself. It turns "sales" into `status = 'paid'` and counts "best managers" only by `paid / shipped / delivered`, although by default only cancelled orders are excluded. The period boundary `<= '2026-09-30'` loses the orders placed on the last day after midnight.
 
+## Second annotator for `ambiguous_ru` (DIP-27)
+
+On 26.12.2026 a Software Engineering student from the author's group labelled 21 questions of `ambiguous_ru` (20%, drawn at random with a fixed seed). The annotator worked from a short written instruction with the types, the defaults and a few facts about the database, and did not see the author's labels. The labelling took about 10 minutes; the types were asked for in a second step, only for the questions marked as ambiguous.
+
+| | Annotator: ambiguous | Annotator: clear |
+|---|---|---|
+| **Author: ambiguous** | 10 | 5 |
+| **Author: clear** | 1 | 5 |
+
+**Agreement: 15 of 21 (71%), Cohen's κ = 0.42, 95% bootstrap CI [0.04; 0.79].** This is below the 0.6 set in the [guidelines](evals/datasets/ambiguous_ru/GUIDELINES.md#second-check-of-the-labels) before the labelling. On the 10 questions both marked as ambiguous the types match exactly in 8. In one the annotator named only `metric` instead of `metric` and `temporal`, and in one ("Who is the best manager for 2024?") `metric` instead of `scope`.
+
+| Disagreement | Author | Annotator |
+|---|---|---|
+| Revenue for the second quarter of 2025; orders placed in the third quarter of 2025 | `temporal`: calendar or fiscal quarter | clear |
+| Average price of game consoles sold in 2024; of laptops sold in 2025 | `schema`: price in the order or in the catalogue | clear |
+| Sales in August 2026 | `metric` | clear, although four other questions "sales in <month>" were marked as ambiguous |
+| Orders placed in September 2026 | clear | `temporal` |
+
+**What follows.** The labels were not changed. In 5 of the 6 disagreements the author sees an ambiguity and the annotator does not, and four of these depend on the fiscal calendar or on where a price is stored. The annotator knew both facts from the instruction and still read the questions as clear. So part of `ambiguous_ru` is ambiguous to someone who built the database, but not to every reader, and the gain from clarification in experiment 2 may be smaller for real users. The sample is small and the interval is wide. A third annotator would show whether the disagreement comes from the labels or from this annotator.
+
+Answers: [`review_sample.csv`](evals/datasets/ambiguous_ru/review_sample.csv), result: [`review_result.json`](evals/datasets/ambiguous_ru/review_result.json).
+
 ## External check of clarification on AMBROSIA (DIP-45)
 
 Added on 22.12.2026 after supervisor comment 3. All questions, labels and databases of experiment 2 were made by the author, so clarification was also checked on AMBROSIA (Saparina and Lapata, NeurIPS 2024), a benchmark of ambiguous questions in English written and checked by other people. The pilot with real people, the second part of DIP-45, has not been run yet.
@@ -409,7 +431,7 @@ The two possible fixes (examples of values for every text column and the extensi
 - **References can be disputable.** Spider has known ambiguities (for example, `make` or `model` for "car name"); questions with such references were not excluded.
 - **The simulated user is not a person.** It always knows what it wants and never picks the wrong option; real users answer differently and may change the question. A pilot with 5–8 real people was planned for November–December 2026 and has not been held yet; user testing is planned for March 2027.
 - **`ambiguous_ru` is built on one synthetic database** with deliberate traps; the share of ambiguous questions in real traffic is probably lower. On the external AMBROSIA set the detector recall falls from 0.66 to 0.09 ([DIP-45](#external-check-of-clarification-on-ambrosia-dip-45)).
-- **The `ambiguous_ru` labels have so far been checked by one person.** A second annotator (κ) is planned before the defence.
+- **The `ambiguous_ru` labels are partly disputable.** On 21 questions the agreement with a second annotator is κ = 0.42, below the 0.6 threshold ([DIP-27](#second-annotator-for-ambiguous_ru-dip-27)). The other 85 questions were checked only by the author.
 - **Two seeds at most.** The comparison of R1 with the baseline and experiments 2–5 on Haiku 5.5 have two seeds; stage 1, experiments 6–7, the security check and AMBROSIA have one. The stage 1 intervals are wide (±9–12 pp); the BIRD conclusion of experiment 1 is not statistically significant.
 - **Latency** was measured on a local machine with Langfuse Cloud; cost follows OpenAI prices for October 2026 and Anthropic prices for December 2026, without the discount for a cached prompt prefix. Claude reasoning tokens are counted as output tokens.
 
@@ -420,7 +442,7 @@ Before the defence:
 1. ~~Full samples (Spider 200, BIRD 150) and a second seed to check stability.~~ Done on 25.12.2026: [results](#full-samples-and-a-second-seed-25122026).
 2. ~~**Experiment 3**: full schema vs table selection; **experiment 4**: without validator levels 3–4; **experiment 5**: temperature 0.7 and gpt-4.1-mini for SQL generation.~~ Done on 26.12.2026: [results](#experiments-25-on-two-seeds-26122026).
 3. ~~Fixes based on stage 1 (false `out_of_scope`, narrowed defaults, recognition of `schema` ambiguity, protection of the explanation against injection), checked on questions that were **not** used in the error analysis.~~ Done on 05.12.2026: [stage 2 results](#stage-2-results-of-the-protocol-r0--r1).
-4. Labelling of 20% of `ambiguous_ru` by a second person and Cohen's κ ([instructions](evals/datasets/ambiguous_ru/GUIDELINES.md#second-check-of-the-labels)).
+4. ~~Labelling of 20% of `ambiguous_ru` by a second person and Cohen's κ~~ ([instructions](evals/datasets/ambiguous_ru/GUIDELINES.md#second-check-of-the-labels)). Done on 26.12.2026: [κ = 0.42](#second-annotator-for-ambiguous_ru-dip-27).
 5. ~~Classification of 30–50 agent errors.~~ Done on 08.12.2026: [error analysis of R1](#error-analysis-of-r1-dip-28).
 
 ## How to reproduce
