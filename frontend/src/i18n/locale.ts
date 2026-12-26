@@ -45,8 +45,8 @@ function subscribe(notify: () => void) {
 /**
  * Язык интерфейса хранится в браузере. На сервере страница рендерится на русском:
  * cookie в корневом layout сделал бы его динамическим и сломал бы кэш
- * (cacheComponents). Первую отрисовку закрывает заставка, поэтому смена языка
- * после гидрации не видна.
+ * (cacheComponents). Поэтому при казахском и английском первая отрисовка на миг
+ * русская, выбранный язык появляется после гидрации.
  */
 export function useLocale(): Locale {
   return useSyncExternalStore(subscribe, read, () => DEFAULT_LOCALE);
