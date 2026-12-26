@@ -1,0 +1,10 @@
+# Эксперимент 5, этап 2: agent_haiku_v3 (R1), но SQL пишет gpt-4.1-mini, temperature 0.
+# Сравнение с agent_haiku_v3 — влияние модели, с agent_haiku_v3_mini_sql_t07 — temperature.
+description: Агент R1, генерация SQL на gpt-4.1-mini (temperature 0)
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: gpt-4.1-mini
+  explain: claude-haiku-5-5
+temperatures:
+  generate_sql: 0.0

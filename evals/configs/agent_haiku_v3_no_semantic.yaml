@@ -1,0 +1,9 @@
+# Эксперимент 4, этап 2: agent_haiku_v3 (R1) без уровней 3 (сверка со схемой) и 4 (EXPLAIN);
+# ошибки ловит только выполнение.
+description: Агент R1 без уровней 3–4 валидатора
+semantic_checks: false
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: claude-haiku-5-5
+  explain: claude-haiku-5-5

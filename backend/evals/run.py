@@ -16,6 +16,7 @@ from datetime import UTC, datetime
 from typing import Any, cast
 
 from dotenv import load_dotenv
+from langchain_core.language_models import BaseChatModel
 from qdrant_client import AsyncQdrantClient
 
 from app.agent.factory import make_embedder
@@ -60,6 +61,22 @@ def eval_settings(config: EvalConfig | None = None) -> Settings:
     )
 
 
+class MixedProviderLLM(LangChainLLM):
+    """Агент на Claude, у которого отдельный узел отвечает моделью OpenAI (эксперимент 5)."""
+
+    def _chat(self, provider: str, node: NodeKey) -> BaseChatModel:
+        model = self._model_id(provider, node)
+        if provider != "anthropic" or not model.startswith("gpt-"):
+            return super()._chat(provider, node)
+        openai = LangChainLLM(
+            self.settings.model_copy(update={"llm_primary_provider": "openai"}),
+            {node: model},
+            self.temperatures,
+            seed=self.seed,
+        )
+        return openai._chat("openai", node)
+
+
 async def run(
     suite: str,
     config: EvalConfig,
@@ -84,7 +101,7 @@ async def run(
 
     cache = LLMCache(DATA / "llm_cache.sqlite")
     llm = CachedLLM(
-        LangChainLLM(
+        MixedProviderLLM(
             settings,
             cast(dict[NodeKey, str], config.models),
             cast(dict[NodeKey, float], config.temperatures),

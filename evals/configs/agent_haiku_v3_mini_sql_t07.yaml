@@ -1,0 +1,10 @@
+# Эксперимент 5, этап 2: как agent_haiku_v3_mini_sql, но temperature 0.7.
+# На Haiku 5.5 temperature не проверить: новые модели Claude её не принимают (app/agent/llm.py).
+description: Агент R1, генерация SQL на gpt-4.1-mini (temperature 0.7)
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: gpt-4.1-mini
+  explain: claude-haiku-5-5
+temperatures:
+  generate_sql: 0.7

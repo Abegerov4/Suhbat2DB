@@ -25,6 +25,6 @@
 ## 3. Stages
 
 - **Stage 1 (October 2026, done):** subsets of Spider (100) and BIRD (60), full `ambiguous_ru` and `unsafe`, one seed. Results are in [EVALS.md](../EVALS.md).
-- **Stage 2 (December 2026, partly done):** the hypotheses of the [protocol](evaluation_protocol.md) (5 of 6 hold), the error classification, and the full subsets of Spider (200) and BIRD (150) with a second seed are done. Not done yet: experiments 3–5 and labelling by a second annotator (Cohen's κ, DIP-27, planned for November).
+- **Stage 2 (December 2026, partly done):** the hypotheses of the [protocol](evaluation_protocol.md) (5 of 6 hold), the error classification, and the full subsets of Spider (200) and BIRD (150) with a second seed and [experiments 3–5](../EVALS.md#experiments-25-on-two-seeds-26122026) are done. The labelling by a second annotator (DIP-27) was done on 26.12.2026: κ = 0.42, below the 0.6 threshold ([results](../EVALS.md#second-annotator-for-ambiguous_ru-dip-27)).
 - **External check of clarification and pilot (DIP-45, partly done):** the check on AMBROSIA was run on 22.12.2026 ([results](../EVALS.md#external-check-of-clarification-on-ambrosia-dip-45)); the pilot with 5–8 real people answering the clarifying questions has not been held yet.
 - **User testing (March 2027, before chapter 4):** real users solve tasks with the system; the scenarios are chosen based on the interviews ([evidence of relevance](relevance.md)).
