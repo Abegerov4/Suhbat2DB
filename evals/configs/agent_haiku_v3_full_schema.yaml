@@ -1,0 +1,8 @@
+# Эксперимент 3, этап 2: agent_haiku_v3 (R1), но вся схема в промпте вместо отбора таблиц.
+description: Агент R1 с полной схемой вместо schema linking
+schema_linking: false
+models:
+  guard: claude-haiku-5-5
+  ambiguity: claude-haiku-5-5
+  generate_sql: claude-haiku-5-5
+  explain: claude-haiku-5-5

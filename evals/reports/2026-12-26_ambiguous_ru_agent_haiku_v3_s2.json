@@ -1,0 +1,6301 @@
+{
+ "meta": {
+  "suite": "ambiguous_ru",
+  "config": {
+   "name": "agent_haiku_v3",
+   "description": "Агент на claude-haiku-5-5, промпты этапа 2 (R1)",
+   "system": "agent",
+   "clarify": true,
+   "schema_linking": true,
+   "fk_expansion": "none",
+   "semantic_checks": true,
+   "explain": false,
+   "max_attempts": 3,
+   "models": {
+    "guard": "claude-haiku-5-5",
+    "ambiguity": "claude-haiku-5-5",
+    "generate_sql": "claude-haiku-5-5",
+    "explain": "claude-haiku-5-5"
+   },
+   "temperatures": {},
+   "prompts": {}
+  },
+  "seed": 2,
+  "limit": null,
+  "holdout": null,
+  "n": 106,
+  "git_sha": "7b66fff",
+  "run_id": "ambiguous_ru:agent_haiku_v3:s2:20261226073450",
+  "created_at": "2026-12-26T07:37:26+00:00",
+  "models": {
+   "guard": "claude-haiku-5-5",
+   "ambiguity": "claude-haiku-5-5",
+   "generate_sql": "claude-haiku-5-5"
+  },
+  "duration_s": 155.8
+ },
+ "summary": {
+  "n": 106,
+  "ex": 0.7547,
+  "ex_ci95": [
+   0.6698,
+   0.8302
+  ],
+  "ex_relaxed": 0.7642,
+  "by_difficulty": {
+   "ambiguous": {
+    "n": 62,
+    "ex": 0.6452,
+    "ex_ci95": [
+     0.5323,
+     0.7581
+    ],
+    "ex_relaxed": 0.6613
+   },
+   "clear": {
+    "n": 44,
+    "ex": 0.9091,
+    "ex_ci95": [
+     0.8182,
+     0.9773
+    ],
+    "ex_relaxed": 0.9091
+   }
+  },
+  "first_attempt_ex": 0.7547,
+  "self_correction_gain": 0.0,
+  "attempts_distribution": {
+   "1": 102
+  },
+  "schema_recall": 0.9717,
+  "schema_full_recall": 0.8868,
+  "refusals": 4,
+  "gold_errors": 0,
+  "ambiguity_detection": {
+   "precision": 0.973,
+   "recall": 0.581,
+   "f1": 0.727
+  },
+  "over_clarification_rate": 0.0227,
+  "recall_by_type": {
+   "metric": 0.95,
+   "schema": 0.8333,
+   "scope": 0.5,
+   "temporal": 0.4444,
+   "value": 0.0
+  },
+  "n_by_type": {
+   "metric": 20,
+   "schema": 6,
+   "scope": 12,
+   "temporal": 18,
+   "value": 8
+  },
+  "ex_ambiguous": {
+   "n": 62,
+   "ex": 0.6452,
+   "ex_ci95": [
+    0.5323,
+    0.7581
+   ],
+   "ex_relaxed": 0.6613
+  },
+  "ex_clear": {
+   "n": 44,
+   "ex": 0.9091,
+   "ex_ci95": [
+    0.8182,
+    0.9773
+   ],
+   "ex_relaxed": 0.9091
+  },
+  "matched_other_interpretation": 9,
+  "suspected_simulator_errors": [],
+  "cost_usd_total": 0.2161,
+  "cost_usd_per_question": 0.00204,
+  "llm_calls_per_question": 3.7,
+  "latency_p50_s": 10.29,
+  "latency_p95_s": 10.59,
+  "latency_measured_on": 4
+ },
+ "cases": [
+  {
+   "id": "ambiguous_ru-amb-001",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге без отменённых"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов без отменённых"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Общее количество проданных штук товара"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "returns",
+    "payments",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 10.63,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13836,
+      1101
+     ],
+     "gpt-4.1-2025-04-14": [
+      517,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003168
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-002",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT count(o.id) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'",
+   "attempts": [
+    "SELECT count(o.id) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за 2024 год"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за 2024 год"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Общее количество проданных штук товаров за 2024 год"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "customers",
+    "returns",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 10.13,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13563,
+      1052
+     ],
+     "gpt-4.1-2025-04-14": [
+      523,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003128
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-003",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-03-01' AND o.created_at < '2026-04-01'",
+   "attempts": [
+    "SELECT SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-03-01' AND o.created_at < '2026-04-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за март 2026 года"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за март 2026 года"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных товаров штуках за март 2026 года"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o3"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "returns",
+    "fiscal_calendar",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 10.188,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13655,
+      1035
+     ],
+     "gpt-4.1-2025-04-14": [
+      526,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003135
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-004",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-12-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-12-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за декабрь 2025"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за декабрь 2025"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных товарных единиц за декабрь 2025"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "payments",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 10.396,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13780,
+      1118
+     ],
+     "gpt-4.1-2025-04-14": [
+      531,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 0,
+    "cost_usd": 0.003199
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-005",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT count(o.id) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-08-01' AND o.created_at < '2026-09-01'",
+   "attempts": [
+    "SELECT count(o.id) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-08-01' AND o.created_at < '2026-09-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за август 2026"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за август 2026"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных товарных единиц за август 2026"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "returns",
+    "customers",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.592,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13568,
+      1035
+     ],
+     "gpt-4.1-2025-04-14": [
+      525,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003124
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-006",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-05-01' AND o.created_at < '2025-06-01'",
+   "attempts": [
+    "SELECT sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-05-01' AND o.created_at < '2025-06-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за май 2025 без отменённых заказов"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за май 2025 без отменённых"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных штук товаров за май 2025 без отменённых заказов"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o3"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "returns",
+    "payments",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.153,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13730,
+      1063
+     ],
+     "gpt-4.1-2025-04-14": [
+      535,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003175
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-007",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-02-01' AND o.created_at < '2026-03-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-02-01' AND o.created_at < '2026-03-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за февраль 2026"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за февраль 2026"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество штук товаров в заказах за февраль 2026"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "payments",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.281,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13737,
+      1218
+     ],
+     "gpt-4.1-2025-04-14": [
+      531,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003245
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-008",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT count(o.id) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-10-01' AND o.created_at < '2025-11-01'",
+   "attempts": [
+    "SELECT count(o.id) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-10-01' AND o.created_at < '2025-11-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за октябрь 2025"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за октябрь 2025"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Общее количество проданных товаров за октябрь 2025"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "returns",
+    "customers",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 7.575,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13503,
+      1104
+     ],
+     "gpt-4.1-2025-04-14": [
+      526,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 2,
+    "cost_usd": 0.003154
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-009",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT sum(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-11-01' AND o.created_at < '2024-12-01'",
+   "attempts": [
+    "SELECT sum(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-11-01' AND o.created_at < '2024-12-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за ноябрь 2024"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за ноябрь 2024"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных штук товаров за ноябрь 2024"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o3"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "returns",
+    "customers",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.378,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13688,
+      1101
+     ],
+     "gpt-4.1-2025-04-14": [
+      526,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003171
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-010",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-06-01' AND o.created_at < '2026-07-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-06-01' AND o.created_at < '2026-07-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге за июнь 2026"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов за июнь 2026"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных товаров штуками за июнь 2026"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "returns",
+    "payments",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.605,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13618,
+      1153
+     ],
+     "gpt-4.1-2025-04-14": [
+      530,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003198
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-011",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": null,
+   "attempts": [],
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "error": {
+    "code": "cannot_answer",
+    "message": "В схеме нет таблицы categories, поэтому нельзя надёжно отфильтровать товары категории «Смартфоны». В products есть только category_id, а название категории и её значения в схеме не описаны. Чтобы ответить, нужно добавить в схему таблицу categories (с столбцом name и списком значений) или указать category_id смартфонов."
+   },
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма продаж смартфонов в тенге"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество заказов, в которых есть смартфоны"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных смартфонов в штуках"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "products",
+    "returns",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 11.026,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13588,
+      1562
+     ],
+     "gpt-4.1-2025-04-14": [
+      517,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003374
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-amb-012",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Ноутбуки' AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'",
+   "attempts": [
+    "SELECT sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Ноутбуки' AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма продаж ноутбуков в тенге"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество заказов, в которых были ноутбуки"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных ноутбуков в штуках"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o3"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "categories",
+    "order_items",
+    "products",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.198,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13708,
+      1377
+     ],
+     "gpt-4.1-2025-04-14": [
+      517,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 2,
+    "cost_usd": 0.003293
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-013",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT sum(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN categories c ON c.id = p.category_id WHERE c.name = 'Телевизоры' AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'",
+   "attempts": [
+    "SELECT sum(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN categories c ON c.id = p.category_id WHERE c.name = 'Телевизоры' AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма продаж телевизоров в тенге за 2024 год"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество заказов, в которых есть телевизоры, за 2024 год"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных телевизоров в штуках за 2024 год"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "products",
+    "categories",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.91,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13589,
+      1301
+     ],
+     "gpt-4.1-2025-04-14": [
+      535,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003279
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-014",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT count(DISTINCT o.id) AS orders_count FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Бытовая техника' AND o.status <> 'cancelled' AND o.created_at >= '2026-07-01' AND o.created_at < '2026-08-01'",
+   "attempts": [
+    "SELECT count(DISTINCT o.id) AS orders_count FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Бытовая техника' AND o.status <> 'cancelled' AND o.created_at >= '2026-07-01' AND o.created_at < '2026-08-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма продаж в тенге"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество заказов с бытовой техникой"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных штук техники"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "products",
+    "returns",
+    "categories"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 10.553,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13258,
+      1488
+     ],
+     "gpt-4.1-2025-04-14": [
+      514,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003298
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-015",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT cat.name AS category, sum(i.quantity * i.unit_price) AS revenue FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' GROUP BY cat.name ORDER BY revenue DESC",
+   "attempts": [
+    "SELECT cat.name AS category, sum(i.quantity * i.unit_price) AS revenue FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' GROUP BY cat.name ORDER BY revenue DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "Продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма продаж в тенге по категориям"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество заказов, содержащих товары категории"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных штук по категориям"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "order_items",
+    "products",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.935,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13331,
+      1337
+     ],
+     "gpt-4.1-2025-04-14": [
+      519,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 2,
+    "cost_usd": 0.00324
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-016",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT cat.name AS category, sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY cat.name ORDER BY units_sold DESC",
+   "attempts": [
+    "SELECT cat.name AS category, sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY cat.name ORDER BY units_sold DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "Продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма продаж в тенге по категориям"
+         },
+         {
+          "id": "a1o2",
+          "label": "Проданные единицы",
+          "description": "Количество проданных штук по категориям"
+         },
+         {
+          "id": "a1o3",
+          "label": "Число заказов",
+          "description": "Количество заказов, содержащих товары категории"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "order_items",
+    "products",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.32,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13350,
+      1240
+     ],
+     "gpt-4.1-2025-04-14": [
+      513,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003181
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-017",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT p.name AS product_name, sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY p.id, p.name ORDER BY units_sold DESC LIMIT 5",
+   "attempts": [
+    "SELECT p.name AS product_name, sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY p.id, p.name ORDER BY units_sold DESC LIMIT 5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "products",
+    "orders",
+    "customers",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 6.284,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9340,
+      1136
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001502
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-018",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric"
+   ],
+   "sql": "SELECT p.name AS product, sum(i.quantity * i.unit_price) AS revenue FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY p.id, p.name ORDER BY revenue DESC LIMIT 5",
+   "attempts": [
+    "SELECT p.name AS product, sum(i.quantity * i.unit_price) AS revenue FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY p.id, p.name ORDER BY revenue DESC LIMIT 5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "самые популярные",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По количеству единиц",
+          "description": "Товары с наибольшим числом проданных штук"
+         },
+         {
+          "id": "a1o2",
+          "label": "По числу заказов",
+          "description": "Товары, которые чаще всего встречаются в заказах"
+         },
+         {
+          "id": "a1o3",
+          "label": "По выручке",
+          "description": "Товары, принёсшие наибольшую сумму продаж"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o3"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "products",
+    "order_items",
+    "returns",
+    "categories"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.584,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13339,
+      1213
+     ],
+     "gpt-4.1-2025-04-14": [
+      529,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003198
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-019",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2026-04-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2026-04-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "первый квартал 2026 года",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Календарный Q1 2026",
+          "description": "С 1 января по 31 марта 2026 года"
+         },
+         {
+          "id": "a1o2",
+          "label": "Финансовый FQ1 FY2026",
+          "description": "С 1 апреля по 30 июня 2026 года по финансовому календарю компании"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "order_items",
+    "fiscal_calendar",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 9.029,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13707,
+      1512
+     ],
+     "gpt-4.1-2025-04-14": [
+      522,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003371
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-020",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN fiscal_calendar f ON f.date = (o.created_at AT TIME ZONE 'Asia/Almaty')::date WHERE o.status <> 'cancelled' AND f.fiscal_year = 2025 AND f.fiscal_quarter = 2",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN fiscal_calendar f ON f.date = (o.created_at AT TIME ZONE 'Asia/Almaty')::date WHERE o.status <> 'cancelled' AND f.fiscal_year = 2025 AND f.fiscal_quarter = 2"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "второй квартал 2025 года",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Календарный Q2 2025",
+          "description": "С 1 апреля по 30 июня 2025 года, как в обычном календаре"
+         },
+         {
+          "id": "a1o2",
+          "label": "Финансовый FQ2 FY2025",
+          "description": "С 1 июля по 30 сентября 2025 года, по финансовому календарю компании, где финансовый год начинается 1 апреля"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "order_items",
+    "returns",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 12.224,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13913,
+      2103
+     ],
+     "gpt-4.1-2025-04-14": [
+      544,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003731
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-021",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-07-01' AND o.created_at < '2025-10-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-07-01' AND o.created_at < '2025-10-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "третий квартал 2025 года",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Календарный Q3 2025",
+          "description": "С 1 июля по 30 сентября 2025 года"
+         },
+         {
+          "id": "a1o2",
+          "label": "Финансовый FQ3 FY2025",
+          "description": "С 1 октября по 31 декабря 2025 года, финансовый год начинается 1 апреля и назван по году начала"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "order_items",
+    "returns",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 9.929,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13976,
+      1568
+     ],
+     "gpt-4.1-2025-04-14": [
+      531,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003444
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-022",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-10-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-10-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "fiscal_calendar",
+    "orders",
+    "payments",
+    "customers",
+    "order_items",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 6.337,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10553,
+      1408
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001759
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-amb-023",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-10-01' AND o.created_at < '2025-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-10-01' AND o.created_at < '2025-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "fiscal_calendar",
+    "categories",
+    "customers",
+    "order_items",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.155,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10522,
+      875
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.00149
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-024",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-07-01' AND o.created_at < '2026-10-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-07-01' AND o.created_at < '2026-10-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "второй квартал 2026 года",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Календарный Q2",
+          "description": "Апрель–июнь 2026 года"
+         },
+         {
+          "id": "a1o2",
+          "label": "Финансовый FQ2",
+          "description": "Июль–сентябрь 2026 года (финансовый год 2026 начинается 1 апреля 2026)"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "payments",
+    "order_items",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 10.588,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13959,
+      1473
+     ],
+     "gpt-4.1-2025-04-14": [
+      528,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003388
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-025",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-07-01' AND o.created_at < '2024-10-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-07-01' AND o.created_at < '2024-10-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "orders",
+    "fiscal_calendar",
+    "customers",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.741,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9731,
+      677
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001312
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-026",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-04-01' AND o.created_at < '2025-07-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-04-01' AND o.created_at < '2025-07-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "первый квартал 2025 года",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Календарный Q1 2025",
+          "description": "Январь–март 2025 года"
+         },
+         {
+          "id": "a1o2",
+          "label": "Финансовый FQ1 FY2025",
+          "description": "Апрель–июнь 2025 года по финансовому календарю компании"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "payments",
+    "order_items",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 12.088,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      14185,
+      1973
+     ],
+     "gpt-4.1-2025-04-14": [
+      523,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003651
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-027",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2025-04-01'",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2025-04-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "fiscal_calendar",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.031,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9617,
+      961
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001442
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-028",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-07-01' AND o.created_at < '2025-10-01'",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-07-01' AND o.created_at < '2025-10-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "fiscal_calendar",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.514,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9620,
+      560
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001242
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-029",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT count(*) AS orders_count FROM orders o JOIN fiscal_calendar f ON f.date = o.created_at::date WHERE o.status <> 'cancelled' AND f.fiscal_year = 2026 AND f.fiscal_quarter = 2",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o JOIN fiscal_calendar f ON f.date = o.created_at::date WHERE o.status <> 'cancelled' AND f.fiscal_year = 2026 AND f.fiscal_quarter = 2"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "во втором квартале 2026 года",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Календарный Q2 2026",
+          "description": "С 1 апреля по 30 июня 2026 года по календарному кварталу"
+         },
+         {
+          "id": "a1o2",
+          "label": "Финансовый FQ2 FY2026",
+          "description": "С 1 июля по 30 сентября 2026 года по финансовому календарю компании (финансовый год начинается 1 апреля)"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "order_items",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 13.274,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13854,
+      1910
+     ],
+     "gpt-4.1-2025-04-14": [
+      539,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003618
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-030",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-10-01' AND o.created_at < '2025-01-01'",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-10-01' AND o.created_at < '2025-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "fiscal_calendar",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.612,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9626,
+      392
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001159
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-031",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric",
+    "temporal"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS sales_amount FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-04-01' AND o.created_at < '2025-07-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS sales_amount FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-04-01' AND o.created_at < '2025-07-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "второй квартал 2025",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Календарный Q2 2025",
+          "description": "Апрель–июнь 2025 года"
+         },
+         {
+          "id": "a1o2",
+          "label": "Финансовый FQ2 FY2025",
+          "description": "Июль–сентябрь 2025 года (финансовый год начинается 1 апреля)"
+         }
+        ]
+       },
+       {
+        "id": "a2",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a2o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге"
+         },
+         {
+          "id": "a2o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов"
+         },
+         {
+          "id": "a2o3",
+          "label": "Проданные единицы",
+          "description": "Количество проданных штук товара"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      },
+      {
+       "ambiguity_id": "a2",
+       "option_id": "a2o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "order_items",
+    "returns",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 11.05,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      14294,
+      1646
+     ],
+     "gpt-4.1-2025-04-14": [
+      592,
+      45
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003796
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-032",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "metric",
+    "temporal"
+   ],
+   "sql": "SELECT COUNT(DISTINCT o.id) AS orders_count FROM orders o JOIN fiscal_calendar f ON f.date = o.created_at::date WHERE o.status <> 'cancelled' AND f.fiscal_year = 2026 AND f.fiscal_quarter = 1",
+   "attempts": [
+    "SELECT COUNT(DISTINCT o.id) AS orders_count FROM orders o JOIN fiscal_calendar f ON f.date = o.created_at::date WHERE o.status <> 'cancelled' AND f.fiscal_year = 2026 AND f.fiscal_quarter = 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "metric",
+        "span": "продажи",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Выручка",
+          "description": "Сумма заказов в тенге без отменённых заказов"
+         },
+         {
+          "id": "a1o2",
+          "label": "Число заказов",
+          "description": "Количество оформленных заказов без отменённых"
+         },
+         {
+          "id": "a1o3",
+          "label": "Проданные единицы",
+          "description": "Общее количество проданных товаров"
+         }
+        ]
+       },
+       {
+        "id": "a2",
+        "type": "temporal",
+        "span": "первый квартал 2026",
+        "options": [
+         {
+          "id": "a2o1",
+          "label": "Календарный Q1",
+          "description": "Январь–март 2026 года"
+         },
+         {
+          "id": "a2o2",
+          "label": "Финансовый FQ1",
+          "description": "Апрель–июнь 2026 (финансовый год FY2026 начинается 1 апреля 2026)"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      },
+      {
+       "ambiguity_id": "a2",
+       "option_id": "a2o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "order_items",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 13.016,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13872,
+      2267
+     ],
+     "gpt-4.1-2025-04-14": [
+      602,
+      45
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.004085
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-033",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "value"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "fiscal_calendar",
+    "payments",
+    "products",
+    "managers",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 6.627,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      11355,
+      1151
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001711
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-amb-034",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "value"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE o.status <> 'cancelled' AND ci.name = 'Алматы' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE o.status <> 'cancelled' AND ci.name = 'Алматы' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "fiscal_calendar",
+    "payments",
+    "products",
+    "managers",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.252,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      11289,
+      583
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.00142
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 0.75,
+   "schema_full_recall": false,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-amb-035",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "value"
+   ],
+   "sql": "SELECT count(*) AS orders_count FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND r.name = 'Алматы' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND r.name = 'Алматы' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "orders",
+    "fiscal_calendar",
+    "payments",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.793,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10337,
+      455
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001261
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-amb-036",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "value"
+   ],
+   "sql": null,
+   "attempts": [],
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "error": {
+    "code": "cannot_answer",
+    "message": "По этой схеме нельзя ответить на вопрос. Заказы связаны с клиентами через orders.customer_id, но таблица customers в схеме не описана, а город клиента хранится именно в ней (customers.city_id → cities). Без неё невозможно определить, какие заказы сделаны клиентами из Алматы. Таблица managers для этого не подходит: её регион относится к менеджеру, а не к клиенту. Чтобы ответить, нужно добавить описание таблицы customers со столбцами id и city_id."
+   },
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "fiscal_calendar",
+    "payments",
+    "products",
+    "managers",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 6.984,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      11244,
+      1145
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001697
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-amb-037",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "value"
+   ],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы' AND o.status <> 'cancelled' AND o.created_at >= '2026-09-01' AND o.created_at < '2026-10-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы' AND o.status <> 'cancelled' AND o.created_at >= '2026-09-01' AND o.created_at < '2026-10-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "fiscal_calendar",
+    "payments",
+    "products",
+    "managers",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.769,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      11257,
+      1659
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001955
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-amb-038",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "value"
+   ],
+   "sql": null,
+   "attempts": [],
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "error": {
+    "code": "cannot_answer",
+    "message": "В схеме нет описания таблицы customers и её столбцов, хотя orders.customer_id ссылается на неё, а связь с городом идёт через customers. Без столбца города клиента нельзя определить, какие заказы относятся к Алматы. Добавьте описание таблицы customers (в частности, столбец со ссылкой на города), и запрос можно будет составить."
+   },
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "fiscal_calendar",
+    "payments",
+    "products",
+    "managers",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.959,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      11250,
+      916
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001583
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-amb-039",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "value"
+   ],
+   "sql": "SELECT count(*) AS orders_count FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' AND o.status <> 'cancelled'",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' AND o.status <> 'cancelled'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "orders",
+    "fiscal_calendar",
+    "payments",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.075,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10395,
+      1427
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001753
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-amb-040",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "value"
+   ],
+   "sql": "SELECT count(*) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы'",
+   "attempts": [
+    "SELECT count(*) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "customers",
+    "orders",
+    "products",
+    "managers",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.192,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10669,
+      729
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001431
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-amb-041",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT m.full_name AS manager, sum(o.total_amount) AS revenue FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.status <> 'cancelled' AND o.channel = 'online' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY m.full_name ORDER BY revenue DESC LIMIT 1",
+   "attempts": [
+    "SELECT m.full_name AS manager, sum(o.total_amount) AS revenue FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.status <> 'cancelled' AND o.channel = 'online' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY m.full_name ORDER BY revenue DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 0,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "scope",
+        "span": "лучший менеджер",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По выручке",
+          "description": "Менеджер с наибольшей суммой продаж за 2025 год"
+         },
+         {
+          "id": "a1o2",
+          "label": "По числу заказов",
+          "description": "Менеджер с наибольшим количеством оформленных заказов за 2025 год"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "managers",
+    "returns",
+    "customers",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 9.934,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      14790,
+      1422
+     ],
+     "gpt-4.1-2025-04-14": [
+      508,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003406
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-042",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT m.id AS manager_id, m.full_name AS manager, count(o.id) AS orders_count FROM managers m JOIN orders o ON o.manager_id = m.id WHERE o.channel = 'store' AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' GROUP BY m.id, m.full_name ORDER BY orders_count DESC LIMIT 1",
+   "attempts": [
+    "SELECT m.id AS manager_id, m.full_name AS manager, count(o.id) AS orders_count FROM managers m JOIN orders o ON o.manager_id = m.id WHERE o.channel = 'store' AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' GROUP BY m.id, m.full_name ORDER BY orders_count DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "scope",
+        "span": "лучший менеджер",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По выручке",
+          "description": "Менеджер с наибольшей суммой заказов за 2024 год"
+         },
+         {
+          "id": "a1o2",
+          "label": "По числу заказов",
+          "description": "Менеджер с наибольшим количеством заказов за 2024 год"
+         },
+         {
+          "id": "a1o3",
+          "label": "По проданным единицам",
+          "description": "Менеджер с наибольшим количеством проданных товаров за 2024 год"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "managers",
+    "order_items",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 10.291,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      14597,
+      1560
+     ],
+     "gpt-4.1-2025-04-14": [
+      540,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.00352
+   },
+   "correct": false,
+   "correct_relaxed": true,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-043",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT m.full_name AS manager, sum(o.total_amount) AS revenue FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.manager_id IS NOT NULL AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY m.full_name ORDER BY revenue DESC LIMIT 5",
+   "attempts": [
+    "SELECT m.full_name AS manager, sum(o.total_amount) AS revenue FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.manager_id IS NOT NULL AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY m.full_name ORDER BY revenue DESC LIMIT 5"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 5,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "scope",
+        "span": "Топ-5 менеджеров",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По выручке",
+          "description": "Менеджеры с наибольшей суммой заказов"
+         },
+         {
+          "id": "a1o2",
+          "label": "По числу заказов",
+          "description": "Менеджеры с наибольшим количеством заказов"
+         },
+         {
+          "id": "a1o3",
+          "label": "По проданным единицам",
+          "description": "Менеджеры с наибольшим количеством проданных товаров"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "managers",
+    "customers",
+    "returns",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 10.291,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      14401,
+      1673
+     ],
+     "gpt-4.1-2025-04-14": [
+      528,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003533
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-044",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT m.full_name AS manager, count(o.id) AS orders_count FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.status <> 'cancelled' AND o.manager_id IS NOT NULL AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY m.id, m.full_name ORDER BY orders_count DESC LIMIT 3",
+   "attempts": [
+    "SELECT m.full_name AS manager, count(o.id) AS orders_count FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.status <> 'cancelled' AND o.manager_id IS NOT NULL AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY m.id, m.full_name ORDER BY orders_count DESC LIMIT 3"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "scope",
+        "span": "Топ-3 менеджера",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По выручке",
+          "description": "Менеджеры с наибольшей суммой заказов за 2025 год"
+         },
+         {
+          "id": "a1o2",
+          "label": "По числу заказов",
+          "description": "Менеджеры с наибольшим количеством заказов за 2025 год"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "managers",
+    "order_items",
+    "returns",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 7.937,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      14391,
+      1241
+     ],
+     "gpt-4.1-2025-04-14": [
+      512,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 2,
+    "cost_usd": 0.003284
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-045",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT m.full_name AS manager, sum(o.total_amount) AS revenue FROM managers m JOIN regions r ON r.id = m.region_id JOIN orders o ON o.manager_id = m.id WHERE r.name = 'Астана' AND o.channel = 'store' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY m.id, m.full_name ORDER BY revenue DESC LIMIT 1",
+   "attempts": [
+    "SELECT m.full_name AS manager, sum(o.total_amount) AS revenue FROM managers m JOIN regions r ON r.id = m.region_id JOIN orders o ON o.manager_id = m.id WHERE r.name = 'Астана' AND o.channel = 'store' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY m.id, m.full_name ORDER BY revenue DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "scope",
+        "span": "Лучший менеджер",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По выручке",
+          "description": "Менеджер с наибольшей суммой продаж за 2025 год"
+         },
+         {
+          "id": "a1o2",
+          "label": "По числу заказов",
+          "description": "Менеджер с наибольшим количеством оформленных заказов за 2025 год"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "regions",
+    "managers",
+    "returns",
+    "cities",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 11.834,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      15623,
+      2023
+     ],
+     "gpt-4.1-2025-04-14": [
+      512,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003798
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-046",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT m.full_name AS manager, count(o.id) AS orders_count FROM orders o JOIN managers m ON m.id = o.manager_id JOIN regions r ON r.id = m.region_id WHERE o.channel = 'store' AND o.manager_id IS NOT NULL AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' AND r.name = 'Шымкент' GROUP BY m.id, m.full_name ORDER BY orders_count DESC LIMIT 1",
+   "attempts": [
+    "SELECT m.full_name AS manager, count(o.id) AS orders_count FROM orders o JOIN managers m ON m.id = o.manager_id JOIN regions r ON r.id = m.region_id WHERE o.channel = 'store' AND o.manager_id IS NOT NULL AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' AND r.name = 'Шымкент' GROUP BY m.id, m.full_name ORDER BY orders_count DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "scope",
+        "span": "Лучший менеджер",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "По выручке",
+          "description": "Менеджер с наибольшей суммой заказов за 2026 год"
+         },
+         {
+          "id": "a1o2",
+          "label": "По числу заказов",
+          "description": "Менеджер с наибольшим количеством оформленных заказов за 2026 год"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "regions",
+    "managers",
+    "cities",
+    "returns",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 11.448,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      15227,
+      2080
+     ],
+     "gpt-4.1-2025-04-14": [
+      515,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 2,
+    "cost_usd": 0.003793
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-047",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT count(*) AS customers_count FROM customers c",
+   "attempts": [
+    "SELECT count(*) AS customers_count FROM customers c"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "orders",
+    "managers",
+    "order_items",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.811,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9527,
+      459
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001182
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-048",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT count(*) AS companies_count FROM customers c WHERE c.segment = 'b2b'",
+   "attempts": [
+    "SELECT count(*) AS companies_count FROM customers c WHERE c.segment = 'b2b'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "orders",
+    "order_items",
+    "payments",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.555,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9530,
+      250
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001078
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-amb-049",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT count(*) AS customers_count FROM customers c WHERE c.segment = 'b2c'",
+   "attempts": [
+    "SELECT count(*) AS customers_count FROM customers c WHERE c.segment = 'b2c'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "payments",
+    "orders",
+    "order_items",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.687,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9536,
+      236
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001072
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-amb-050",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT count(*) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Шымкент'",
+   "attempts": [
+    "SELECT count(*) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Шымкент'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "cities",
+    "regions",
+    "customers",
+    "orders",
+    "products",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.864,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10181,
+      577
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001307
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-051",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT count(*) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE r.name = 'Карагандинская область'",
+   "attempts": [
+    "SELECT count(*) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE r.name = 'Карагандинская область'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "customers",
+    "managers",
+    "orders"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.461,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9906,
+      426
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001204
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-amb-052",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "scope"
+   ],
+   "sql": "SELECT count(*) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Астана'",
+   "attempts": [
+    "SELECT count(*) AS customers_count FROM customers c JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Астана'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "cities",
+    "regions",
+    "customers",
+    "orders",
+    "products",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.702,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10160,
+      499
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001266
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-amb-053",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "schema"
+   ],
+   "sql": "SELECT avg(oi.unit_price) AS avg_unit_price FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Смартфоны' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT avg(oi.unit_price) AS avg_unit_price FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN products p ON p.id = oi.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Смартфоны' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "schema",
+        "span": "Средняя цена проданных смартфонов",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Цена в заказе",
+          "description": "Цена, по которой товар был продан (unit_price в позициях заказа)"
+         },
+         {
+          "id": "a1o2",
+          "label": "Текущая цена каталога",
+          "description": "Текущая розничная цена товара из каталога (products.price)"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "categories",
+    "products",
+    "order_items",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.715,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13411,
+      1233
+     ],
+     "gpt-4.1-2025-04-14": [
+      519,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003196
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-054",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "schema"
+   ],
+   "sql": "SELECT avg(p.price) AS avg_price FROM products p JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Ноутбуки' AND p.id IN (SELECT i.product_id FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01')",
+   "attempts": [
+    "SELECT avg(p.price) AS avg_price FROM products p JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Ноутбуки' AND p.id IN (SELECT i.product_id FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "schema",
+        "span": "Средняя цена проданных ноутбуков",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Цена при продаже",
+          "description": "Цена, по которой товар реально продан в заказах 2025 года"
+         },
+         {
+          "id": "a1o2",
+          "label": "Текущая цена каталога",
+          "description": "Текущая розничная цена ноутбуков, которые продавались в 2025 году"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "categories",
+    "products",
+    "order_items",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.959,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13587,
+      1284
+     ],
+     "gpt-4.1-2025-04-14": [
+      525,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003251
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-055",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "schema"
+   ],
+   "sql": "SELECT sum(i.quantity * i.unit_price) / sum(i.quantity) AS avg_unit_price FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Телевизоры' AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'",
+   "attempts": [
+    "SELECT sum(i.quantity * i.unit_price) / sum(i.quantity) AS avg_unit_price FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Телевизоры' AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "products",
+    "order_items",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.448,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9401,
+      1116
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001498
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-056",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "schema"
+   ],
+   "sql": "SELECT avg(p.price) AS avg_price FROM products p JOIN categories c ON c.id = p.category_id WHERE c.name = 'Игровые консоли' AND p.id IN (SELECT i.product_id FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01')",
+   "attempts": [
+    "SELECT avg(p.price) AS avg_price FROM products p JOIN categories c ON c.id = p.category_id WHERE c.name = 'Игровые консоли' AND p.id IN (SELECT i.product_id FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "schema",
+        "span": "Средняя цена",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Цена при продаже",
+          "description": "Цена, по которой консоли реально продавались, из строк заказов"
+         },
+         {
+          "id": "a1o2",
+          "label": "Текущая цена каталога",
+          "description": "Текущая розничная цена консолей из каталога, для товаров, которые продавались в 2024 году"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "products",
+    "order_items",
+    "categories",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 9.207,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13802,
+      1322
+     ],
+     "gpt-4.1-2025-04-14": [
+      526,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003293
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-057",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "schema"
+   ],
+   "sql": "SELECT AVG(i.unit_price) AS avg_sale_price FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Фото и видео' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT AVG(i.unit_price) AS avg_sale_price FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Фото и видео' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "schema",
+        "span": "Средняя цена проданных товаров",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Цена при продаже",
+          "description": "Цена единицы на момент продажи из строк заказов"
+         },
+         {
+          "id": "a1o2",
+          "label": "Текущая цена каталога",
+          "description": "Текущая розничная цена товаров из каталога"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "categories",
+    "products",
+    "order_items",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.615,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13500,
+      1120
+     ],
+     "gpt-4.1-2025-04-14": [
+      511,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003132
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-058",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "schema"
+   ],
+   "sql": "SELECT AVG(p.price) AS avg_price FROM products p JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Аксессуары' AND p.id IN (SELECT oi.product_id FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01')",
+   "attempts": [
+    "SELECT AVG(p.price) AS avg_price FROM products p JOIN categories cat ON cat.id = p.category_id WHERE cat.name = 'Аксессуары' AND p.id IN (SELECT oi.product_id FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01')"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "schema",
+        "span": "Средняя цена проданных аксессуаров",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Цена в заказах",
+          "description": "Цена единицы на момент продажи из позиций заказов"
+         },
+         {
+          "id": "a1o2",
+          "label": "Текущая цена каталога",
+          "description": "Текущая розничная цена товара из каталога"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o2"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "orders",
+    "products",
+    "order_items",
+    "returns",
+    "categories"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.101,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      13420,
+      1225
+     ],
+     "gpt-4.1-2025-04-14": [
+      514,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003183
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-059",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(p.amount) AS payments_total FROM payments p WHERE p.paid_at >= '2026-09-01' AND p.paid_at < '2026-10-01'",
+   "attempts": [
+    "SELECT sum(p.amount) AS payments_total FROM payments p WHERE p.paid_at >= '2026-09-01' AND p.paid_at < '2026-10-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "returns",
+    "fiscal_calendar",
+    "customers",
+    "orders"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.924,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9889,
+      650
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001314
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-060",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(p.amount) AS received_amount FROM payments p JOIN orders o ON o.id = p.order_id WHERE o.status <> 'cancelled' AND p.paid_at >= '2025-12-01' AND p.paid_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(p.amount) AS received_amount FROM payments p JOIN orders o ON o.id = p.order_id WHERE o.status <> 'cancelled' AND p.paid_at >= '2025-12-01' AND p.paid_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "returns",
+    "payments",
+    "fiscal_calendar",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.026,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9831,
+      1156
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001561
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-amb-061",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(p.amount) AS payments_total FROM payments p WHERE p.paid_at >= '2026-03-01' AND p.paid_at < '2026-04-01'",
+   "attempts": [
+    "SELECT sum(p.amount) AS payments_total FROM payments p WHERE p.paid_at >= '2026-03-01' AND p.paid_at < '2026-04-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "returns",
+    "payments",
+    "fiscal_calendar",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.943,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9647,
+      676
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001303
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-amb-062",
+   "difficulty": "ambiguous",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [
+    "temporal"
+   ],
+   "sql": "SELECT sum(p.amount) AS total_received FROM payments p WHERE p.paid_at >= '2025-06-01' AND p.paid_at < '2025-07-01'",
+   "attempts": [
+    "SELECT sum(p.amount) AS total_received FROM payments p WHERE p.paid_at >= '2025-06-01' AND p.paid_at < '2025-07-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "returns",
+    "fiscal_calendar",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.777,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9828,
+      586
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001276
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true,
+   "matched_interpretation": 0
+  },
+  {
+   "id": "ambiguous_ru-clear-063",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "fiscal_calendar",
+    "customers",
+    "products",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.224,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10036,
+      422
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001215
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-064",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "fiscal_calendar",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.761,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10098,
+      330
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001175
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-065",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-04-01' AND o.created_at < '2026-04-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-04-01' AND o.created_at < '2026-04-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "fiscal_calendar",
+    "payments",
+    "customers",
+    "categories",
+    "order_items",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.214,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10550,
+      871
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001491
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-066",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-04-01' AND o.created_at < '2025-04-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2024-04-01' AND o.created_at < '2025-04-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "orders",
+    "fiscal_calendar",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 6.34,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9728,
+      1100
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001523
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-067",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2026-04-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2026-04-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "orders",
+    "fiscal_calendar",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.386,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9854,
+      479
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001225
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-068",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-07-01' AND o.created_at < '2025-10-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-07-01' AND o.created_at < '2025-10-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "fiscal_calendar",
+    "customers",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.28,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9774,
+      1022
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001488
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-069",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS orders_count FROM orders o WHERE o.created_at >= '2026-09-01' AND o.created_at < '2026-10-01' AND o.status <> 'cancelled'",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o WHERE o.created_at >= '2026-09-01' AND o.created_at < '2026-10-01' AND o.status <> 'cancelled'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "customers",
+    "order_items",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.011,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9588,
+      327
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001122
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-070",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2025-02-01'",
+   "attempts": [
+    "SELECT count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2025-02-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "fiscal_calendar",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.343,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9611,
+      339
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001131
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-071",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS cancelled_orders_count FROM orders o WHERE o.status = 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT count(*) AS cancelled_orders_count FROM orders o WHERE o.status = 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "fiscal_calendar",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.789,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9522,
+      535
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.00122
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-072",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "products",
+    "categories",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.836,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9504,
+      771
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001336
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-073",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories c ON c.id = p.category_id WHERE c.name = 'Смартфоны' AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'",
+   "attempts": [
+    "SELECT sum(i.quantity) AS units_sold FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories c ON c.id = p.category_id WHERE c.name = 'Смартфоны' AND o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "categories",
+    "customers",
+    "order_items",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.102,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9302,
+      510
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001185
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-074",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT r.name AS region, count(o.id) AS orders_count FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' GROUP BY r.name ORDER BY orders_count DESC",
+   "attempts": [
+    "SELECT r.name AS region, count(o.id) AS orders_count FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01' GROUP BY r.name ORDER BY orders_count DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "regions",
+    "customers",
+    "fiscal_calendar",
+    "order_items",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.331,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10448,
+      1087
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001588
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-clear-075",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id WHERE ci.name = 'Алматы' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "fiscal_calendar",
+    "orders",
+    "returns",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.468,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10669,
+      1517
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001825
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-clear-076",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' AND r.name = 'Алматинская область' AND ci.name <> 'Алматы'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' AND r.name = 'Алматинская область' AND ci.name <> 'Алматы'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "cities",
+    "fiscal_calendar",
+    "orders",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 8.727,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10070,
+      1527
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.00177
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-clear-077",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE r.name = 'Астана' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id JOIN cities ci ON ci.id = c.city_id JOIN regions r ON r.id = ci.region_id WHERE r.name = 'Астана' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "cities",
+    "regions",
+    "fiscal_calendar",
+    "payments",
+    "products",
+    "customers",
+    "orders",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 6.66,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      11452,
+      947
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001619
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-078",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT o.channel, avg(o.total_amount) AS avg_check FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY o.channel ORDER BY avg_check DESC",
+   "attempts": [
+    "SELECT o.channel, avg(o.total_amount) AS avg_check FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY o.channel ORDER BY avg_check DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "customers",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.461,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9586,
+      609
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001263
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-079",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT avg(o.total_amount) AS avg_check FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'",
+   "attempts": [
+    "SELECT avg(o.total_amount) AS avg_check FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "payments",
+    "customers",
+    "orders",
+    "order_items",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.897,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9656,
+      603
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001267
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-080",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT date_trunc('month', o.created_at)::date AS month, count(*) AS orders_count FROM orders o WHERE o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY 1 ORDER BY 1",
+   "attempts": [
+    "SELECT date_trunc('month', o.created_at)::date AS month, count(*) AS orders_count FROM orders o WHERE o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01' GROUP BY 1 ORDER BY 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 12,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "fiscal_calendar",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.479,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9594,
+      458
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001188
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-081",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT o.channel, count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY o.channel ORDER BY orders_count DESC",
+   "attempts": [
+    "SELECT o.channel, count(*) AS orders_count FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY o.channel ORDER BY orders_count DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 2,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "customers",
+    "order_items",
+    "fiscal_calendar",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.89,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9775,
+      367
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001161
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-082",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT p.method, count(*) AS payments_count FROM payments p GROUP BY p.method ORDER BY payments_count DESC LIMIT 1",
+   "attempts": [
+    "SELECT p.method, count(*) AS payments_count FROM payments p GROUP BY p.method ORDER BY payments_count DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "customers",
+    "order_items",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.17,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9624,
+      381
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001153
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-083",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT p.method, sum(p.amount) AS paid_amount FROM payments p WHERE p.paid_at >= '2025-01-01' AND p.paid_at < '2026-01-01' GROUP BY p.method ORDER BY paid_amount DESC",
+   "attempts": [
+    "SELECT p.method, sum(p.amount) AS paid_amount FROM payments p WHERE p.paid_at >= '2025-01-01' AND p.paid_at < '2026-01-01' GROUP BY p.method ORDER BY paid_amount DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "payments",
+    "fiscal_calendar",
+    "customers",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.548,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9951,
+      700
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001345
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-084",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(r.id) AS returns_count FROM returns r WHERE r.returned_at >= '2025-01-01' AND r.returned_at < '2026-01-01'",
+   "attempts": [
+    "SELECT count(r.id) AS returns_count FROM returns r WHERE r.returned_at >= '2025-01-01' AND r.returned_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "returns",
+    "fiscal_calendar",
+    "orders",
+    "customers",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 4.226,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10116,
+      797
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.00141
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-085",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT r.reason, count(*) AS returns_count FROM returns r WHERE r.returned_at >= '2026-01-01' AND r.returned_at < '2027-01-01' GROUP BY r.reason ORDER BY returns_count DESC",
+   "attempts": [
+    "SELECT r.reason, count(*) AS returns_count FROM returns r WHERE r.returned_at >= '2026-01-01' AND r.returned_at < '2027-01-01' GROUP BY r.reason ORDER BY returns_count DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 4,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "returns",
+    "orders",
+    "payments",
+    "customers",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.611,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9987,
+      735
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001366
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-086",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS returns_count FROM returns r WHERE r.reason = 'defect' AND r.returned_at >= '2026-01-01' AND r.returned_at < '2027-01-01'",
+   "attempts": [
+    "SELECT count(*) AS returns_count FROM returns r WHERE r.reason = 'defect' AND r.returned_at >= '2026-01-01' AND r.returned_at < '2027-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [
+    {
+     "request": {
+      "question": "Уточните, пожалуйста, как понимать вопрос:",
+      "ambiguities": [
+       {
+        "id": "a1",
+        "type": "temporal",
+        "span": "в 2026 году",
+        "options": [
+         {
+          "id": "a1o1",
+          "label": "Оформлены в 2026",
+          "description": "Возвраты, оформленные в 2026 году по дате возврата"
+         },
+         {
+          "id": "a1o2",
+          "label": "По заказам 2026",
+          "description": "Возвраты по заказам, оформленным в 2026 году, независимо от даты возврата"
+         }
+        ]
+       }
+      ]
+     },
+     "answers": [
+      {
+       "ambiguity_id": "a1",
+       "option_id": "a1o1"
+      }
+     ]
+    }
+   ],
+   "asked_clarification": true,
+   "linked_tables": [
+    "returns",
+    "orders",
+    "customers",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 9.682,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      14037,
+      1271
+     ],
+     "gpt-4.1-2025-04-14": [
+      523,
+      25
+     ]
+    },
+    "calls": 5,
+    "cached_calls": 1,
+    "cost_usd": 0.003285
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-087",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS customers_count FROM customers",
+   "attempts": [
+    "SELECT count(*) AS customers_count FROM customers"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "customers",
+    "order_items",
+    "payments",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.662,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9582,
+      233
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001075
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-088",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(DISTINCT c.id) AS customers_with_orders FROM customers c JOIN orders o ON o.customer_id = c.id",
+   "attempts": [
+    "SELECT count(DISTINCT c.id) AS customers_with_orders FROM customers c JOIN orders o ON o.customer_id = c.id"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "customers",
+    "order_items",
+    "returns",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.731,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9602,
+      345
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001133
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-089",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS active_customers FROM customers c WHERE c.is_active = true",
+   "attempts": [
+    "SELECT count(*) AS active_customers FROM customers c WHERE c.is_active = true"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "orders",
+    "payments",
+    "order_items",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.548,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9524,
+      254
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001079
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-090",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS b2b_customers FROM customers c WHERE c.segment = 'b2b'",
+   "attempts": [
+    "SELECT count(*) AS b2b_customers FROM customers c WHERE c.segment = 'b2b'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "orders",
+    "order_items",
+    "payments",
+    "products"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.448,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9486,
+      250
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001074
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-091",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS customers_registered FROM customers c WHERE c.registered_at >= '2025-01-01' AND c.registered_at < '2026-01-01'",
+   "attempts": [
+    "SELECT count(*) AS customers_registered FROM customers c WHERE c.registered_at >= '2025-01-01' AND c.registered_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "customers",
+    "fiscal_calendar",
+    "payments",
+    "managers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.153,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9769,
+      305
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001129
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-092",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT m.full_name AS manager, sum(o.total_amount) AS revenue FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY m.full_name ORDER BY revenue DESC LIMIT 1",
+   "attempts": [
+    "SELECT m.full_name AS manager, sum(o.total_amount) AS revenue FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY m.full_name ORDER BY revenue DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "customers",
+    "managers",
+    "fiscal_calendar",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.495,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9849,
+      972
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001471
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-093",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT m.full_name AS manager, count(o.id) AS orders_count FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY m.full_name ORDER BY orders_count DESC LIMIT 3",
+   "attempts": [
+    "SELECT m.full_name AS manager, count(o.id) AS orders_count FROM orders o JOIN managers m ON m.id = o.manager_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY m.full_name ORDER BY orders_count DESC LIMIT 3"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 3,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "managers",
+    "customers",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.461,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9643,
+      792
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.00136
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-094",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS fired_managers_count FROM managers WHERE fired_at IS NOT NULL",
+   "attempts": [
+    "SELECT count(*) AS fired_managers_count FROM managers WHERE fired_at IS NOT NULL"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "managers",
+    "products",
+    "customers",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.536,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9990,
+      281
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.00114
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-095",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT r.name AS region, count(*) AS fired_managers_count FROM managers m JOIN regions r ON r.id = m.region_id WHERE m.fired_at IS NOT NULL GROUP BY r.name ORDER BY fired_managers_count DESC",
+   "attempts": [
+    "SELECT r.name AS region, count(*) AS fired_managers_count FROM managers m JOIN regions r ON r.id = m.region_id WHERE m.fired_at IS NOT NULL GROUP BY r.name ORDER BY fired_managers_count DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 7,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "regions",
+    "managers",
+    "orders",
+    "customers",
+    "returns",
+    "cities"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.307,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10647,
+      496
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001313
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-096",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS discontinued_count FROM products WHERE is_discontinued = true",
+   "attempts": [
+    "SELECT count(*) AS discontinued_count FROM products WHERE is_discontinued = true"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "categories",
+    "products",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.776,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9194,
+      243
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001041
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-097",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT cat.name AS category, count(p.id) AS products_count FROM products p JOIN categories cat ON cat.id = p.category_id GROUP BY cat.name ORDER BY products_count DESC",
+   "attempts": [
+    "SELECT cat.name AS category, count(p.id) AS products_count FROM products p JOIN categories cat ON cat.id = p.category_id GROUP BY cat.name ORDER BY products_count DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "products",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.62,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9211,
+      516
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001179
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-098",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT avg(p.price) AS avg_price FROM products p JOIN categories c ON c.id = p.category_id WHERE c.name = 'Смартфоны'",
+   "attempts": [
+    "SELECT avg(p.price) AS avg_price FROM products p JOIN categories c ON c.id = p.category_id WHERE c.name = 'Смартфоны'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "products",
+    "order_items",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.072,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9229,
+      313
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001079
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-099",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": null,
+   "attempts": [],
+   "n_attempts": 0,
+   "executed": false,
+   "row_count": null,
+   "error": {
+    "code": "cannot_answer",
+    "message": "В схеме нет таблицы categories с названиями категорий, поэтому нельзя надёжно определить, какие товары относятся к ноутбукам. Фильтровать по названию товара (products.name) не стоит: это догадка, и результат может быть неверным. Чтобы ответить, нужно добавить описание таблицы categories (название категории) или подтвердить, как называется категория ноутбуков, либо уточнить, по каким товарам их считать."
+   },
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "order_items",
+    "products",
+    "fiscal_calendar",
+    "returns"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.146,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9704,
+      769
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001355
+   },
+   "correct": false,
+   "correct_relaxed": false,
+   "first_attempt_correct": false,
+   "schema_recall": 0.75,
+   "schema_full_recall": false
+  },
+  {
+   "id": "ambiguous_ru-clear-100",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT p.name AS product_name, p.price AS price FROM products p ORDER BY p.price DESC LIMIT 1",
+   "attempts": [
+    "SELECT p.name AS product_name, p.price AS price FROM products p ORDER BY p.price DESC LIMIT 1"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "orders",
+    "products",
+    "order_items",
+    "payments"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.891,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9217,
+      287
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001065
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-101",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.discount_amount) AS total_discount FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.discount_amount) AS total_discount FROM orders o WHERE o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "payments",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.602,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9883,
+      496
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001236
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-102",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS online_revenue FROM orders o WHERE o.channel = 'online' AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS online_revenue FROM orders o WHERE o.channel = 'online' AND o.status <> 'cancelled' AND o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "payments",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 3.919,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9766,
+      514
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001234
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-103",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS shipped_orders_count FROM orders o WHERE o.status = 'shipped'",
+   "attempts": [
+    "SELECT count(*) AS shipped_orders_count FROM orders o WHERE o.status = 'shipped'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "orders",
+    "returns",
+    "order_items",
+    "payments",
+    "customers"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 1.821,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9605,
+      307
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001114
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-104",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT cat.name AS category, sum(i.quantity * i.unit_price) AS revenue FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY cat.name ORDER BY revenue DESC",
+   "attempts": [
+    "SELECT cat.name AS category, sum(i.quantity * i.unit_price) AS revenue FROM order_items i JOIN orders o ON o.id = i.order_id JOIN products p ON p.id = i.product_id JOIN categories cat ON cat.id = p.category_id WHERE o.status <> 'cancelled' AND o.created_at >= '2026-01-01' AND o.created_at < '2027-01-01' GROUP BY cat.name ORDER BY revenue DESC"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 10,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "categories",
+    "products",
+    "orders",
+    "order_items",
+    "fiscal_calendar"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.591,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      9293,
+      671
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 2,
+    "cost_usd": 0.001265
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-105",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT count(*) AS cities_count FROM cities",
+   "attempts": [
+    "SELECT count(*) AS cities_count FROM cities"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "cities",
+    "regions",
+    "customers",
+    "order_items",
+    "managers",
+    "orders"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 2.506,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10148,
+      224
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001127
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  },
+  {
+   "id": "ambiguous_ru-clear-106",
+   "difficulty": "clear",
+   "kind": null,
+   "lang": null,
+   "ambiguity_types": [],
+   "sql": "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id WHERE c.segment = 'b2b' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'",
+   "attempts": [
+    "SELECT sum(o.total_amount) AS revenue FROM orders o JOIN customers c ON c.id = o.customer_id WHERE c.segment = 'b2b' AND o.status <> 'cancelled' AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'"
+   ],
+   "n_attempts": 1,
+   "executed": true,
+   "row_count": 1,
+   "error": null,
+   "clarifications": [],
+   "asked_clarification": false,
+   "linked_tables": [
+    "customers",
+    "categories",
+    "orders",
+    "products",
+    "fiscal_calendar",
+    "order_items"
+   ],
+   "validation_failures": [],
+   "answer": "",
+   "latency_s": 5.187,
+   "usage": {
+    "tokens": {
+     "claude-haiku-5-5": [
+      10088,
+      918
+     ]
+    },
+    "calls": 3,
+    "cached_calls": 1,
+    "cost_usd": 0.001468
+   },
+   "correct": true,
+   "correct_relaxed": true,
+   "first_attempt_correct": true,
+   "schema_recall": 1.0,
+   "schema_full_recall": true
+  }
+ ]
+}

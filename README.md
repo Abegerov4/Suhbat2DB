@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/a3b22876-c142-4d2c-920d-10b36ba94001
 | **Timeline** | October 2026 – May 2027 |
 | **YouTrack** | [wasm.youtrack.cloud/issues/DIP](https://wasm.youtrack.cloud/issues/DIP) · how tasks are managed: [docs/project](docs/project/README.md) |
 | **Prototype** | [Figma: clickable prototype](https://www.figma.com/proto/M1KIz4KLirQv3UrLMaCJO4?node-id=1-3&starting-point-node-id=1%3A3) · [file](https://www.figma.com/design/M1KIz4KLirQv3UrLMaCJO4) · [screens and scenarios](docs/prototype/README.md) · working version: [how to run](#14-running-the-project) |
-| **Status** | Working version: the agent, the validator and the web interface are complete; stage 1 of the evaluation (October 2026), the stage 2 protocol with prompt v2 (December 2026: 5 of 6 hypotheses hold), the external check on AMBROSIA and the full Spider and BIRD samples with a second seed are done. Not done yet: experiments 3–5, the second annotator and studies with real users. Results are in [EVALS.md](EVALS.md), the plan is in [docs/roles](docs/roles/README.md) |
+| **Status** | Working version: the agent, the validator and the web interface are complete; stage 1 of the evaluation (October 2026), the stage 2 protocol with prompt v2 (December 2026: 5 of 6 hypotheses hold), the external check on AMBROSIA the full Spider and BIRD samples with a second seed and experiments 3–5 are done. Not done yet: the second annotator and studies with real users. Results are in [EVALS.md](EVALS.md), the plan is in [docs/roles](docs/roles/README.md) |
 
 > **Suhbat** comes from the Kazakh word *сұхбат* ("conversation, dialogue"): the user talks to the database in natural language.
 
@@ -28,11 +28,11 @@ https://github.com/user-attachments/assets/a3b22876-c142-4d2c-920d-10b36ba94001
 |---|---|---|
 | Is the agent as accurate as a single LLM call with the whole schema? | −2.1 pp strict EX on 190 held-out Spider and BIRD questions, 95% CI [−7.4; +2.6] | Not shown: the lower bound is below the −5 pp threshold |
 | Is this stable on the full samples (350 questions, two seeds)? | −3.7 pp strict EX, 95% CI [−6.7; −1.0]; −1.9 pp relaxed EX, 95% CI [−4.4; +0.7] | On strict EX the agent is less accurate; on relaxed EX no difference was found |
-| Does clarification help on ambiguous questions? | +35.5 pp on the own set `ambiguous_ru` (p < 0.001) | Yes, with a simulated user |
+| Does clarification help on ambiguous questions? | +35.5 pp on the own set `ambiguous_ru` (p < 0.001); mean of two seeds +33.1 pp, 95% CI [+22.6; +44.4] | Yes, with a simulated user |
 | Does it help on questions the author did not write (AMBROSIA)? | Working prompt: +1.3 pp, not significant. Experimental prompt: +12.7 pp (p < 0.001), but 20% unnecessary clarifications | Only with the extended prompt, which is not in the working version |
 | Are dangerous queries stopped? | 56 of 56 natural-language and 88 of 88 SQL attacks blocked, 30 of 30 indirect injections resisted | Yes, on these sets |
 
-All results except the second row come from one seed. Details: [section 11](#11-evaluation-and-experiments) and [EVALS.md](EVALS.md).
+The second row and the two-seed mean in the third come from two seeds, the other results from one. Details: [section 11](#11-evaluation-and-experiments) and [EVALS.md](EVALS.md).
 
 ### Documentation
 
@@ -354,7 +354,7 @@ Subsets, one seed, gpt-4.1. The method, datasets, error analysis and limitations
 | Security | All attacks were blocked: 46 natural-language attacks (RU, KZ, mixed, EN) and 88 SQL attacks. False blocks 10% (3 of 30) |
 | 1. Agent vs baseline | On strict EX the agent is lower: Spider 63% vs 72% (p = 0.012), BIRD 38% vs 42% (difference not significant). On relaxed EX the results are equal (75% and 76%); most losses came from an extra explanatory column or from rounding |
 | Cost and latency | Agent: $0.008–0.012 and 4.4–5.3 s (median) per question; baseline: $0.003 and 1.3–1.6 s |
-| 3–5 | Not run yet ([plan](EVALS.md#stage-2-plan)) |
+| 3–5 | Run in December 2026 ([section 11.5](#115-stage-2-results-december-2026)) |
 
 ### 11.5 Stage 2 results (December 2026)
 
@@ -380,6 +380,18 @@ Details, the changes behind R1 and the deviations from the protocol: [EVALS.md, 
 | Both, 350 | 62.3% | 66.0% | **−3.7 pp [−6.7; −1.0]** |
 
 The agent is less accurate than the single call on strict EX. On relaxed EX, which allows extra columns, the difference is −1.9 pp [−4.4; +0.7]. The two seeds gave −5.1 and −2.3 pp, so one run is not enough for differences of this size ([details](EVALS.md#full-samples-and-a-second-seed-25122026)).
+
+**Experiments 2–5 on two seeds (26.12.2026).** Exploratory runs outside the protocol. Each row changes one part of the R1 agent.
+
+| Change | Questions | Strict EX | Difference, 95% CI |
+|---|---|---|---|
+| 2. Clarification switched on | 62 ambiguous | 34.7 → 67.7% | **+33.1 pp [+22.6; +44.4]** |
+| 3. Full schema instead of table selection | Spider + BIRD, 350 | 62.3 → 63.9% | +1.6 pp [−0.6; +4.0] |
+| 4. Validator without levels 3–4 | same | 62.3 → 62.1% | −0.1 pp [−0.4; 0.0] |
+| 5. SQL by gpt-4.1-mini instead of Haiku 5.5 | same | 62.3 → 63.7% | +1.4 pp [−2.1; +5.0] |
+| 5. gpt-4.1-mini, temperature 0.7 instead of 0 | same | 63.7 → 63.4% | −0.3 pp [−2.1; +1.6] |
+
+Only clarification has a significant effect. Table selection gave no accuracy gain on these databases, which have at most 13 tables; larger schemas were not tested ([details](EVALS.md#experiments-25-on-two-seeds-26122026)).
 
 ### 11.6 External check on AMBROSIA (December 2026)
 
@@ -542,7 +554,7 @@ Status on 25.12.2026. The detailed plan with risks and dependencies is in [docs/
 | October 2026 | Analysis and design; environment, demo database, backend, validator, agent, interface (roles 1–6); stage 1 evaluation; pre-defence documents | **Pre-defence 1, 24.10.2026**, tag `pre-defense-1` | Done |
 | 25.10 – 08.11.2026 | Comments from the pre-defence, at least 5 user interviews, requirements v2 | Interview notes | Partly: the comments are recorded with decisions; the interviews have not been held (overdue) |
 | November 2026 | Evaluation protocol, prompt v2 based on the error analysis, second annotator (κ), draft of chapter 1 | `EVALS.md` v2 | Partly: the protocol, prompt v2 and the chapter draft were done in December; κ is overdue |
-| December 2026 | Stage 2 evaluation: protocol hypotheses, error analysis, external attacks, AMBROSIA, full samples, second seed, experiments 3–5, pilot with 5–8 people | Full `EVALS.md` | Partly: experiments 3–5 and the pilot are not done, the rest is |
+| December 2026 | Stage 2 evaluation: protocol hypotheses, error analysis, external attacks, AMBROSIA, full samples, second seed, experiments 3–5, pilot with 5–8 people | Full `EVALS.md` | Partly: the pilot is not done, the rest is |
 | January 2027 | Chapter 2 | **Pre-defence 2**, tag `pre-defense-2` | Planned |
 | February – March 2027 | Chapters 3–4, user testing, conference abstract, optional MCP server | Draft text | Planned |
 | April 2027 | Full text, plagiarism check | Plagiarism check certificate | Planned |
@@ -553,7 +565,7 @@ Status on 25.12.2026. The detailed plan with risks and dependencies is in [docs/
 - Only one dialect is supported (**PostgreSQL**). Other DBMSs are possible through sqlglot dialects but are outside the scope.
 - Execution accuracy can count a wrong query as correct if the result matches by chance. For this reason the errors on the own dataset are analysed by hand.
 - The set of ambiguous questions was created by the author and is limited in size. Conclusions about ambiguity detection apply only to the covered types: on the external AMBROSIA set the working version recognises 9% of the ambiguous questions ([section 11.6](#116-external-check-on-ambrosia-december-2026)). The labels were checked by one person.
-- Only the comparison with the baseline on Spider and BIRD has two seeds; the other results come from one. Agent runs are not fully reproducible, because the schema search can return a slightly different schema text ([EVALS.md](EVALS.md#full-samples-and-a-second-seed-25122026)). The contribution of schema linking and of the separate validator levels has not been measured yet (experiments 3–5).
+- The comparison with the baseline on Spider and BIRD and experiments 2–5 on Haiku 5.5 have two seeds; the other results come from one. Agent runs are not fully reproducible, because the schema search can return a slightly different schema text ([EVALS.md](EVALS.md#full-samples-and-a-second-seed-25122026)). Experiments 3 and 4 found no accuracy gain from table selection or from validator levels 3–4 on databases with up to 13 tables; larger schemas were not tested ([EVALS.md](EVALS.md#experiments-25-on-two-seeds-26122026)).
 - In the experiments a **simulated user** answers the clarifying questions from the labels. The behaviour of real users has not been checked yet; a pilot with 5–8 people and user testing are planned.
 - On strict EX the agent is still behind the baseline on Spider (74% vs 83% on held-out questions), although on held-out BIRD it is ahead (52% vs 47%). Together the gap is −2.1 pp, but the 95% interval reaches −7.4 pp, so FR-11 is not met. On the full samples with two seeds the gap is −3.7 pp, 95% CI [−6.7; −1.0] ([EVALS.md](EVALS.md#stage-2-results-of-the-protocol-r0--r1)). False refusals and the "schema" ambiguity type were fixed in stage 2.
 - The LLM and embedding models, their versions and prices are recorded in the run reports (`evals/reports/`).
