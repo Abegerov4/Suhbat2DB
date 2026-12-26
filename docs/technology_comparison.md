@@ -59,7 +59,7 @@ REST and SSE were chosen. The browser talks only to Next.js, which keeps the JWT
 | Cost per question | Partly | No, higher | Yes, no API fees, but a GPU is needed | Yes, $0.008–0.012 |
 | Latency | Yes | No, higher | Partly, depends on hardware | Yes, median 4–5 s |
 
-The model is chosen separately for each node, with Anthropic as the fallback provider. A comparison with another model is planned in experiment 5. [ADR-014](../ARCHITECTURE.md#adr-014-llm-models-gpt-41-for-precise-nodes-gpt-41-mini-for-the-rest)
+The model is chosen separately for each node, with Anthropic as the fallback provider. The comparison with Claude Haiku 5.5 was run in December 2026: the accuracy is the same within the error at 8–9 times lower cost, so the working version uses Haiku 5.5 ([experiment 6](../EVALS.md#experiment-6-model-comparison-gpt-41-vs-claude-haiku-55)). [ADR-014](../ARCHITECTURE.md#adr-014-llm-models-gpt-41-for-precise-nodes-gpt-41-mini-for-the-rest)
 
 ## 6. Tracing and observability
 

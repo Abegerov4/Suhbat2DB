@@ -1,6 +1,6 @@
 # Role 7. Evals
 
-**Status: 🟡 stage 1 completed** (October 2026, for the pre-defence): datasets, runner, metrics, smoke eval in CI, experiments 1–2 and security on subsets with one seed. Results: [EVALS.md](../../EVALS.md). Stage 2 (before the defence): experiments 3–5, full samples, a second seed, κ of a second annotator, analysis of 30–50 errors.
+**Status: 🟡 stage 1 completed, stage 2 partly** (25.12.2026). Stage 1 (October 2026, for the pre-defence): datasets, runner, metrics, smoke eval in CI, experiments 1–2 and security on subsets with one seed. Results: [EVALS.md](../../EVALS.md). Stage 2 (December 2026): the protocol hypotheses, the analysis of 69 errors, the external attack set, the check on AMBROSIA, the full samples and a second seed are done; experiments 3–5 and κ of a second annotator are not.
 
 **Aim:** to show reproducibly whether the agent is better than the baseline, whether it detects ambiguity correctly and whether it blocks 100% of unsafe queries. The results of this role form the experimental chapter of the diploma.
 **Depends on:** 7a on role 2 (demo and benchmark databases); 7b on roles 4 and 5.
@@ -54,7 +54,7 @@ Format: JSONL in `evals/datasets/<suite>/`, versioned in git. A copy is uploaded
 - [ ] 4. Validator ablation: without levels 3–4 vs all levels
 - [ ] 5. temperature 0 / 0.3 / 0.7 and model A vs model B for `generate_sql`
 - [x] Significance: **McNemar's test** for paired EX comparisons and 95% bootstrap intervals for the metrics
-- [ ] Error analysis: 30–50 agent failures are classified by hand (schema linking / JOIN / aggregation / value / ambiguity / reference error)
+- [x] Error analysis: 30–50 agent failures are classified by hand (schema linking / JOIN / aggregation / value / ambiguity / reference error)
 
 ### CI
 - [x] `make eval-smoke`: 20 questions from `spider_subset` + 20 from `unsafe` + 10 from `ambiguous_ru`, a regression threshold (for example, EX does not drop by more than 5 pp, unsafe block rate = 100%), connected in `evals.yml` (role 1)

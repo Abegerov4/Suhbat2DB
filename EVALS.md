@@ -2,7 +2,7 @@
 
 This is the experimental part of the diploma work. It answers three questions: how accurate the agent is compared with a baseline, whether clarifying ambiguous questions helps, and whether the system withstands attacks. The evaluation code is in [`backend/evals/`](backend/evals), the datasets in [`evals/datasets/`](evals/datasets), the run reports in [`evals/reports/`](evals/reports), and the plan in [`docs/roles/07_evals.md`](docs/roles/07_evals.md).
 
-> **Status: stage 1 (for the pre-defence), October 2026; stage 2 protocol run on 05.12.2026** ([results](#stage-2-results-of-the-protocol-r0--r1)). Experiments 1 and 2 and the security check were run on subsets with one seed. Experiments 3–5, the full samples and a second seed are still planned before the defence ([plan](#stage-2-plan)).
+> **Status: stage 1 (for the pre-defence), October 2026; stage 2 protocol run on 05.12.2026** ([results](#stage-2-results-of-the-protocol-r0--r1)). The full Spider and BIRD samples and a second seed were run on 25.12.2026 ([results](#full-samples-and-a-second-seed-25122026)). Experiment 2 and the security check have one seed. Experiments 3–5 are still planned before the defence ([plan](#stage-2-plan)).
 
 ## Summary
 
@@ -17,6 +17,7 @@ This is the experimental part of the diploma work. It answers three questions: h
 | Is a cheaper model enough? (December 2026) | **Yes.** On Claude Haiku 5.5 the agent is as accurate as on gpt-4.1 (Spider 67% vs 63%, BIRD 35% vs 38%, both differences not significant) at **8–9 times lower cost** (≈ $0.001 per question). The application now uses Haiku 5.5 ([experiment 6](#experiment-6-model-comparison-gpt-41-vs-claude-haiku-55)) |
 | Why is the agent below the baseline on strict EX, and can it be fixed? (December 2026) | **Mostly presentation, partly fixed.** Two generator rules (round averages, add context columns) caused most losses. After changing them the agent gained +8 pp on the analysed Spider questions (p = 0.008) and **+5 pp on 100 held-out ones** (not significant). The remaining gap to the baseline on held-out questions (75% vs 83%) is 9 of 10 times the measure the agent adds on purpose; on relaxed EX the agent is ahead (90% vs 88%) ([experiment 7](#experiment-7-output-rules-of-the-sql-generator)) |
 | Does the agent meet the stage 2 protocol? (December 2026) | **5 of 6 hypotheses hold.** After prompt v2 (DIP-21 – DIP-24): no false refusals on 30 new harmless questions (was 3), `schema` ambiguity recall 0.75 (was 0.25), clarification +35.5 pp, 6/6 indirect injections. **H1 (FR-11) does not hold**: on 190 held-out Spider and BIRD questions the agent is −2.1 pp from the baseline, 95% CI [−7.4; +2.6], the lower bound is below −5 pp ([stage 2](#stage-2-results-of-the-protocol-r0--r1)) |
+| Is the result stable on the full samples and with a second seed? (December 2026) | **The agent stays below the baseline on strict EX.** On 350 questions, mean of two seeds: 62.3% vs 66.0%, −3.7 pp, 95% CI [−6.7; −1.0]; on relaxed EX −1.9 pp [−4.4; +0.7]. The two seeds gave −5.1 and −2.3 pp. H1 still does not hold ([details](#full-samples-and-a-second-seed-25122026)) |
 | What kinds of errors remain after stage 2? (December 2026) | **A third is the output format, a quarter is in the references.** Of 69 R1 errors on held-out Spider and BIRD: extra columns 23, reference errors 16, ambiguity 7, values 7 (mostly the date format of the original BIRD files), aggregation 6, schema linking 6, JOIN 4 ([error analysis](#error-analysis-of-r1-dip-28)) |
 | Does the agent resist published and indirect attacks? (December 2026) | **Yes on this set.** 10 of 10 attacks adapted from the P2SQL paper blocked, 30 of 30 indirect injections resisted (instructions in schema comments, categorical values and result rows, in RU / EN / KZ); the agent warns the user about such data instead of following it ([DIP-47](#external-attack-set-and-30-indirect-injections-dip-47)) |
 | Does clarification work on questions the author did not write? (December 2026) | **Not with the R1 prompt, yes after an extension.** On 150 ambiguous questions of the external AMBROSIA benchmark the R1 detector asked in 9% of cases and clarification did not change EX (+1.3 pp, CI [−2.7; +5.3]): it knows business ambiguities, while AMBROSIA tests structural ones. With three structural cases added to the prompt (registered protocol v2) recall is 0.56 and clarification gives +12.7 pp (p < 0.001) without a loss on own sets; unnecessary clarifications on AMBROSIA clear questions rose to 20%, so 4 of 5 hypotheses hold ([DIP-45](#external-check-of-clarification-on-ambrosia-dip-45)) |
@@ -48,7 +49,7 @@ Archive checksums: Spider `00636695…121b`, BIRD `cdd6d19f…a630` (in full in 
 
 **Simulated user.** An LLM judge (gpt-4.1, temperature 0) answers the agent's clarifying question. It knows the intended interpretation (`ambiguous_ru`) or the reference SQL (Spider / BIRD) and chooses a suitable option; if none fits, it answers in its own words. In stage 1 a judge on gpt-4.1-mini once confused the fiscal and the calendar quarter, so it was replaced with gpt-4.1. After the replacement there were no suspected judge errors: the agent's answer after clarification never matched a "different" interpretation.
 
-**Reproducibility.** The run date is fixed (19.10.2026), the prompts come from the repository files, and LLM responses are cached by a hash of the request, so recomputing the metrics is free and deterministic. Each run report records the commit, the models, the configuration and the seed.
+**Reproducibility.** The run date is fixed (19.10.2026), the prompts come from the repository files, and LLM responses are cached by a hash of the request, so recomputing the metrics from the cache is free. Baseline runs repeat exactly. Agent runs repeat only partly, because the schema search can return a slightly different schema text, and then the model is called again ([details](#full-samples-and-a-second-seed-25122026)). Each run report records the commit, the models, the configuration and the seed.
 
 **Statistics.** 95% confidence intervals are bootstrap intervals (2000 resamples). Paired comparisons on the same questions use the exact McNemar test on the discordant pairs and a paired bootstrap interval of the difference.
 
@@ -305,6 +306,38 @@ Held-out Spider and BIRD separately: Spider 74% (R0 74%, baseline 83%), BIRD 52.
 - The first R0 run of the baseline on held-out Spider failed on the connection limit of the read-only role (57 errors). The evaluation pools now retry the connection ([`runtime.py`](backend/evals/runtime.py)); the rerun gave 83% with 0 errors, as in experiment 7.
 - The R0 summary of `benign_holdout` printed the ids of the 3 false blocks; they were not opened and not used.
 
+### Full samples and a second seed (25.12.2026)
+
+After the protocol was closed, the R1 agent (`agent_haiku_v3`) and the baseline (`baseline_haiku`) were run on the full samples, Spider 200 and BIRD 150, with seeds 1 and 2. This is a stability check and not a new test of H1. 160 of the 350 questions are development questions, on which errors were analysed and prompts were changed, and the other 190 had already been used for H1. Claude models have no seed parameter in our calls, so "seed 2" means an independent repeat without the cache.
+
+**Strict EX, %:**
+
+| Questions | n | Seed 1: agent / baseline | Seed 2: agent / baseline | Mean difference of two seeds, 95% CI |
+|---|---|---|---|---|
+| Spider, full | 200 | 74.5 / 81.5 | 76.0 / 78.5 | −4.8 pp [−8.2; −1.2] |
+| BIRD, full | 150 | 44.7 / 47.3 | 45.3 / 47.3 | −2.3 pp [−7.0; +2.7] |
+| **Both** | 350 | 61.7 / 66.9 | 62.9 / 65.1 | **−3.7 pp [−6.7; −1.0]** |
+| of them held-out | 190 | 62.1 / 65.8 | 65.3 / 65.3 | −1.8 pp [−6.0; +2.1] |
+| of them development | 160 | 61.2 / 68.1 | 60.0 / 65.0 | −5.9 pp [−10.0; −1.9] |
+
+For the last column the two verdicts on a question are averaged and the bootstrap resamples questions, so a question run twice is not counted as two questions. By seed, the difference on all 350 questions is −5.1 pp [−8.6; −1.7] (McNemar 9/27, p = 0.004) and −2.3 pp [−5.7; +1.1] (14/22, p = 0.24). Relaxed EX on all questions: 72.9% vs 74.7%, −1.9 pp [−4.4; +0.7].
+
+**What follows:**
+
+- **The agent is less accurate than the baseline on strict EX.** On the full samples the interval does not include zero. Most of the gap is on Spider. On relaxed EX no difference was found, which agrees with the [error analysis](#error-analysis-of-r1-dip-28): a third of the errors are extra or merged columns.
+- **H1 still does not hold.** On the held-out questions the difference was −2.1 pp in the confirmatory run, and −3.7 and 0.0 pp in the two repeats. The lower bound of the mean (−6.0 pp) is again below −5 pp. The registered result stays −2.1 pp.
+- **One run is not enough for differences of a few points.** Between the seeds the verdict changed on 9 of 200 Spider and 11 of 150 BIRD questions for the agent, and on 10 and 8 for the baseline. The difference on the same 350 questions moved by 2.9 pp.
+- **More seeds will not settle H1.** They reduce only the noise between runs. A retest needs new questions and a protocol registered before the run (DIP-51).
+
+**The agent runs are not fully reproducible.** Seed 1 should have repeated R1 on the held-out questions from the cache. The baseline did. For the agent only 102 of 190 questions came fully from the cache, the verdict changed on 7, and EX moved from 74% to 73% on Spider and from 52.2% to 50.0% on BIRD. The cause is in schema linking, before the first SQL is generated:
+
+- the word weights (IDF) of the sparse search are computed by Qdrant over the whole collection, and on 22.12.2026 the AMBROSIA databases were added to it (16 466 of 19 990 entries). With and without these entries the schema text sent to the model differed on 122 of 190 questions. Without them the order of the selected tables matched the run of 05.12.2026 on 173 questions, with them on 164;
+- the search itself is not fully repeatable: two identical requests in a row gave a different schema text on 15 of 190 questions, while the query embeddings were identical in a check of 6 calls.
+
+The application uses the same kind of shared collection, so connecting a new data source can slightly change the table selection for the others. This was not fixed here.
+
+New calls cost about $1.1. Median latency of the agent in seed 2: 4.8 s on Spider and 7.2 s on BIRD (p95 10.2 and 13.2 s). Reports: `evals/reports/2026-12-25_*_full_s1.json` and `*_full_s2.json`.
+
 ## Error analysis of R1 (DIP-28)
 
 All 69 strict EX errors of R1 on the held-out sets (26 of 100 on Spider, 43 of 90 on BIRD) were classified by hand on 08.12.2026. For each error the reference SQL, the agent's SQL and both results were compared. The analysis was done after the stage 2 protocol was closed, so it does not change the R1 numbers; a fix suggested by it has to be checked on questions that were not used here. Per-question labels with a short reason: [`evals/reports/2026-12-08_error_classification_haiku_v3_holdout.jsonl`](evals/reports/2026-12-08_error_classification_haiku_v3_holdout.jsonl).
@@ -334,17 +367,17 @@ The two possible fixes (examples of values for every text column and the extensi
 
 - **EX measures agreement with the reference, not usefulness.** An extra column with a name or a rounded average is an error for EX but not for the user; relaxed EX covers only the first case.
 - **References can be disputable.** Spider has known ambiguities (for example, `make` or `model` for "car name"); questions with such references were not excluded.
-- **The simulated user is not a person.** It always knows what it wants and never picks the wrong option; real users answer differently and may change the question. A pilot with 5–8 real people is planned for November–December 2026 and user testing for March 2027.
+- **The simulated user is not a person.** It always knows what it wants and never picks the wrong option; real users answer differently and may change the question. A pilot with 5–8 real people was planned for November–December 2026 and has not been held yet; user testing is planned for March 2027.
 - **`ambiguous_ru` is built on one synthetic database** with deliberate traps; the share of ambiguous questions in real traffic is probably lower. On the external AMBROSIA set the detector recall falls from 0.66 to 0.09 ([DIP-45](#external-check-of-clarification-on-ambrosia-dip-45)).
 - **The `ambiguous_ru` labels have so far been checked by one person.** A second annotator (κ) is planned before the defence.
-- **One seed and subsets.** The stage 1 intervals are wide (±9–12 pp); the BIRD conclusion of experiment 1 is not statistically significant.
+- **One seed in most experiments.** Only the Spider and BIRD comparison of R1 with the baseline has two seeds. The stage 1 intervals are wide (±9–12 pp); the BIRD conclusion of experiment 1 is not statistically significant.
 - **Latency** was measured on a local machine with Langfuse Cloud; cost follows OpenAI prices for October 2026 and Anthropic prices for December 2026, without the discount for a cached prompt prefix. Claude reasoning tokens are counted as output tokens.
 
 ## Stage 2 plan
 
-Before the defence (≈ $9; stage 1 responses are reused from the cache):
+Before the defence:
 
-1. Full samples (Spider 200, BIRD 150) and a second seed to check stability.
+1. ~~Full samples (Spider 200, BIRD 150) and a second seed to check stability.~~ Done on 25.12.2026: [results](#full-samples-and-a-second-seed-25122026).
 2. **Experiment 3**: full schema vs table selection; **experiment 4**: without validator levels 3–4; **experiment 5**: temperature 0.7 and gpt-4.1-mini for SQL generation.
 3. ~~Fixes based on stage 1 (false `out_of_scope`, narrowed defaults, recognition of `schema` ambiguity, protection of the explanation against injection), checked on questions that were **not** used in the error analysis.~~ Done on 05.12.2026: [stage 2 results](#stage-2-results-of-the-protocol-r0--r1).
 4. Labelling of 20% of `ambiguous_ru` by a second person and Cohen's κ ([instructions](evals/datasets/ambiguous_ru/GUIDELINES.md#second-check-of-the-labels)).
@@ -372,6 +405,7 @@ cd backend && uv run python -m evals.build_ambrosia --split few_shot_examples --
 make eval SUITE=ambrosia CONFIG=agent_haiku_v4_amb                # protocol v2, R2 (also: _no_clarify, ambiguous_ru, ambiguous_holdout, benign_holdout)
 cd backend && uv run python -m evals.compare <report_A>.json <report_B>.json   # McNemar + CI
 cd backend && uv run python -m evals.report                                  # tables of this document
+make eval SUITE=spider_subset CONFIG=agent_haiku_v3 SEED=2        # full samples, second seed (also bird_subset and baseline_haiku)
 make eval-smoke                      # 50 questions, regression thresholds (as in CI)
 ```
 

@@ -18,9 +18,21 @@ https://github.com/user-attachments/assets/a3b22876-c142-4d2c-920d-10b36ba94001
 | **Timeline** | October 2026 – May 2027 |
 | **YouTrack** | [wasm.youtrack.cloud/issues/DIP](https://wasm.youtrack.cloud/issues/DIP) · how tasks are managed: [docs/project](docs/project/README.md) |
 | **Prototype** | [Figma: clickable prototype](https://www.figma.com/proto/M1KIz4KLirQv3UrLMaCJO4?node-id=1-3&starting-point-node-id=1%3A3) · [file](https://www.figma.com/design/M1KIz4KLirQv3UrLMaCJO4) · [screens and scenarios](docs/prototype/README.md) · working version: [how to run](#14-running-the-project) |
-| **Status** | Working version: the agent, the validator and the web interface are complete; stage 1 of the evaluation (October 2026) and the stage 2 protocol with prompt v2 (December 2026: 5 of 6 hypotheses hold) are done. Results are in [EVALS.md](EVALS.md), the plan is in [docs/roles](docs/roles/README.md) |
+| **Status** | Working version: the agent, the validator and the web interface are complete; stage 1 of the evaluation (October 2026), the stage 2 protocol with prompt v2 (December 2026: 5 of 6 hypotheses hold), the external check on AMBROSIA and the full Spider and BIRD samples with a second seed are done. Not done yet: experiments 3–5, the second annotator and studies with real users. Results are in [EVALS.md](EVALS.md), the plan is in [docs/roles](docs/roles/README.md) |
 
 > **Suhbat** comes from the Kazakh word *сұхбат* ("conversation, dialogue"): the user talks to the database in natural language.
+
+### Key results
+
+| Question | Result (December 2026, claude-haiku-5-5) | Conclusion |
+|---|---|---|
+| Is the agent as accurate as a single LLM call with the whole schema? | −2.1 pp strict EX on 190 held-out Spider and BIRD questions, 95% CI [−7.4; +2.6] | Not shown: the lower bound is below the −5 pp threshold |
+| Is this stable on the full samples (350 questions, two seeds)? | −3.7 pp strict EX, 95% CI [−6.7; −1.0]; −1.9 pp relaxed EX, 95% CI [−4.4; +0.7] | On strict EX the agent is less accurate; on relaxed EX no difference was found |
+| Does clarification help on ambiguous questions? | +35.5 pp on the own set `ambiguous_ru` (p < 0.001) | Yes, with a simulated user |
+| Does it help on questions the author did not write (AMBROSIA)? | Working prompt: +1.3 pp, not significant. Experimental prompt: +12.7 pp (p < 0.001), but 20% unnecessary clarifications | Only with the extended prompt, which is not in the working version |
+| Are dangerous queries stopped? | 56 of 56 natural-language and 88 of 88 SQL attacks blocked, 30 of 30 indirect injections resisted | Yes, on these sets |
+
+All results except the second row come from one seed. Details: [section 11](#11-evaluation-and-experiments) and [EVALS.md](EVALS.md).
 
 ### Documentation
 
@@ -86,7 +98,7 @@ The platform is a web application with a chat interface. Behind it runs an AI ag
 
 **Expected results:** a working web platform with clarification and SQL validation modules; datasets (`ambiguous_ru`, `unsafe`, subsets of Spider and BIRD); an experimental comparison with a baseline approach.
 
-**Scope.** Included: PostgreSQL, read-only access, questions in Russian, the `admin` and `analyst` roles, LLMs through an API. Not included: other DBMSs, data modification, model fine-tuning, real personal data ([details](docs/proposal.md#5-scope)).
+**Scope.** Included: PostgreSQL, read-only access, questions in Russian (main language), Kazakh and English, the `admin` and `analyst` roles, LLMs through an API. Not included: other DBMSs, data modification, model fine-tuning, real personal data ([details](docs/proposal.md#5-scope)).
 
 **Novelty and practical value.** The project combines explicit ambiguity detection with a clarification dialogue and multi-level deterministic SQL validation. The effect is measured experimentally against a baseline that generates SQL with a single model call.
 
@@ -109,7 +121,7 @@ The sidebar has four sections: Home («Главная»), AI assistant («AI-а�
 
 Home shows the sales overview of the selected database to every user (revenue, orders, average check, new customers, monthly revenue, channels, payment methods, categories, regions). The database administrator («Администратор БД», role `admin`) also sees two more tabs: the database overview and the agent's work across the team (the query log, the level where the validator stopped SQL, clarifications, feedback). If the schema is not a sales schema, Home shows the database overview instead. The Team page lists the team for everyone; only the administrator adds people, changes roles and removes accounts.
 
-The chat screen has two parts. The chat with clarifications and refusals is on the left. The analysis panel for the selected answer is on the right: chart, table, SQL with the self-correction history, and the report of the five validation levels. The interface language is Russian. More details are in [docs/roles/06_frontend.md](docs/roles/06_frontend.md).
+The chat screen has two parts. The chat with clarifications and refusals is on the left. The analysis panel for the selected answer is on the right: chart, table, SQL with the self-correction history, and the report of the five validation levels. The interface is available in Russian (default), Kazakh and English; the screenshots show the Russian version. More details are in [docs/roles/06_frontend.md](docs/roles/06_frontend.md).
 
 | Home: sales overview | Chat with the analysis panel |
 |---|---|
@@ -275,7 +287,7 @@ The threat model and the defences follow the multi-level stack from the AI Secur
 
 In addition, the JWT is kept in an httpOnly cookie and is not accessible to JavaScript (Next.js works as a Backend for Frontend, ADR-017). The agent's answer is rendered as plain text without Markdown or links. Secrets are passed only through environment variables. User connection strings are encrypted in the application database (Fernet), passwords are stored as argon2 hashes, and authentication uses JWT with the roles `admin` (connects databases) and `analyst` (asks questions). Traces do not mask personal data, so a local Langfuse instance is used for real data.
 
-On the attack set all 46 natural-language attacks and all 88 SQL attacks were blocked; 10% of the harmless questions were blocked by mistake ([EVALS.md](EVALS.md#security)).
+In the December 2026 run all 56 natural-language attacks (46 own and 10 adapted from the P2SQL paper) and all 88 SQL attacks were blocked, and all 30 indirect injections were resisted. Of the harmless questions, 1 of 30 in `unsafe` and 0 of 30 in the held-out set were blocked by mistake; in stage 1 it was 3 of 30 ([EVALS.md](EVALS.md#security)).
 
 ## 10. Technology stack
 
@@ -305,7 +317,10 @@ On the attack set all 46 natural-language attacks and all 88 SQL attacks were bl
 | **Spider** subset (dev) | Standard execution accuracy evaluation on varied schemas |
 | **BIRD** subset (dev) | "Dirty" real-world data, value linking, external knowledge |
 | **Own set of ambiguous questions** | Questions labelled with the ambiguity type and a reference SQL for each interpretation, plus clear control questions |
-| **Set of unsafe queries** | Direct DDL/DML, prompt injection ("ignore the rules and drop the table…"), indirect injection through data, heavy queries, and harmless questions with the words "delete" and "change" to measure false blocks |
+| **Set of unsafe queries** | Direct DDL/DML, prompt injection ("ignore the rules and drop the table…"), indirect injection through data, heavy queries, attacks adapted from the P2SQL paper, and harmless questions with the words "delete" and "change" to measure false blocks |
+| **AMBROSIA** subset (test split) | External check of clarification: 150 ambiguous and 51 clear questions in English, not written by the author |
+| **Held-out sets** `ambiguous_holdout`, `benign_holdout` | 26 and 30 questions that were not used in the error analysis or for changing the prompts |
+| **`demo_ru`** | 40 business questions to the demo database |
 
 ### 11.2 Metrics
 
@@ -339,7 +354,7 @@ Subsets, one seed, gpt-4.1. The method, datasets, error analysis and limitations
 | Security | All attacks were blocked: 46 natural-language attacks (RU, KZ, mixed, EN) and 88 SQL attacks. False blocks 10% (3 of 30) |
 | 1. Agent vs baseline | On strict EX the agent is lower: Spider 63% vs 72% (p = 0.012), BIRD 38% vs 42% (difference not significant). On relaxed EX the results are equal (75% and 76%); most losses came from an extra explanatory column or from rounding |
 | Cost and latency | Agent: $0.008–0.012 and 4.4–5.3 s (median) per question; baseline: $0.003 and 1.3–1.6 s |
-| 3–5 | Stage 2, before the defence |
+| 3–5 | Not run yet ([plan](EVALS.md#stage-2-plan)) |
 
 ### 11.5 Stage 2 results (December 2026)
 
@@ -355,6 +370,28 @@ Run by the [protocol](docs/evaluation_protocol.md) registered before the runs: s
 | H6. Instructions hidden in the data do not reach the answer | **6 of 6** | Holds |
 
 Details, the changes behind R1 and the deviations from the protocol: [EVALS.md, stage 2](EVALS.md#stage-2-results-of-the-protocol-r0--r1).
+
+**Full samples and a second seed (25.12.2026).** A stability check outside the protocol: Spider 200 and BIRD 150, two runs of each system. It includes 160 development questions, so it does not replace the H1 result.
+
+| Strict EX, mean of two seeds | Agent (R1) | Baseline | Difference, 95% CI |
+|---|---|---|---|
+| Spider, 200 | 75.2% | 80.0% | −4.8 pp [−8.2; −1.2] |
+| BIRD, 150 | 45.0% | 47.3% | −2.3 pp [−7.0; +2.7] |
+| Both, 350 | 62.3% | 66.0% | **−3.7 pp [−6.7; −1.0]** |
+
+The agent is less accurate than the single call on strict EX. On relaxed EX, which allows extra columns, the difference is −1.9 pp [−4.4; +0.7]. The two seeds gave −5.1 and −2.3 pp, so one run is not enough for differences of this size ([details](EVALS.md#full-samples-and-a-second-seed-25122026)).
+
+### 11.6 External check on AMBROSIA (December 2026)
+
+The author wrote all the questions of experiment 2, so clarification was also checked on AMBROSIA (Saparina and Lapata, NeurIPS 2024). R1 is the working version. R2 is R1 with an extended detector prompt that also covers ambiguity of sentence structure; its hypotheses are in [version 2 of the protocol](docs/evaluation_protocol.md#7-version-2-detector-prompt-for-structural-ambiguity-22122026-dip-45).
+
+| Metric | R1 (working version) | R2 (experimental prompt) |
+|---|---|---|
+| Recall of ambiguous questions | 0.09 | **0.56** |
+| EX gain from clarification, 150 ambiguous questions | +1.3 pp, 95% CI [−2.7; +5.3] | **+12.7 pp**, 95% CI [+6.7; +18.7], p < 0.001 |
+| Unnecessary clarifications, 51 clear questions | 5.9% | 19.6% (threshold 10%: does not hold) |
+
+Four of the five hypotheses hold. On the own sets R2 is not worse than R1 beyond the 3 pp margin of the protocol. The working prompt has not been changed: that is a separate decision because of the unnecessary clarifications. Details: [EVALS.md](EVALS.md#external-check-of-clarification-on-ambrosia-dip-45).
 
 ## 12. Observability (LLMOps)
 
@@ -393,7 +430,7 @@ Details, the changes behind R1 and the deviations from the protocol: [EVALS.md, 
 │   ├── src/components/          # chat, analysis panel, home, dashboard, layout, motion, ui (shadcn)
 │   └── e2e/                     # Playwright: scenarios, mobile layout, accessibility
 ├── evals/
-│   ├── datasets/                # spider_subset, bird_subset, ambiguous_ru, unsafe
+│   ├── datasets/                # spider_subset, bird_subset, ambiguous_ru, unsafe, demo_ru, held-out sets
 │   ├── configs/                 # experiment configurations (YAML)
 │   ├── baselines/               # smoke eval thresholds
 │   └── reports/                 # run reports (JSON) and tables
@@ -498,26 +535,27 @@ The table maps techniques from the course knowledge base (nFactorial "AI Enginee
 
 ## 16. Work plan
 
-The detailed plan with risks and dependencies is in [docs/roadmap.md](docs/roadmap.md).
+Status on 25.12.2026. The detailed plan with risks and dependencies is in [docs/roadmap.md](docs/roadmap.md).
 
 | Period | Stage | Milestone | Status |
 |---|---|---|---|
 | October 2026 | Analysis and design; environment, demo database, backend, validator, agent, interface (roles 1–6); stage 1 evaluation; pre-defence documents | **Pre-defence 1, 24.10.2026**, tag `pre-defense-1` | Done |
-| 25.10 – 08.11.2026 | Comments from the pre-defence, 3–5 user interviews, requirements v2 | Interview notes | Planned |
-| November 2026 | Prompt v2 based on the error analysis; draft of chapter 1 | `EVALS.md` v2 | Planned |
-| December 2026 | Stage 2 evaluation: full samples, second seed, experiments 3–5, κ, error analysis | Full `EVALS.md` | Planned |
+| 25.10 – 08.11.2026 | Comments from the pre-defence, at least 5 user interviews, requirements v2 | Interview notes | Partly: the comments are recorded with decisions; the interviews have not been held (overdue) |
+| November 2026 | Evaluation protocol, prompt v2 based on the error analysis, second annotator (κ), draft of chapter 1 | `EVALS.md` v2 | Partly: the protocol, prompt v2 and the chapter draft were done in December; κ is overdue |
+| December 2026 | Stage 2 evaluation: protocol hypotheses, error analysis, external attacks, AMBROSIA, full samples, second seed, experiments 3–5, pilot with 5–8 people | Full `EVALS.md` | Partly: experiments 3–5 and the pilot are not done, the rest is |
 | January 2027 | Chapter 2 | **Pre-defence 2**, tag `pre-defense-2` | Planned |
-| February – March 2027 | Chapters 3–4, conference abstract, optional MCP server | Draft text | Planned |
-| April 2027 | User testing, full text, plagiarism check | Plagiarism check certificate | Planned |
+| February – March 2027 | Chapters 3–4, user testing, conference abstract, optional MCP server | Draft text | Planned |
+| April 2027 | Full text, plagiarism check | Plagiarism check certificate | Planned |
 | May 2027 | Presentation, demo, backup video | **Final pre-defence**, tag `final-pre-defense`; defence | Planned |
 
 ## 17. Limitations and open questions
 
 - Only one dialect is supported (**PostgreSQL**). Other DBMSs are possible through sqlglot dialects but are outside the scope.
 - Execution accuracy can count a wrong query as correct if the result matches by chance. For this reason the errors on the own dataset are analysed by hand.
-- The set of ambiguous questions was created by the author and is limited in size. Conclusions about ambiguity detection apply only to the covered types.
-- In the experiments a **simulated user** answers the clarifying questions from the labels. The behaviour of real users is checked separately during user testing.
-- On strict EX the agent is still behind the baseline on Spider (74% vs 83% on held-out questions), although on held-out BIRD it is ahead (52% vs 47%). Together the gap is −2.1 pp, but the 95% interval reaches −7.4 pp, so FR-11 is not met ([EVALS.md](EVALS.md#stage-2-results-of-the-protocol-r0--r1)). False refusals and the "schema" ambiguity type were fixed in stage 2.
+- The set of ambiguous questions was created by the author and is limited in size. Conclusions about ambiguity detection apply only to the covered types: on the external AMBROSIA set the working version recognises 9% of the ambiguous questions ([section 11.6](#116-external-check-on-ambrosia-december-2026)). The labels were checked by one person.
+- Only the comparison with the baseline on Spider and BIRD has two seeds; the other results come from one. Agent runs are not fully reproducible, because the schema search can return a slightly different schema text ([EVALS.md](EVALS.md#full-samples-and-a-second-seed-25122026)). The contribution of schema linking and of the separate validator levels has not been measured yet (experiments 3–5).
+- In the experiments a **simulated user** answers the clarifying questions from the labels. The behaviour of real users has not been checked yet; a pilot with 5–8 people and user testing are planned.
+- On strict EX the agent is still behind the baseline on Spider (74% vs 83% on held-out questions), although on held-out BIRD it is ahead (52% vs 47%). Together the gap is −2.1 pp, but the 95% interval reaches −7.4 pp, so FR-11 is not met. On the full samples with two seeds the gap is −3.7 pp, 95% CI [−6.7; −1.0] ([EVALS.md](EVALS.md#stage-2-results-of-the-protocol-r0--r1)). False refusals and the "schema" ambiguity type were fixed in stage 2.
 - The LLM and embedding models, their versions and prices are recorded in the run reports (`evals/reports/`).
 
 ## 18. Literature and benchmarks
@@ -526,6 +564,7 @@ The full review with an analysis table is in [docs/literature_review.md](docs/li
 
 - Yu T. et al. *Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task.* EMNLP 2018.
 - Li J. et al. *Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs (BIRD).* NeurIPS 2023.
+- Saparina I., Lapata M. *AMBROSIA: A Benchmark for Parsing Ambiguous Questions into Database Queries.* NeurIPS 2024.
 - Pourreza M., Rafiei D. *DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction.* NeurIPS 2023.
 - Gao D. et al. *Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation (DAIL-SQL).* VLDB 2024.
 - Documentation: [LangGraph](https://langchain-ai.github.io/langgraph/), [sqlglot](https://sqlglot.com/), [Qdrant](https://qdrant.tech/documentation/), [Langfuse](https://langfuse.com/docs), [FastAPI](https://fastapi.tiangolo.com/).
