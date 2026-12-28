@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Manrope } from "next/font/google";
+import { JetBrains_Mono, Manrope, Onest } from "next/font/google";
 
 import { Providers } from "@/components/providers";
 
@@ -8,6 +8,14 @@ import "./globals.css";
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin", "cyrillic"],
+});
+
+// В Manrope нет ә, ғ, қ, ң, ұ: браузер подставлял Arial посреди слова.
+// Для казахского интерфейса — похожий Onest (globals.css), остальным он не загружается.
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -25,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="ru"
       suppressHydrationWarning // next-themes ставит класс темы до гидрации
-      className={`${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${onest.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         <Providers>{children}</Providers>

@@ -59,6 +59,11 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* казахский интерфейс: в Manrope нет ә, ғ, қ, ң, ұ */
+html[lang="kk"] {
+  --font-manrope: var(--font-onest);
+}
+
 /* анимации OrbitingCircles и Ripple (components/ui). inline обязателен: значение
    подставляется в утилиту, и var(--duration) берётся с элемента, а не с :root */
 @theme inline {
