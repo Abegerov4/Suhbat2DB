@@ -569,5 +569,14 @@
     "minLength": "At least 8 characters",
     "hide": "Hide characters",
     "show": "Show characters"
+  },
+  "statusPage": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The link may be outdated, or the address may have a mistake.",
+    "crashTitle": "Something went wrong",
+    "crashText": "The page could not be displayed. Try again or go back to the home page.",
+    "home": "Go to home page",
+    "retry": "Try again",
+    "code": "Error code: {code}"
   }
 }
