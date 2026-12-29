@@ -152,6 +152,54 @@ class FeedbackCreate(BaseModel):
     comment: str | None = Field(default=None, max_length=2000)
 
 
+# --- Пилотное исследование -----------------------------------------------------------------
+
+
+class StudyTaskCreate(BaseModel):
+    datasource_id: uuid.UUID
+    # только код: имя или email участника сюда не вписать (NFR-17)
+    participant_code: str = Field(pattern=r"^P[0-9]{2}$", examples=["P01"])
+    task_code: str = Field(pattern=r"^T[1-9][0-9]?$", examples=["T1"])
+    task_text: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
+    ]
+    condition: Literal["A", "B"] = Field(description="A — с уточнениями, B — без них")
+
+
+class StudyTaskUpdate(BaseModel):
+    success: bool | None
+
+
+class StudyTaskView(BaseModel):
+    """Задание глазами участника: условие A/B не раскрывается."""
+
+    session_id: uuid.UUID
+    participant_code: str
+    task_code: str
+    task_text: str
+    started_at: datetime | None
+    finished_at: datetime | None
+    # следующее незаконченное задание этого участника
+    next_session_id: uuid.UUID | None = None
+
+
+class StudyTaskOut(BaseModel):
+    """Задание в таблице ведущего и строка выгрузки."""
+
+    id: uuid.UUID
+    session_id: uuid.UUID
+    participant_code: str
+    task_code: str
+    task_text: str
+    condition: Literal["A", "B"]
+    success: bool | None
+    turns: int = Field(description="Сообщения участника: вопросы и ответы на уточнения")
+    clarifications: int = Field(description="Уточняющие вопросы агента")
+    time_seconds: int | None = Field(description="От «Начать» до «Готово»")
+    started_at: datetime | None
+    finished_at: datetime | None
+
+
 # --- Stats ---------------------------------------------------------------------------------
 
 

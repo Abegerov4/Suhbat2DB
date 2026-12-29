@@ -8,7 +8,15 @@ from sqlalchemy import exists, or_, select, update
 from app.agent.runner import RunContext
 from app.api.deps import CurrentUser, DbSession, Runner
 from app.core.errors import AppError, not_found
-from app.models import ChatSession, Datasource, DatasourceStatus, Message, MessageRole, User
+from app.models import (
+    ChatSession,
+    Datasource,
+    DatasourceStatus,
+    Message,
+    MessageRole,
+    StudyTask,
+    User,
+)
 from app.schemas.agent import ChartSpec, ClarificationRequest, ErrorEvent, QueryResult
 from app.schemas.api import (
     ClarifyRequest,
@@ -24,6 +32,9 @@ from app.services.chat import acquire_session, is_busy, stop_and_wait, stop_turn
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
 DEFAULT_TITLE = "Новый диалог"
+# Сессии исследования живут на странице «Исследование»: в истории диалогов участник
+# увидел бы условие, а ведущий мог бы случайно удалить результат
+NOT_STUDY = ~exists().where(StudyTask.session_id == ChatSession.id)
 CLARIFICATION_PREFIX = "Уточнение: "  # ответ на уточнение — не новый вопрос (учёт в /stats)
 
 SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
@@ -65,7 +76,7 @@ def to_message_out(m: Message) -> MessageOut:
 async def list_sessions(db: DbSession, user: CurrentUser) -> list[SessionOut]:
     rows = await db.scalars(
         select(ChatSession)
-        .where(ChatSession.user_id == user.id)
+        .where(ChatSession.user_id == user.id, NOT_STUDY)
         .order_by(ChatSession.pinned.desc(), ChatSession.updated_at.desc())
     )
     return [SessionOut.model_validate(s) for s in rows]
@@ -117,6 +128,7 @@ async def search_sessions(
             select(ChatSession)
             .where(
                 ChatSession.user_id == user.id,
+                NOT_STUDY,
                 or_(ChatSession.title.ilike(pattern), exists(in_messages)),
             )
             .order_by(ChatSession.pinned.desc(), ChatSession.updated_at.desc())
@@ -221,6 +233,7 @@ async def send_message(
             "datasource_not_ready",
             "Источник данных ещё индексируется или недоступен",
         )
+    await ensure_study_open(db, session_id)
     if await pending_clarification(db, session_id) is not None:
         raise AppError(
             status.HTTP_409_CONFLICT,
@@ -246,6 +259,20 @@ async def send_message(
     )
 
 
+async def ensure_study_open(db: DbSession, session_id: uuid.UUID) -> None:
+    """В задании исследования сообщения идут только между «Начать» и «Готово».
+
+    Иначе число ходов в выгрузке не соответствовало бы измеренному времени.
+    """
+    task = await db.scalar(select(StudyTask).where(StudyTask.session_id == session_id))
+    if task is not None and (task.started_at is None or task.finished_at is not None):
+        raise AppError(
+            status.HTTP_409_CONFLICT,
+            "study_task_closed",
+            "Задание ещё не начато или уже завершено",
+        )
+
+
 async def pending_clarification(
     db: DbSession, session_id: uuid.UUID
 ) -> ClarificationRequest | None:
@@ -266,6 +293,7 @@ async def clarify(
     session_id: uuid.UUID, body: ClarifyRequest, db: DbSession, user: CurrentUser, runner: Runner
 ) -> EventSourceResponse:
     session = await own_session(db, session_id, user)
+    await ensure_study_open(db, session_id)
     clarification = await pending_clarification(db, session_id)
     if clarification is None:
         raise AppError(

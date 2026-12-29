@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   CircleHelp,
   Database,
+  FlaskConical,
   House,
   Languages,
   LogOut,
@@ -69,9 +70,10 @@ import { SessionItem } from "./session-item";
 
 const SECTIONS: {
   href: string;
-  label: "home" | "assistant" | "datasources" | "team";
+  label: "home" | "assistant" | "datasources" | "team" | "study";
   icon: LucideIcon;
   match: (p: string) => boolean;
+  adminOnly?: boolean;
 }[] = [
   { href: "/", label: "home", icon: House, match: (p) => p === "/" },
   {
@@ -91,6 +93,13 @@ const SECTIONS: {
     label: "team",
     icon: Users,
     match: (p) => p.startsWith("/team"),
+  },
+  {
+    href: "/study",
+    label: "study",
+    icon: FlaskConical,
+    match: (p) => p.startsWith("/study"),
+    adminOnly: true,
   },
 ];
 
@@ -488,7 +497,8 @@ function Sections({
   onNavigate?: () => void;
 }) {
   const t = useTranslations("nav");
-  return SECTIONS.map((s) => {
+  const isAdmin = useMe().data?.role === "admin";
+  return SECTIONS.filter((s) => !s.adminOnly || isAdmin).map((s) => {
     const active = pathname !== null && s.match(pathname);
     const label = t(s.label);
     return (

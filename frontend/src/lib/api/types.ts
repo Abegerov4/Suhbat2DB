@@ -23,6 +23,9 @@ export type Ambiguity = Schemas["Ambiguity"];
 export type QueryResult = Schemas["QueryResult"];
 export type AgentError = Schemas["ErrorEvent"];
 export type Stats = Schemas["StatsOut"];
+export type StudyTask = Schemas["StudyTaskOut"];
+export type StudyTaskCreate = Schemas["StudyTaskCreate"];
+export type StudyTaskView = Schemas["StudyTaskView"];
 export type DailyActivity = Schemas["DailyActivity"];
 
 export type Message = Omit<Schemas["MessageOut"], "validation_report"> & {

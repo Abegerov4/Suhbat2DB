@@ -28,9 +28,9 @@ The browser does not call the API directly but goes through Next.js (Backend for
 | GET | `/datasources/{id}/insights?days=90` | any | — | `Insights`: sales overview for the last `days` (7–365) before the latest order and the same period before it; `supported: false` if the schema is not a sales schema |
 | POST | `/datasources/{id}/reindex` | admin | — | `202` + `Datasource` |
 | DELETE | `/datasources/{id}` | admin | — | `204` |
-| GET | `/sessions` | any | — | `[Session]`, pinned first, then the newest |
-| GET | `/sessions/search?q=` | any | `q` 2–200 characters | `[{session: Session, snippet: string \| null}]`, at most 20; own dialogues whose title or message text (questions and agent answers) contains `q`, case-insensitive; `snippet` is the matching message fragment, `null` if the title matched |
-| POST | `/sessions` | any | `{datasource_id, title?}` | `Session` |
+| GET | `/sessions` | any | — | `[Session]`, pinned first, then the newest; pilot study sessions are not listed |
+| GET | `/sessions/search?q=` | any | `q` 2–200 characters | `[{session: Session, snippet: string \| null}]`, at most 20; own dialogues (without pilot study sessions) whose title or message text (questions and agent answers) contains `q`, case-insensitive; `snippet` is the matching message fragment, `null` if the title matched |
+| POST | `/sessions` | any | `{datasource_id, title?, clarify_enabled?}` (default `true`; `false`: the agent answers without clarifying questions) | `Session` |
 | PATCH | `/sessions/{id}` | owner | `{title?, pinned?}` (title 1–200 characters after trimming) | `Session`; the date of the dialogue does not change |
 | DELETE | `/sessions/{id}` | owner | — | `204`; a running turn is stopped first; messages and feedback are deleted, the SQL log keeps its rows without the session |
 | GET | `/sessions/{id}/messages` | owner | — | `[Message]` |
@@ -39,6 +39,14 @@ The browser does not call the API directly but goes through Next.js (Backend for
 | POST | `/sessions/{id}/stop` | owner | — | `204`; the running turn is cancelled, and the stream ends with `error` (`cancelled`) and `done` |
 | POST | `/messages/{id}/feedback` | owner | `{score: 1 \| -1, comment?}` | `204` |
 | GET | `/stats?days=14&tz=Asia/Almaty&scope=own` | any | — | `Stats` (`scope=own`: own dialogues; `scope=team`: the whole team, admin only; `days` 1–90, `tz` is an IANA zone) |
+| GET | `/study/tasks` | admin | — | `[StudyTask]`: pilot study tasks by participant, in the order of creation |
+| POST | `/study/tasks` | admin | `{datasource_id, participant_code, task_code, task_text, condition}` (codes `P01`, `T1`; text 1–1000 characters) | `201` + `StudyTask`; creates a session with this condition |
+| PATCH | `/study/tasks/{id}` | admin | `{success: boolean \| null}` | `StudyTask` |
+| DELETE | `/study/tasks/{id}` | admin | — | `204`; the session is deleted too |
+| GET | `/study/export` | admin | — | `text/csv`: `participant_code, task_code, condition, success, turns, clarifications, time_seconds`; no names or emails |
+| GET | `/study/sessions/{session_id}` | owner | — | `StudyTaskView`: the participant screen, the condition is not returned |
+| POST | `/study/sessions/{session_id}/start` | owner | — | `StudyTaskView`; starts the timer, a repeated call does not reset it |
+| POST | `/study/sessions/{session_id}/finish` | owner | — | `StudyTaskView`; stops the timer, a repeated call keeps the first time |
 
 ```ts
 type User = { id: string; email: string; role: "admin" | "analyst"; full_name?: string; position?: string };
@@ -52,7 +60,7 @@ type Insights = {
   monthly: Share[]; top_products: Share[]; categories: Share[]; regions: Share[]; channels: Share[]; payments: Share[];
 };
 type Datasource = { id: string; name: string; dialect: "postgres"; status: "indexing" | "ready" | "error"; error?: string; indexed_at?: string; tables_count?: number };
-type Session = { id: string; datasource_id: string; title: string; pinned: boolean; created_at: string };
+type Session = { id: string; datasource_id: string; title: string; pinned: boolean; clarify_enabled: boolean; created_at: string };
 type Message = {
   id: string; role: "user" | "assistant"; content: string; created_at: string;
   sql?: string; validation_report?: ValidationReport; result?: QueryResult;
@@ -67,6 +75,17 @@ type Stats = {
   feedback_up: number; feedback_down: number;
   activity: { date: string; questions: number; answered: number; clarifications: number; refused: number }[];
 };
+type StudyTask = {
+  id: string; session_id: string; participant_code: string; task_code: string; task_text: string;
+  condition: "A" | "B";  // A: with clarification, B: without
+  success: boolean | null; turns: number; clarifications: number; time_seconds: number | null;
+  started_at: string | null; finished_at: string | null;
+};
+type StudyTaskView = {
+  session_id: string; participant_code: string; task_code: string; task_text: string;
+  started_at: string | null; finished_at: string | null;
+  next_session_id: string | null;  // the next unfinished task of the same participant
+};
 type ClarificationAnswer = { ambiguity_id: string; option_id?: string; free_text?: string };
 ```
 
@@ -80,7 +99,7 @@ Errors are returned as `{error: {code: string, message: string}}` with HTTP code
 | `own_access` | 400 | An administrator changes the role of, or deletes, their own account |
 | `not_found` | 404 | `/users/{id}`: no such user |
 | `email_taken` | 409 | The email is already registered |
-| `datasource_not_found`, `session_not_found`, `message_not_found` | 404 | The object does not exist or belongs to another user |
+| `datasource_not_found`, `session_not_found`, `message_not_found`, `study_task_not_found` | 404 | The object does not exist or belongs to another user |
 | `unsupported_datasource` | 422 | The URL is not `postgresql://` |
 | `datasource_unreachable` | 422 | Connection failed |
 | `datasource_not_readonly` | 422 | The role has write privileges; `message` lists the violations |
@@ -92,6 +111,8 @@ Errors are returned as `{error: {code: string, message: string}}` with HTTP code
 | `clarification_pending` | 409 | A new question before the clarification is answered |
 | `no_pending_clarification` | 409 | `/clarify` without a pending clarification |
 | `invalid_clarification` | 422 | Unknown ambiguity or option, and no `free_text` |
+| `study_task_exists` | 409 | The participant already has a task with this code |
+| `study_task_closed` | 409 | A message, a clarification answer or `finish` before the task is started; a message or a clarification answer after it is finished |
 | `validation_error` | 422 | The request body failed validation |
 | `internal_error` | 500 | Unexpected error |
 

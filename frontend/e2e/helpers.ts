@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 /** Новый аналитик на каждый тест: тесты не зависят друг от друга и от пароля admin. */
@@ -36,4 +37,26 @@ export async function startChat(page: Page, question: string) {
   await field.fill(question);
   await field.press("Enter");
   await expect(page).toHaveURL(/\/chat\/[0-9a-f-]{36}$/);
+}
+
+/** Нарушения WCAG 2.1 AA уровня serious/critical (тот же движок axe, что у Lighthouse). */
+export async function violations(page: Page) {
+  // контраст замеряется после появления: полупрозрачный текст посреди fade — ложная тревога
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        (a) =>
+          a.playState !== "running" ||
+          a.effect?.getTiming().iterations === Infinity,
+      ),
+  );
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  return violations
+    .filter((v) => v.impact === "serious" || v.impact === "critical")
+    .map(
+      (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+    );
 }
