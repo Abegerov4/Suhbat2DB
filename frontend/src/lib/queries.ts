@@ -16,6 +16,9 @@ import type {
   Session,
   SessionSearchHit,
   Stats,
+  StudyTask,
+  StudyTaskCreate,
+  StudyTaskView,
   TeamMember,
   User,
 } from "./api/types";
@@ -28,6 +31,8 @@ export const keys = {
   messages: (id: string) => ["sessions", id, "messages"] as const,
   stats: ["stats"] as const,
   team: ["team"] as const,
+  study: ["study"] as const,
+  studySession: (id: string) => ["study", "session", id] as const,
 };
 
 export const useMe = () =>
@@ -267,6 +272,60 @@ export function useFeedback() {
       score: 1 | -1;
       comment?: string;
     }) => post<void>(`/messages/${messageId}/feedback`, { score, comment }),
+  });
+}
+
+/** Задания пилотного исследования; API отвечает только администратору БД. */
+export const useStudyTasks = (enabled: boolean) =>
+  useQuery({
+    queryKey: [...keys.study, "tasks"],
+    queryFn: () => api<StudyTask[]>("/study/tasks"),
+    enabled,
+    retry: false,
+  });
+
+function useStudyMutation<T>(fn: (input: T) => Promise<unknown>) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.study }),
+  });
+}
+
+export const useCreateStudyTask = () =>
+  useStudyMutation((body: StudyTaskCreate) =>
+    post<StudyTask>("/study/tasks", body),
+  );
+
+export const useMarkStudyTask = () =>
+  useStudyMutation(({ id, success }: { id: string; success: boolean | null }) =>
+    api<StudyTask>(`/study/tasks/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ success }),
+    }),
+  );
+
+export const useDeleteStudyTask = () =>
+  useStudyMutation((id: string) =>
+    api<void>(`/study/tasks/${id}`, { method: "DELETE" }),
+  );
+
+/** Задание глазами участника: условия A/B в ответе нет. */
+export const useStudySession = (sessionId: string) =>
+  useQuery({
+    queryKey: keys.studySession(sessionId),
+    queryFn: () => api<StudyTaskView>(`/study/sessions/${sessionId}`),
+  });
+
+export function useStudyStep(sessionId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (step: "start" | "finish") =>
+      post<StudyTaskView>(`/study/sessions/${sessionId}/${step}`),
+    onSuccess: (view) => {
+      client.setQueryData(keys.studySession(sessionId), view);
+      client.invalidateQueries({ queryKey: [...keys.study, "tasks"] });
+    },
   });
 }
 

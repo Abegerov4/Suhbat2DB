@@ -120,6 +120,32 @@ class ChatSession(UUIDPk, CreatedAt, Base):
     __table_args__ = (Index("ix_chat_sessions_user_id_updated_at", "user_id", "updated_at"),)
 
 
+class StudyTask(UUIDPk, CreatedAt, Base):
+    """Задание участника пилотного исследования (DIP-53): одна сессия — одно задание.
+
+    Персональных данных здесь нет, только код участника (NFR-17). Условие A/B не
+    дублируется: это chat_sessions.clarify_enabled.
+    """
+
+    __tablename__ = "study_tasks"
+
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("chat_sessions.id", ondelete="CASCADE"), unique=True
+    )
+    participant_code: Mapped[str] = mapped_column(String(3))  # P01…P99
+    task_code: Mapped[str] = mapped_column(String(3))  # T1…T99
+    task_text: Mapped[str] = mapped_column(Text)  # что читает участник
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    success: Mapped[bool | None]  # отметка ведущего; None — ещё не проверено
+
+    __table_args__ = (
+        UniqueConstraint("participant_code", "task_code"),
+        CheckConstraint("participant_code ~ '^P[0-9]{2}$'", name="participant_code"),
+        CheckConstraint("task_code ~ '^T[1-9][0-9]?$'", name="task_code"),
+    )
+
+
 class Message(UUIDPk, CreatedAt, Base):
     __tablename__ = "messages"
 

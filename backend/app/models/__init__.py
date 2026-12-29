@@ -8,6 +8,7 @@ from app.models.entities import (
     MessageRole,
     QueryLog,
     QueryStatus,
+    StudyTask,
     User,
     UserRole,
 )
@@ -22,6 +23,7 @@ __all__ = [
     "MessageRole",
     "QueryLog",
     "QueryStatus",
+    "StudyTask",
     "User",
     "UserRole",
 ]

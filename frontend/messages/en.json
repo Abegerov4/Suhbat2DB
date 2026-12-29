@@ -39,7 +39,8 @@
       "yesterday": "Yesterday",
       "week": "Last 7 days",
       "earlier": "Earlier"
-    }
+    },
+    "study": "Study"
   },
   "composer": {
     "placeholder": "How can I help?",
@@ -144,7 +145,8 @@
     "noClarify": "No clarification",
     "analysisPanel": "Analysis panel",
     "analysisTitle": "Answer analysis",
-    "analysisDescription": "Chart, table, SQL and validation"
+    "analysisDescription": "Chart, table, SQL and validation",
+    "emptyStudy": "Ask the question in your own words."
   },
   "agent": {
     "thinking": "Thinking",
@@ -578,5 +580,77 @@
     "home": "Go to home page",
     "retry": "Try again",
     "code": "Error code: {code}"
+  },
+  "study": {
+    "title": "Study",
+    "description": "Pilot tasks: participants solve them with and without clarification, results are exported to CSV",
+    "add": "New task",
+    "export": "Download CSV",
+    "adminOnly": "This section is available to the database administrator",
+    "loadFailed": "Could not load the tasks",
+    "empty": "No tasks yet",
+    "emptyText": "Create a task with a participant code and open it on the participant screen.",
+    "tasks": "Tasks",
+    "columns": {
+      "participant": "Participant",
+      "task": "Task",
+      "condition": "Condition",
+      "state": "State",
+      "turns": "Messages",
+      "time": "Time",
+      "success": "Solved",
+      "actions": "Actions"
+    },
+    "conditions": {
+      "A": "A · with clarification",
+      "B": "B · without clarification"
+    },
+    "states": {
+      "new": "Not started",
+      "running": "In progress",
+      "done": "Finished"
+    },
+    "open": "Open participant screen",
+    "review": "View answers",
+    "remove": "Delete",
+    "actionsFor": "Actions: {name}",
+    "successFor": "Solved: {name}",
+    "success": {
+      "unset": "Not marked",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "seconds": "{value} s",
+    "minutes": "{min} min {sec} s",
+    "form": {
+      "title": "New task",
+      "description": "Enter the participant code only. Do not enter a name or email.",
+      "participant": "Participant code",
+      "participantHint": "P and two digits, for example P01",
+      "task": "Task number",
+      "taskHint": "T and a number, for example T1",
+      "condition": "Condition",
+      "text": "Task text for the participant",
+      "textPlaceholder": "For example: find the sales for the last quarter",
+      "datasource": "Database",
+      "noDatasource": "No database is ready",
+      "create": "Create",
+      "cancel": "Cancel",
+      "created": "Task created"
+    },
+    "removeTitle": "Delete {name}?",
+    "removeText": "The dialogue and the result of this task will be deleted. This cannot be undone.",
+    "removed": "Task deleted",
+    "participantView": {
+      "heading": "Task {task}",
+      "code": "Participant {code}",
+      "intro": "Read the task and press Start. When you have the answer, press Done.",
+      "start": "Start",
+      "finish": "Done",
+      "finished": "Task finished",
+      "next": "Next task",
+      "allDone": "This was the last task. Thank you!",
+      "notFound": "Task not found"
+    }
   }
 }

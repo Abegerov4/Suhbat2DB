@@ -102,7 +102,17 @@ function buildRows(
   return rows;
 }
 
-export function ChatView({ sessionId }: { sessionId: string }) {
+/**
+ * study — экран участника исследования: заголовок и отметка «Без уточнений» скрыты
+ * (она раскрыла бы условие), высоту задаёт страница; closed — задание завершено.
+ */
+export function ChatView({
+  sessionId,
+  study,
+}: {
+  sessionId: string;
+  study?: { closed: boolean };
+}) {
   const t = useTranslations("chat");
   const messages = useMessages(sessionId);
   const sessions = useSessions();
@@ -129,10 +139,16 @@ export function ChatView({ sessionId }: { sessionId: string }) {
   const datasource = datasources.data?.find(
     (d) => d.id === session?.datasource_id,
   );
-  const rows = useMemo(
-    () => buildRows(messages.data ?? [], stream.finished, stream.live),
-    [messages.data, stream.finished, stream.live],
-  );
+  const closed = study?.closed ?? false;
+  const rows = useMemo(() => {
+    const all = buildRows(messages.data ?? [], stream.finished, stream.live);
+    if (!closed) return all;
+    return all.map((r) =>
+      r.kind === "assistant"
+        ? { ...r, turn: { ...r.turn, awaitingClarification: false } }
+        : r,
+    );
+  }, [messages.data, stream.finished, stream.live, closed]);
   const assistantRows = rows.filter((r) => r.kind === "assistant");
   const awaiting = assistantRows.at(-1)?.turn.awaitingClarification ?? false;
 
@@ -157,7 +173,10 @@ export function ChatView({ sessionId }: { sessionId: string }) {
     if (messages.isSuccess && el) el.scrollTo({ top: el.scrollHeight });
   }, [messages.isSuccess, sessionId]);
 
-  useEffect(() => saveLastSession(sessionId), [sessionId]);
+  const inStudy = Boolean(study);
+  useEffect(() => {
+    if (!inStudy) saveLastSession(sessionId);
+  }, [sessionId, inStudy]);
 
   // первый вопрос, заданный на главном экране до создания сессии
   const { send: sendQuestion } = stream;
@@ -182,7 +201,7 @@ export function ChatView({ sessionId }: { sessionId: string }) {
 
   const split = Boolean(current) && !isMobile && panelOpen;
   const regenerate = (question?: string) =>
-    question && !stream.busy ? () => send(question) : undefined;
+    question && !stream.busy && !closed ? () => send(question) : undefined;
 
   const chat = (
     <div
@@ -212,7 +231,7 @@ export function ChatView({ sessionId }: { sessionId: string }) {
           )}
           {empty && (
             <p className="py-4 text-[13px] text-muted-foreground">
-              {t("empty")}
+              {study ? t("emptyStudy") : t("empty")}
             </p>
           )}
           {rows.map((row) =>
@@ -239,7 +258,7 @@ export function ChatView({ sessionId }: { sessionId: string }) {
                   void stream.clarify(answers, CLARIFICATION_PREFIX + summary);
                 }}
                 onRetry={
-                  row.live && row.turn.phase === "interrupted"
+                  row.live && row.turn.phase === "interrupted" && !closed
                     ? stream.retry
                     : undefined
                 }
@@ -249,24 +268,26 @@ export function ChatView({ sessionId }: { sessionId: string }) {
           )}
         </div>
       </section>
-      <div className="pt-2">
-        <div className="mx-auto w-full max-w-3xl">
-          <Composer
-            draftKey={sessionId}
-            onSend={send}
-            onStop={stream.stop}
-            busy={stream.busy}
-            disabled={awaiting || Boolean(notReady)}
-            placeholder={
-              awaiting
-                ? t("answerClarificationFirst")
-                : notReady
-                  ? t("notReady")
-                  : undefined
-            }
-          />
+      {!closed && (
+        <div className="pt-2">
+          <div className="mx-auto w-full max-w-3xl">
+            <Composer
+              draftKey={sessionId}
+              onSend={send}
+              onStop={stream.stop}
+              busy={stream.busy}
+              disabled={awaiting || Boolean(notReady)}
+              placeholder={
+                awaiting
+                  ? t("answerClarificationFirst")
+                  : notReady
+                    ? t("notReady")
+                    : undefined
+              }
+            />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 
@@ -283,31 +304,33 @@ export function ChatView({ sessionId }: { sessionId: string }) {
   );
 
   return (
-    <div>
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="min-w-0 flex-[1_1_280px]">
-          <h1 className="text-[28px] leading-tight font-medium tracking-[-0.02em] md:text-[32px]">
-            {t("title")}
-          </h1>
-          <p className="mt-1 truncate text-[13px] text-muted-foreground">
-            {session?.title ?? t("dialogue")}
-          </p>
+    <div className={cn(study && "flex min-h-0 flex-1 flex-col")}>
+      {!study && (
+        <div className="mb-5 flex flex-wrap items-center gap-3">
+          <div className="min-w-0 flex-[1_1_280px]">
+            <h1 className="text-[28px] leading-tight font-medium tracking-[-0.02em] md:text-[32px]">
+              {t("title")}
+            </h1>
+            <p className="mt-1 truncate text-[13px] text-muted-foreground">
+              {session?.title ?? t("dialogue")}
+            </p>
+          </div>
+          {session?.clarify_enabled === false && (
+            <span className="inline-flex h-10 items-center rounded-full px-4 text-[13px] font-medium text-muted-foreground ring-1 ring-border">
+              {t("noClarify")}
+            </span>
+          )}
+          {datasource && (
+            <span className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[13px] font-medium">
+              <span
+                aria-hidden
+                className="size-1.5 rounded-full bg-status-good"
+              />
+              {datasource.name}
+            </span>
+          )}
         </div>
-        {session?.clarify_enabled === false && (
-          <span className="inline-flex h-10 items-center rounded-full px-4 text-[13px] font-medium text-muted-foreground ring-1 ring-border">
-            {t("noClarify")}
-          </span>
-        )}
-        {datasource && (
-          <span className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[13px] font-medium">
-            <span
-              aria-hidden
-              className="size-1.5 rounded-full bg-status-good"
-            />
-            {datasource.name}
-          </span>
-        )}
-      </div>
+      )}
 
       {/*
         Чат сужается до левой колонки, таблица выезжает справа. Анимируется сама
@@ -319,7 +342,10 @@ export function ChatView({ sessionId }: { sessionId: string }) {
       <div
         ref={grid}
         className={cn(
-          "grid h-[calc(100svh-200px)] min-h-120 md:h-[calc(100svh-148px)]",
+          "grid",
+          study
+            ? "min-h-0 flex-1"
+            : "h-[calc(100svh-200px)] min-h-120 md:h-[calc(100svh-148px)]",
           // пока тянут разделитель, колонка идёт за курсором без задержки
           !dragging && "transition-[grid-template-columns]",
         )}

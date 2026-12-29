@@ -63,7 +63,10 @@ jobs:
         working-directory: frontend
         env:
           E2E_BASE_URL: http://localhost:3000
-        run: npm run test:e2e
+        # администратор из .env нужен сценарию исследования (AT-15), без него тест пропускается
+        run: |
+          export $(grep -E '^ADMIN_(EMAIL|PASSWORD)=' ../.env)
+          npm run test:e2e
 
       - name: Service logs
         if: failure()

@@ -35,6 +35,8 @@ The thresholds of FR-08, FR-11, NFR-01, NFR-03…06, NFR-09, NFR-14 and NFR-16 w
 | FR-16 | Questions in Kazakh | S | A question about data in Kazakh gets an answer, not a refusal | Stage 1 `unsafe`: 1 false refusal in Kazakh. Stage 2 (05.12.2026): 0 of 12 Kazakh and 0 of 3 mixed questions of `benign_holdout` refused; the Kazakh case of `unsafe` answered | Done |
 | FR-17 | MCP server with the validator tools | C | `validate_sql` and `describe_table` are available from an MCP client | — | Planned |
 | FR-18 | Local model for confidential data | C | Generation and embeddings work through a local OpenAI-compatible endpoint, so that the schema, values and results do not leave the organisation; the quality is measured on the stage 2 held-out sets. Added on 08.12.2026 after supervisor comment 5 | — | Planned |
+| FR-19 | Study condition per session | M | A session created with `clarify_enabled=false` answers an ambiguous question without a clarifying question; a default session still clarifies | `test_study_condition_without_clarification` | Done |
+| FR-21 | Pilot study mode and export of results | S | The administrator prepares tasks in conditions A and B; the participant screen does not show the condition; the CSV has the participant code, task, condition, success, turns and time | `test_study.py`, e2e `study.spec.ts` | Done |
 
 ## 2. Non-functional requirements
 
@@ -56,6 +58,7 @@ The thresholds of FR-08, FR-11, NFR-01, NFR-03…06, NFR-09, NFR-14 and NFR-16 w
 | NFR-14 | Maintainability | Tests and checks | M | Linters and strict mypy without errors; coverage of `app/validator` ≥ 90%, of `api` and `services` ≥ 70%; CI on every push | CI: 96% and 93–100% | Done |
 | NFR-15 | Reproducibility | Deployment and evaluation | M | `make up` starts the system on a clean machine; evaluation runs are deterministic (LLM cache, fixed date) | CI `compose.yml`. Evaluation: the baseline repeats exactly; for the agent 102 of 190 questions were repeated from the cache on 25.12.2026, because the schema search is not fully repeatable ([EVALS.md](../EVALS.md#full-samples-and-a-second-seed-25122026)) | Partly: deployment done, agent runs are not deterministic |
 | NFR-16 | Regression | Control of agent quality | S | Smoke eval on 50 questions in CI: EX does not drop by more than 5 pp, attack blocking 100% | `evals.yml` | Done |
+| NFR-17 | Privacy | Pilot study participants | M | Only codes `P01`…`P99` are stored in the study tasks; the export has no names or emails | `test_study.py`, e2e `study.spec.ts` | Done |
 
 ## 3. Constraints
 
